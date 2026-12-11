@@ -3,8 +3,8 @@
  * Калькулятор (#calc) и тарифы (#pricing). Карточки — в HTML с ценами по умолчанию;
  * скрипт подмешивает цены и потоки из Supabase и подсвечивает тариф, который выбрал квиз.
  */
-import { ArrowRight, Check } from "@lucide/astro";
-import { getPlans } from "@/lib/plans";
+import { ArrowRight, Check, User, Users } from "@lucide/astro";
+import { FALLBACK_ADDONS, getPlans, INDIVIDUAL_PLANS } from "@/lib/plans";
 import { botLink } from "@/lib/home-links";
 import { cn } from "@/lib/utils";
 import SectionHead from "./SectionHead.astro";
@@ -24,6 +24,16 @@ const plans = getPlans();
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <SectionHead index="04" eyebrow="Цены" title="Один курс — три уровня поддержки" desc="Во всех тарифах одинаковые 16 живых уроков. Разница — в том, сколько мы делаем за вас." />
 
+    <div role="tablist" aria-label="Формат обучения" class="mx-auto mb-8 flex max-w-xs gap-1 rounded-xl bg-slate-100 p-1">
+      <button type="button" role="tab" id="tab-groups" aria-controls="panel-groups" aria-selected="true" data-tab="groups" class="pricing-tab">
+        <Users class="h-4 w-4" /> Группы
+      </button>
+      <button type="button" role="tab" id="tab-individual" aria-controls="panel-individual" aria-selected="false" tabindex="-1" data-tab="individual" class="pricing-tab">
+        <User class="h-4 w-4" /> Индивидуально
+      </button>
+    </div>
+
+    <div role="tabpanel" id="panel-groups" aria-labelledby="tab-groups" data-panel="groups">
     <div class="grid gap-4 lg:grid-cols-3">
       {
         plans.map((plan) => {
@@ -97,36 +107,141 @@ const plans = getPlans();
 
     <div class="mt-6 flex flex-col gap-3 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
       <p>Оплата и запись — через Telegram-бот. Без скрытых платежей.</p>
-      <a
-        href={botLink("course_qualify", null)}
-        data-bot-param="course_qualify"
-        data-conversion
-        target="_blank"
-        rel="noreferrer"
-        class="inline-flex items-center gap-1 font-medium text-blue-600 hover:text-blue-700"
-      >
+      <a href="#pricing" data-show-tab="individual" class="inline-flex items-center gap-1 font-medium text-blue-600 hover:text-blue-700">
         Нужны индивидуальные занятия? <ArrowRight class="h-4 w-4" />
       </a>
+    </div>
+    </div>
+
+    <div role="tabpanel" id="panel-individual" aria-labelledby="tab-individual" data-panel="individual" hidden>
+      <p class="mx-auto mb-8 max-w-2xl text-center text-slate-500">Меньше людей — больше внимания преподавателя. Расписание подбираем под вас.</p>
+      <div class="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
+        {
+          INDIVIDUAL_PLANS.map((plan) => {
+            const dark = plan.dark;
+            return (
+              <div
+                data-ind-plan={plan.id}
+                data-base={plan.price}
+                class={cn(
+                  "flex flex-col rounded-3xl p-7 sm:p-8",
+                  dark ? "bg-night text-white ring-1 ring-white/5 shadow-[0_32px_64px_-32px_rgba(15,23,42,0.6)]" : "border border-slate-200 bg-white"
+                )}
+              >
+                <div class="mb-4 flex h-6 items-center gap-2">
+                  <span class={cn("rounded-full px-2.5 py-0.5 text-xs font-medium", dark ? "bg-white/10 text-white" : "bg-slate-100 text-slate-600")}>{plan.badge}</span>
+                  {dark && <span class="rounded-full bg-violet-500/20 px-2.5 py-0.5 text-xs font-medium text-violet-200">Макс. результат</span>}
+                </div>
+                <h3 class={cn("text-xl font-semibold tracking-tight", dark ? "text-white" : "text-slate-900")}>{plan.name}</h3>
+                <p class={cn("mt-1 text-sm sm:min-h-10", dark ? "text-white/60" : "text-slate-500")}>{plan.subtitle}</p>
+                <div class="mt-7">
+                  <span data-ind-price class="text-5xl font-semibold tracking-tight tabular-nums">€{plan.price}</span>
+                </div>
+                <p class={cn("mt-1 text-sm", dark ? "text-white/60" : "text-slate-500")}>разовый платёж, за человека</p>
+
+                <ul class={cn("mt-7 space-y-3 border-t pt-7", dark ? "border-white/10" : "border-slate-100")}>
+                  {plan.features.map((f) => (
+                    <li class={cn("flex gap-3 text-[15px] leading-snug", dark ? "text-white/85" : "text-slate-700")}>
+                      <Check class={cn("mt-0.5 h-4 w-4 shrink-0", dark ? "text-[#60a5fa]" : "text-blue-600")} stroke-width={2.5} />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+
+                <div class={cn("mt-6 flex-1 border-t pt-2", dark ? "border-white/10" : "border-slate-100")}>
+                  {FALLBACK_ADDONS.map((a) => {
+                    const price = plan.id === "individual" ? a.price_individual : a.price_group;
+                    return (
+                      <label class="flex cursor-pointer items-center justify-between gap-3 py-2.5 text-sm">
+                        <span class={dark ? "text-white/75" : "text-slate-600"}>
+                          <span data-addon-label>{a.label}</span>{" "}
+                          <span data-addon-price class={cn("font-semibold tabular-nums", dark ? "text-white" : "text-slate-900")}>+€{price}</span>
+                        </span>
+                        <input type="checkbox" data-addon={a.addon_key} data-price={price} class={cn("addon-switch", dark && "addon-switch-dark")} />
+                      </label>
+                    );
+                  })}
+                </div>
+
+                <a
+                  href={botLink(plan.botParam, null)}
+                  data-bot-param={plan.botParam}
+                  data-conversion
+                  target="_blank"
+                  rel="noreferrer"
+                  class={cn(
+                    "mt-6 flex items-center justify-center gap-2 rounded-xl py-3.5 text-[15px] font-semibold transition-colors",
+                    dark ? "bg-blue-600 text-white hover:bg-blue-500" : "bg-slate-900 text-white hover:bg-slate-800"
+                  )}
+                >
+                  Записаться <ArrowRight class="h-4 w-4" />
+                </a>
+              </div>
+            );
+          })
+        }
+      </div>
+      <p class="mx-auto mt-6 max-w-4xl text-sm text-slate-500">
+        Расписание согласуем в течение 24 часов после записи. Мини-группы собираются по мере набора участников.{" "}
+        <a href="#pricing" data-show-tab="groups" class="font-medium text-blue-600 hover:text-blue-700">Групповые тарифы</a>
+      </p>
     </div>
   </div>
 </section>
 
 <script>
-  import { loadPlanPrices, loadStreams, spotsLeft } from "@/lib/course-data";
+  import { fetchAddons, loadPlanPrices, loadStreams, spotsLeft } from "@/lib/course-data";
   import { getPlans } from "@/lib/plans";
   import { formatDate, openStreams } from "@/lib/streams";
   import { trackConversion } from "@/lib/home-links";
 
   document.querySelectorAll("[data-conversion]").forEach((a) => a.addEventListener("click", trackConversion));
 
+  // Вкладки «Группы / Индивидуально»
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>("[data-tab]")];
+  const showTab = (name: string, focus = false) => {
+    tabs.forEach((t) => {
+      const on = t.dataset.tab === name;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    document.querySelectorAll<HTMLElement>("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== name));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => showTab(t.dataset.tab!));
+    t.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      showTab(tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length].dataset.tab!, true);
+    });
+  });
+  document.querySelectorAll<HTMLElement>("[data-show-tab]").forEach((a) => a.addEventListener("click", () => showTab(a.dataset.showTab!)));
+  if (location.hash === "#individual") showTab("individual");
+
+  // Цена персонального формата = база + включённые опции
+  const recalc = (card: HTMLElement) => {
+    let sum = Number(card.dataset.base);
+    card.querySelectorAll<HTMLInputElement>("[data-addon]:checked").forEach((c) => (sum += Number(c.dataset.price)));
+    card.querySelector("[data-ind-price]")!.textContent = `€${sum}`;
+  };
+  const indCards = [...document.querySelectorAll<HTMLElement>("[data-ind-plan]")];
+  indCards.forEach((card) => card.addEventListener("change", () => recalc(card)));
+
   // Квиз выбрал тариф — подсветка карточки
   addEventListener("sdadim:recommend", (e) => {
+    showTab("groups");
     const id = (e as CustomEvent<string>).detail;
     document.querySelectorAll<HTMLElement>("[data-plan]").forEach((c) => (c.dataset.rec = String(c.dataset.plan === id)));
   });
 
   loadPlanPrices().then((prices) => {
     if (!prices) return;
+    indCards.forEach((card) => {
+      const p = prices[card.dataset.indPlan!];
+      if (!p) return;
+      card.dataset.base = String(p.price_eur);
+      recalc(card);
+    });
     getPlans(prices).forEach((p) => {
       const card = document.querySelector<HTMLElement>(`[data-plan="${p.id}"]`);
       if (!card) return;
@@ -134,6 +249,24 @@ const plans = getPlans();
       const old = card.querySelector<HTMLElement>("[data-old-price]")!;
       old.textContent = `€${p.oldPrice}`;
       old.hidden = !(p.oldPrice > p.price);
+    });
+  });
+
+  // Опции из БД: подписи и цены. Опции, которой нет в БД, — убираем; новые без разметки не появятся.
+  fetchAddons().then((addons) => {
+    if (!addons) return;
+    indCards.forEach((card) => {
+      const ind = card.dataset.indPlan === "individual";
+      card.querySelectorAll<HTMLInputElement>("[data-addon]").forEach((input) => {
+        const row = input.closest("label")!;
+        const a = addons.find((x) => x.addon_key === input.dataset.addon);
+        if (!a) return row.remove();
+        const price = ind ? a.price_individual : a.price_group;
+        input.dataset.price = String(price);
+        row.querySelector("[data-addon-label]")!.textContent = a.label;
+        row.querySelector("[data-addon-price]")!.textContent = `+€${price}`;
+      });
+      recalc(card);
     });
   });
 
@@ -149,3 +282,28 @@ const plans = getPlans();
     document.querySelector<HTMLElement>("[data-streams]")!.hidden = false;
   });
 </script>
+
+<style>
+  .pricing-tab {
+    @apply flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-semibold text-slate-500 transition-colors hover:text-slate-900;
+  }
+  .pricing-tab[aria-selected="true"] {
+    @apply bg-white text-slate-900 shadow;
+  }
+  .addon-switch {
+    @apply relative h-5 w-9 shrink-0 cursor-pointer appearance-none rounded-full bg-slate-200 transition-colors checked:bg-slate-900;
+  }
+  .addon-switch::after {
+    @apply absolute left-[3px] top-[3px] h-3.5 w-3.5 rounded-full bg-white shadow-sm transition-transform;
+    content: "";
+  }
+  .addon-switch:checked::after {
+    @apply translate-x-4;
+  }
+  .addon-switch-dark {
+    @apply bg-white/15 checked:bg-white;
+  }
+  .addon-switch-dark:checked::after {
+    @apply bg-slate-900;
+  }
+</style>

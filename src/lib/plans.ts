@@ -105,3 +105,52 @@ export function getPlans(dbPrices?: DbPlanPrices): (Plan & { paymentLink?: strin
     return plan;
   });
 }
+
+/** Персональные форматы — вкладка «Индивидуально» (как на лендинге skilyapp.com/course).
+ *  Цены по умолчанию; актуальные — course_plans (mini_group, individual) и course_addons. */
+export interface IndividualPlan {
+  id: "mini_group" | "individual";
+  badge: string;
+  name: string;
+  subtitle: string;
+  price: number;
+  features: string[];
+  botParam: string;
+  dark: boolean;
+}
+
+export const INDIVIDUAL_PLANS: IndividualPlan[] = [
+  {
+    id: "mini_group",
+    badge: "Мини-группа",
+    name: "2–3 человека",
+    subtitle: "Как в группе, но с личным вниманием",
+    price: 499,
+    botParam: "buy_mini",
+    dark: false,
+    features: ["8 живых сессий с преподавателем", "Группа 2–3 человека", "Платформа Skilyapp на 3 мес", "Чат группы с куратором", "Записи занятий"],
+  },
+  {
+    id: "individual",
+    badge: "Индивидуально",
+    name: "Только вы",
+    subtitle: "Полное внимание преподавателя — ваш темп, ваши даты",
+    price: 799,
+    botParam: "buy_individual",
+    dark: true,
+    features: ["8 сессий полностью под вас", "Только вы и преподаватель", "Платформа Skilyapp на 6 мес", "Личный куратор 24/7", "Гибкое расписание — ваши даты", "Записи навсегда"],
+  },
+];
+
+export interface Addon {
+  addon_key: string;
+  label: string;
+  price_group: number;
+  price_individual: number;
+}
+
+export const FALLBACK_ADDONS: Addon[] = [
+  { addon_key: "spanish", label: "Испанский для водителей", price_group: 60, price_individual: 80 },
+  { addon_key: "documents", label: "Помощь с документами", price_group: 50, price_individual: 50 },
+  { addon_key: "extra_session", label: "Дополнительная сессия", price_group: 40, price_individual: 60 },
+];

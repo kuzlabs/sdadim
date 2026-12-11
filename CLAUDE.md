@@ -100,7 +100,7 @@ Frontmatter — единственный источник: страница, к�
 | Секции главной | `src/components/home/` |
 | Тексты, шаги, отзывы | `src/data/home/content.ts` |
 | FAQ (и FAQPage-схема) | `src/lib/home-faq.ts` |
-| Тарифы (цены из Supabase поверх) | `src/lib/plans.ts`, `src/lib/course-data.ts` |
+| Тарифы: группы и вкладка «Индивидуально» (цены и опции из Supabase поверх) | `src/lib/plans.ts` (`INDIVIDUAL_PLANS`, `FALLBACK_ADDONS`), `src/lib/course-data.ts` |
 | Квиз подбора тарифа | `src/lib/course-quiz.ts` (порядок ответов синхронно с ботом) |
 | Цены прав, пошлина DGT | `src/lib/license-costs.ts` (синхронно с migran.es) |
 | SEO, JSON-LD | `src/lib/seo.ts`; sitemap/RSS/llms — `src/pages/*.ts` |

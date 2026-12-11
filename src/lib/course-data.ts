@@ -2,7 +2,7 @@
  * Данные курса (цены, потоки) из Supabase — единый источник правды с ботом.
  * Без supabase-js: два простых SELECT через REST (PostgREST), −50 КБ JS на главной.
  */
-import type { DbPlanPrices } from "@/lib/plans";
+import type { Addon, DbPlanPrices } from "@/lib/plans";
 
 const URL = import.meta.env.VITE_SUPABASE_URL as string;
 const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
@@ -32,6 +32,12 @@ export async function fetchPlanPrices(): Promise<DbPlanPrices | null> {
   );
   if (!rows) return null;
   return Object.fromEntries(rows.map((p) => [p.id, p]));
+}
+
+/** Опции к персональным форматам (испанский, документы, доп. сессия) */
+export async function fetchAddons(): Promise<Addon[] | null> {
+  const rows = await rest<Addon[]>("course_addons?select=addon_key,label,price_group,price_individual&is_active=eq.true&order=sort_order");
+  return rows?.length ? rows : null;
 }
 
 /** Ближайшие потоки, начиная с сегодняшнего дня */
