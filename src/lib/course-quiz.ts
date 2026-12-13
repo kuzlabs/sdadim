@@ -123,8 +123,8 @@ export function costRows(ourPrice: number, spanishRisk: number, risk: number, le
 
 /**
  * Ответы квиза для бота: "c" + индекс ответа на каждый вопрос (9 — нет ответа).
- * Бот (skilyapp/telegram-bot) разбирает `buy_pro_c01122` и показывает профиль куратору.
- * Порядок вопросов и ответов менять синхронно с QUIZ_LABELS в боте.
+ * Бот (skilyapp/supabase/functions/telegram-bot/course-quiz.ts) разбирает `buy_pro_c01122`
+ * и сам считает тариф и бюджет: вопросы, risk, recommend() и costRows() менять синхронно с ним.
  */
 export function encodeAnswers(answers: Record<string, Choice>): string {
   return "c" + QUESTIONS.map((q) => {
