@@ -1,4 +1,8 @@
-/** Тарифы курса. Цены по умолчанию; актуальные подмешиваются из Supabase (getPlans). */
+/** Тарифы курса. Цены по умолчанию; актуальные подмешиваются из Supabase (getPlans).
+ *  Число и длительность занятий, срок доступа — src/lib/course.ts. */
+import { accessText, lessonHoursText, lessonsText } from "@/lib/course";
+
+const LIVE = `${lessonsText("эфир")} ${lessonHoursText()}`;
 
 export interface Plan {
   id: string;
@@ -7,7 +11,8 @@ export interface Plan {
   subtitle: string;
   oldPrice: number;
   price: number;
-  platformMonths: number;
+  /** Доступ к Skilyapp и записям: месяцев после курса или «до сдачи» */
+  access: number | "exam";
   features: { text: string; included: boolean }[];
   cta: string;
   botParam?: string;
@@ -22,15 +27,14 @@ const BASE_PLANS: Plan[] = [
     subtitle: "Живой курс + платформа в подарок",
     oldPrice: 199,
     price: 199,
-    platformMonths: 3,
+    access: 2,
     highlight: false,
     accentColor: "zinc",
     cta: "Занять место",
     botParam: "buy_basic",
     features: [
-      { text: "16 живых эфиров (2 мес × 2/нед × 2ч)", included: true },
-      { text: "Платформа Skilyapp на 3 мес в подарок", included: true },
-      { text: "Записи занятий (доступ 30 дней)", included: true },
+      { text: LIVE, included: true },
+      { text: `Платформа Skilyapp и записи занятий: ${accessText(2)}`, included: true },
       { text: "Общий Telegram-чат учеников", included: true },
       { text: "Пошаговые инструкции по сбору документов", included: false },
       { text: "Полное ведение и запись на экзамен (помощь)", included: false },
@@ -43,17 +47,16 @@ const BASE_PLANS: Plan[] = [
     subtitle: "Курс + помощь с документами",
     oldPrice: 324,
     price: 259,
-    platformMonths: 6,
+    access: 4,
     highlight: true,
     accentColor: "blue",
     cta: "Занять место",
     botParam: "buy_pro",
     features: [
-      { text: "16 живых эфиров (2 мес × 2/нед × 2ч)", included: true },
-      { text: "Платформа Skilyapp на 6 мес", included: true },
-      { text: "Записи занятий (сохраняются на 6 месяцев)", included: true },
+      { text: LIVE, included: true },
+      { text: `Платформа Skilyapp и записи занятий: ${accessText(4)}`, included: true },
       { text: "Закрытый чат с кураторами и преподавателем", included: true },
-      { text: "Испанский для водителей (мини-курс)", included: true },
+      { text: "Испанский для водителей (курс в приложении)", included: true },
       { text: "Пошаговые инструкции по сбору документов", included: true },
       { text: "Полное ведение и запись на экзамен (помощь)", included: false },
     ],
@@ -65,17 +68,16 @@ const BASE_PLANS: Plan[] = [
     subtitle: "Полное ведение до получения прав",
     oldPrice: 437,
     price: 349,
-    platformMonths: 12,
+    access: "exam",
     highlight: false,
     accentColor: "violet",
     cta: "Занять место VIP",
     botParam: "buy_vip",
     features: [
-      { text: "16 живых эфиров (2 мес × 2/нед × 2ч)", included: true },
-      { text: "Платформа Skilyapp на 12 мес (Unlimited)", included: true },
-      { text: "Записи занятий (сохраняются на 12 месяцев)", included: true },
+      { text: LIVE, included: true },
+      { text: `Платформа Skilyapp и записи занятий: ${accessText("exam")}`, included: true },
       { text: "VIP-чат: личная поддержка 24/7", included: true },
-      { text: "Испанский для водителей (мини-курс)", included: true },
+      { text: "Испанский для водителей (курс в приложении)", included: true },
       { text: "Индивидуальный разбор твоих документов", included: true },
       { text: "Полное ведение и запись на экзамен (помощь)", included: true },
     ],
@@ -106,14 +108,8 @@ export function getPlans(dbPrices?: DbPlanPrices): (Plan & { paymentLink?: strin
   });
 }
 
-/** Персональные форматы: число и длительность занятий (темы курса — src/data/course-temas.ts).
- *  Число занятий — ориентир от Дмитрия (дек. 2026): программа презентаций ещё не закончена.
- *  Поменялось — правим только SESSIONS_APPROX, тексты карточек подтянутся. */
-export const SESSIONS_APPROX = 12;
-export const SESSION_HOURS = 2;
-
-/** Персональные форматы — вкладка «Индивидуально» (как на лендинге skilyapp.com/course).
- *  Цены по умолчанию; актуальные — course_plans (mini_group, individual) и course_addons. */
+/** Персональные форматы — вкладка «Индивидуально». Id и botParam не менять: на них завязаны бот и course_plans.
+ *  Цены по умолчанию; актуальные — course_plans (mini_group = «Вдвоём», individual) и course_addons. */
 export interface IndividualPlan {
   id: "mini_group" | "individual";
   badge: string;
@@ -121,6 +117,8 @@ export interface IndividualPlan {
   subtitle: string;
   price: number;
   features: string[];
+  /** Какие опции из course_addons показывать в карточке */
+  addons: string[];
   botParam: string;
   dark: boolean;
 }
@@ -128,23 +126,40 @@ export interface IndividualPlan {
 export const INDIVIDUAL_PLANS: IndividualPlan[] = [
   {
     id: "mini_group",
-    badge: "Мини-группа",
-    name: "2–3 человека",
-    subtitle: "Как в группе, но с личным вниманием",
-    price: 499,
+    badge: "Вдвоём",
+    name: "С партнёром или другом",
+    subtitle: "Учитесь вдвоём — с близким человеком, в удобное вам обоим время",
+    price: 549,
     botParam: "buy_mini",
     dark: false,
-    features: [`Около ${SESSIONS_APPROX} живых занятий по ${SESSION_HOURS} часа`, "Группа 2–3 человека", "Платформа Skilyapp на 3 мес", "Чат группы с куратором", "Записи занятий"],
+    addons: ["documents", "extra_session"],
+    features: [
+      `${lessonsText("занятие")} ${lessonHoursText()}`,
+      "Только вы двое и преподаватель",
+      "Расписание под вас двоих",
+      `Платформа Skilyapp и записи: ${accessText(4)}`,
+      "Испанский для водителей (курс в приложении)",
+      "Пошаговые инструкции по сбору документов",
+    ],
   },
   {
     id: "individual",
     badge: "Индивидуально",
     name: "Только вы",
     subtitle: "Полное внимание преподавателя — ваш темп, ваши даты",
-    price: 799,
+    price: 990,
     botParam: "buy_individual",
     dark: true,
-    features: [`Около ${SESSIONS_APPROX} занятий по ${SESSION_HOURS} часа — в вашем темпе`, "Только вы и преподаватель", "Платформа Skilyapp на 6 мес", "Личный куратор 24/7", "Гибкое расписание — ваши даты", "Записи навсегда"],
+    addons: ["extra_session"],
+    features: [
+      `${lessonsText("занятие")} ${lessonHoursText()} — в вашем темпе`,
+      "Только вы и преподаватель, гибкое расписание",
+      `Платформа Skilyapp и записи: ${accessText("exam")}`,
+      "Испанский для водителей (курс в приложении)",
+      "Индивидуальный разбор ваших документов",
+      "Полное ведение и запись на экзамен",
+      "Личный куратор 24/7",
+    ],
   },
 ];
 
@@ -155,8 +170,8 @@ export interface Addon {
   price_individual: number;
 }
 
+/** price_group — с человека в формате «Вдвоём», price_individual — индивидуально */
 export const FALLBACK_ADDONS: Addon[] = [
-  { addon_key: "spanish", label: "Испанский для водителей", price_group: 60, price_individual: 80 },
   { addon_key: "documents", label: "Помощь с документами", price_group: 50, price_individual: 50 },
-  { addon_key: "extra_session", label: "Дополнительная сессия", price_group: 40, price_individual: 60 },
+  { addon_key: "extra_session", label: "Дополнительное занятие, 2 ч", price_group: 45, price_individual: 90 },
 ];
