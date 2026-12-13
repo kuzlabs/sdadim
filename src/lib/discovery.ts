@@ -5,6 +5,7 @@
 import { getPosts, cardTitle, modified, type Post } from "@/lib/blog";
 import { LEGAL_TABS } from "@/lib/seo";
 import { BASE, PAGE_WORDS, WORD_SETS, setUrl, wordUrl } from "@/lib/words";
+import { LANDING_PAGES } from "@/data/landings";
 import synced from "@/data/words-sync.json";
 
 export const SITE_URL = "https://sdadim.eu";
@@ -17,7 +18,7 @@ export interface DiscoveryPage {
   changefreq: "daily" | "weekly" | "monthly";
   priority: string;
   lastmod: string;
-  kind: "home" | "blog-index" | "legal" | "article" | "words";
+  kind: "home" | "landing" | "sitemap-html" | "blog-index" | "legal" | "article" | "words";
   llmsRequired?: boolean;
 }
 
@@ -29,7 +30,17 @@ export async function discoveryPages(): Promise<{ pages: DiscoveryPage[]; posts:
   const blogLastmod = newest ? newest.toISOString().slice(0, 10) : BUILD_DATE;
   const pages: DiscoveryPage[] = [
     { route: "/", outputPath: "index.html", canonical: `${SITE_URL}/`, changefreq: "daily", priority: "1.0", lastmod: BUILD_DATE, kind: "home" },
+    ...LANDING_PAGES.map((l) => ({
+      route: `/${l.slug}`,
+      outputPath: `${l.slug}.html`,
+      canonical: `${SITE_URL}/${l.slug}`,
+      changefreq: "weekly" as const,
+      priority: "0.9",
+      lastmod: BUILD_DATE,
+      kind: "landing" as const,
+    })),
     { route: "/blog", outputPath: "blog.html", canonical: `${SITE_URL}/blog`, changefreq: "daily", priority: "0.9", lastmod: blogLastmod, kind: "blog-index" },
+    { route: "/karta-sayta", outputPath: "karta-sayta.html", canonical: `${SITE_URL}/karta-sayta`, changefreq: "weekly", priority: "0.7", lastmod: BUILD_DATE, kind: "sitemap-html" },
     // Тренажёр слов: хаб, темы, страницы слов (lastmod — дата изменения словаря, npm run words:sync)
     ...[BASE, ...WORD_SETS.map(setUrl), ...PAGE_WORDS.map(wordUrl)].map((route, i) => ({
       route,

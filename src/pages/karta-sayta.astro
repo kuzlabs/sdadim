@@ -1,0 +1,354 @@
+---
+/**
+ * Стильная HTML-карта сайта (/karta-sayta): вся структура проекта в одном месте
+ * с быстрым фильтром без перезагрузки страницы.
+ */
+import Base from "@/layouts/Base.astro";
+import Crumbs from "@/components/words/Crumbs.astro";
+import { ArrowRight, BookOpen, ChevronDown, Compass, FileText, Globe, Languages, MapPin, Search, ShieldCheck } from "@lucide/astro";
+import { CITY_LANDINGS, LANDING_PAGES, SCENARIO_LANDINGS } from "@/data/landings";
+import { cardTitle, getPosts, postUrl } from "@/lib/blog";
+import { discoveryPages } from "@/lib/discovery";
+import { SITEMAP_HTML_SEO } from "@/lib/seo";
+import { BASE, PAGE_WORDS, WORD_SETS, cap, plural, setUrl, setWords, wordUrl } from "@/lib/words";
+
+const { pages } = await discoveryPages();
+const posts = await getPosts();
+const sortedWords = [...PAGE_WORDS].sort((a, b) => a.es.localeCompare(b.es, "es"));
+
+const CORE_LINKS = [
+  { href: "/", title: "Главная — курс теории DGT на русском", desc: "Онлайн-курс с преподавателем, программа, калькулятор стоимости прав и тарифы" },
+  { href: "/#pricing", title: "Тарифы и запись на поток", desc: "Групповые и индивидуальные форматы, ближайшие даты старта" },
+  { href: "/blog", title: "Блог о правах и дорогах Испании", desc: `${posts.length} подробных гайдов, калькуляторы пошлин, баллов и сроков` },
+  { href: BASE, title: "Тренажёр слов «Испанский для DGT»", desc: `Игры, интервальное повторение и ${PAGE_WORDS.length} карточек слов с вопросами экзамена` },
+];
+
+const LEGAL_LINKS = [
+  { href: "/legal/terms", title: "Публичная оферта" },
+  { href: "/legal/privacy", title: "Политика конфиденциальности" },
+  { href: "/legal/cookies", title: "Политика cookies" },
+  { href: "/legal/subscription", title: "Условия доступа" },
+  { href: "/legal/refund", title: "Возврат средств" },
+];
+
+const TECH_LINKS = [
+  { href: "/sitemap.xml", title: "XML-карта сайта (sitemap.xml)" },
+  { href: "/rss.xml", title: "RSS-лента блога (rss.xml)" },
+  { href: "/llms.txt", title: "Карта для ИИ (llms.txt)" },
+];
+---
+
+<Base seo={SITEMAP_HTML_SEO}>
+  <div class="bg-white text-slate-900">
+    <main class="mx-auto max-w-6xl px-4 pb-24 pt-8 sm:px-6 md:pt-12">
+      <!-- Шапка карты сайта -->
+      <header class="relative overflow-hidden rounded-3xl border border-slate-200 bg-slate-50/80 p-6 sm:p-10">
+        <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-blue-500/10 blur-3xl"></div>
+        <div class="relative">
+          <Crumbs items={[{ name: "Главная", href: "/" }, { name: "Карта сайта" }]} />
+          <p class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+            <Compass class="h-3.5 w-3.5" /> Навигация по Sdadim.eu
+          </p>
+          <h1 class="mt-4 text-3xl font-semibold tracking-tight text-slate-900 sm:text-5xl">Карта сайта</h1>
+          <p class="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            Все страницы курса, направления по городам Испании, сценарии подготовки, статьи блога и тренажёр испанских слов DGT в одном месте.
+          </p>
+
+          <dl class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+            <div class="rounded-2xl border border-slate-200 bg-white p-4">
+              <dt class="text-2xl font-semibold tracking-tight tabular-nums text-slate-900">{pages.length}</dt>
+              <dd class="mt-0.5 text-xs text-slate-500">всего страниц</dd>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-4">
+              <dt class="text-2xl font-semibold tracking-tight tabular-nums text-blue-600">{LANDING_PAGES.length}</dt>
+              <dd class="mt-0.5 text-xs text-slate-500">городов и сценариев</dd>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-4">
+              <dt class="text-2xl font-semibold tracking-tight tabular-nums text-slate-900">{posts.length}</dt>
+              <dd class="mt-0.5 text-xs text-slate-500">статей в блоге</dd>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-4">
+              <dt class="text-2xl font-semibold tracking-tight tabular-nums text-slate-900">{WORD_SETS.length} / {PAGE_WORDS.length}</dt>
+              <dd class="mt-0.5 text-xs text-slate-500">тем и слов DGT</dd>
+            </div>
+          </dl>
+
+          <div class="mt-6 max-w-md">
+            <label for="sitemap-filter" class="sr-only">Быстрый поиск по страницам</label>
+            <div class="relative">
+              <Search class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <input
+                id="sitemap-filter"
+                type="search"
+                placeholder="Найти город, статью или слово..."
+                class="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"
+              />
+            </div>
+            <p data-filter-status hidden class="mt-2 text-xs text-slate-500"></p>
+          </div>
+        </div>
+      </header>
+
+      <div class="mt-12 space-y-14" data-sitemap-root>
+        <!-- 1. Основные разделы -->
+        <section data-section aria-labelledby="sec-core">
+          <div class="mb-5 flex items-center gap-2.5">
+            <span class="grid h-8 w-8 place-items-center rounded-xl bg-blue-50 text-blue-600"><Globe class="h-4 w-4" /></span>
+            <h2 id="sec-core" class="text-xl font-semibold tracking-tight text-slate-900">Основные разделы</h2>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            {
+              CORE_LINKS.map((item) => (
+                <a
+                  href={item.href}
+                  data-item
+                  data-search={`${item.title} ${item.desc} ${item.href}`.toLowerCase()}
+                  class="group flex items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-300"
+                >
+                  <div>
+                    <p class="font-semibold text-slate-900 group-hover:text-blue-600">{item.title}</p>
+                    <p class="mt-1 text-sm text-slate-500">{item.desc}</p>
+                  </div>
+                  <ArrowRight class="mt-1 h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-600" />
+                </a>
+              ))
+            }
+          </div>
+        </section>
+
+        <!-- 2. Города и сценарии -->
+        <section data-section aria-labelledby="sec-landings">
+          <div class="mb-5 flex items-center gap-2.5">
+            <span class="grid h-8 w-8 place-items-center rounded-xl bg-blue-50 text-blue-600"><MapPin class="h-4 w-4" /></span>
+            <h2 id="sec-landings" class="text-xl font-semibold tracking-tight text-slate-900">Направления: города и форматы</h2>
+          </div>
+
+          <div class="grid gap-6 lg:grid-cols-2">
+            <div class="rounded-3xl border border-slate-200 bg-slate-50/50 p-5 sm:p-6">
+              <p class="mb-4 text-xs font-bold uppercase tracking-widest text-slate-500">Города Испании ({CITY_LANDINGS.length})</p>
+              <div class="space-y-2.5">
+                {
+                  CITY_LANDINGS.map((c) => (
+                    <a
+                      href={`/${c.slug}`}
+                      data-item
+                      data-search={`${c.shortName} ${c.eyebrow} ${c.seoTitle} /${c.slug}`.toLowerCase()}
+                      class="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 transition-colors hover:border-blue-300"
+                    >
+                      <div class="min-w-0">
+                        <p class="truncate font-semibold text-slate-900 group-hover:text-blue-600">{c.shortName}</p>
+                        <p class="truncate text-xs text-slate-500">{c.eyebrow} · /{c.slug}</p>
+                      </div>
+                      <ArrowRight class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-blue-600" />
+                    </a>
+                  ))
+                }
+              </div>
+            </div>
+
+            <div class="rounded-3xl border border-slate-200 bg-slate-50/50 p-5 sm:p-6">
+              <p class="mb-4 text-xs font-bold uppercase tracking-widest text-slate-500">Сценарии подготовки ({SCENARIO_LANDINGS.length})</p>
+              <div class="space-y-2.5">
+                {
+                  SCENARIO_LANDINGS.map((s) => (
+                    <a
+                      href={`/${s.slug}`}
+                      data-item
+                      data-search={`${s.shortName} ${s.eyebrow} ${s.seoTitle} /${s.slug}`.toLowerCase()}
+                      class="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 transition-colors hover:border-blue-300"
+                    >
+                      <div class="min-w-0">
+                        <p class="truncate font-semibold text-slate-900 group-hover:text-blue-600">{s.shortName}</p>
+                        <p class="truncate text-xs text-slate-500">{s.eyebrow} · /{s.slug}</p>
+                      </div>
+                      <ArrowRight class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-blue-600" />
+                    </a>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Блог -->
+        <section data-section aria-labelledby="sec-blog">
+          <div class="mb-5 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+              <span class="grid h-8 w-8 place-items-center rounded-xl bg-blue-50 text-blue-600"><BookOpen class="h-4 w-4" /></span>
+              <h2 id="sec-blog" class="text-xl font-semibold tracking-tight text-slate-900">Блог о правах в Испании ({posts.length})</h2>
+            </div>
+            <a href="/blog" class="text-sm font-medium text-blue-600 hover:text-blue-700">Все статьи →</a>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {
+              posts.map((p) => (
+                <a
+                  href={postUrl(p)}
+                  data-item
+                  data-search={`${cardTitle(p)} ${p.data.category} ${postUrl(p)}`.toLowerCase()}
+                  class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-300"
+                >
+                  <div>
+                    <span class="inline-block rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">{p.data.category}</span>
+                    <p class="mt-2 font-semibold leading-snug text-slate-900 group-hover:text-blue-600">{cardTitle(p)}</p>
+                  </div>
+                  <p class="mt-3 text-xs text-slate-400">{p.data.readingTime} мин чтения · {postUrl(p)}</p>
+                </a>
+              ))
+            }
+          </div>
+        </section>
+
+        <!-- 4. Испанский для DGT (темы + все слова) -->
+        <section data-section aria-labelledby="sec-words">
+          <div class="mb-5 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+              <span class="grid h-8 w-8 place-items-center rounded-xl bg-blue-50 text-blue-600"><Languages class="h-4 w-4" /></span>
+              <h2 id="sec-words" class="text-xl font-semibold tracking-tight text-slate-900">Испанский для DGT: {WORD_SETS.length} тем</h2>
+            </div>
+            <a href={BASE} class="text-sm font-medium text-blue-600 hover:text-blue-700">Открыть тренажёр →</a>
+          </div>
+
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {
+              WORD_SETS.map((s) => {
+                const count = setWords(s).length;
+                const url = setUrl(s);
+                return (
+                  <a
+                    href={url}
+                    data-item
+                    data-search={`${s.title} ${s.short} ${url}`.toLowerCase()}
+                    class="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 transition-colors hover:border-blue-300"
+                  >
+                    <div class="min-w-0">
+                      <p class="truncate font-semibold text-slate-900 group-hover:text-blue-600">{s.short}</p>
+                      <p class="truncate text-xs text-slate-500">{plural(count, "слово", "слова", "слов")} · {url}</p>
+                    </div>
+                    <ArrowRight class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-blue-600" />
+                  </a>
+                );
+              })
+            }
+          </div>
+
+          <details data-words-details class="group/wd mt-5 rounded-3xl border border-slate-200 bg-slate-50/60">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">
+              <span>Все страницы терминов DGT ({sortedWords.length} слов по алфавиту)</span>
+              <ChevronDown class="h-4 w-4 text-slate-500 transition-transform group-open/wd:rotate-180" />
+            </summary>
+            <div class="border-t border-slate-200 p-5">
+              <div class="grid gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                {
+                  sortedWords.map((w) => {
+                    const url = wordUrl(w);
+                    return (
+                      <a
+                        href={url}
+                        data-item
+                        data-search={`${w.es} ${w.ru} ${url}`.toLowerCase()}
+                        class="truncate rounded-xl border border-slate-200/80 bg-white px-3 py-2 text-xs transition-colors hover:border-blue-300"
+                      >
+                        <span class="font-semibold text-slate-900">{cap(w.es)}</span>
+                        <span class="text-slate-500"> — {w.ru}</span>
+                      </a>
+                    );
+                  })
+                }
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- 5. Документы и технические файлы -->
+        <section data-section aria-labelledby="sec-legal">
+          <div class="mb-5 flex items-center gap-2.5">
+            <span class="grid h-8 w-8 place-items-center rounded-xl bg-blue-50 text-blue-600"><ShieldCheck class="h-4 w-4" /></span>
+            <h2 id="sec-legal" class="text-xl font-semibold tracking-tight text-slate-900">Документы и служебные файлы</h2>
+          </div>
+          <div class="grid gap-4 md:grid-cols-2">
+            <div class="rounded-3xl border border-slate-200 bg-white p-5">
+              <p class="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-500">
+                <FileText class="h-3.5 w-3.5" /> Юридические разделы
+              </p>
+              <ul class="space-y-2 text-sm">
+                {
+                  LEGAL_LINKS.map((l) => (
+                    <li data-item data-search={`${l.title} ${l.href}`.toLowerCase()}>
+                      <a href={l.href} class="flex items-center justify-between rounded-xl px-3 py-2 text-slate-700 transition-colors hover:bg-slate-50 hover:text-blue-600">
+                        <span>{l.title}</span>
+                        <span class="text-xs text-slate-400">{l.href}</span>
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+
+            <div class="rounded-3xl border border-slate-200 bg-white p-5">
+              <p class="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-500">
+                <Globe class="h-3.5 w-3.5" /> Для поисковых систем и ИИ
+              </p>
+              <ul class="space-y-2 text-sm">
+                {
+                  TECH_LINKS.map((l) => (
+                    <li data-item data-search={`${l.title} ${l.href}`.toLowerCase()}>
+                      <a href={l.href} class="flex items-center justify-between rounded-xl px-3 py-2 text-slate-700 transition-colors hover:bg-slate-50 hover:text-blue-600">
+                        <span>{l.title}</span>
+                        <span class="text-xs text-slate-400">{l.href}</span>
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</Base>
+
+<script>
+  const input = document.getElementById("sitemap-filter") as HTMLInputElement | null;
+  const status = document.querySelector<HTMLElement>("[data-filter-status]");
+  const items = [...document.querySelectorAll<HTMLElement>("[data-item]")];
+  const sections = [...document.querySelectorAll<HTMLElement>("[data-section]")];
+  const wordsDetails = document.querySelector<HTMLDetailsElement>("[data-words-details]");
+
+  input?.addEventListener("input", () => {
+    const q = input.value.trim().toLowerCase();
+    let visible = 0;
+
+    items.forEach((el) => {
+      const hit = !q || (el.dataset.search ?? "").includes(q);
+      el.hidden = !hit;
+      if (hit) visible++;
+    });
+
+    if (wordsDetails) {
+      if (q) {
+        const wordHits = [...wordsDetails.querySelectorAll<HTMLElement>("[data-item]")].some((el) => !el.hidden);
+        wordsDetails.open = wordHits;
+        wordsDetails.hidden = !wordHits;
+      } else {
+        wordsDetails.hidden = false;
+        wordsDetails.open = false;
+      }
+    }
+
+    sections.forEach((sec) => {
+      const hasVisible = [...sec.querySelectorAll<HTMLElement>("[data-item]")].some((el) => !el.hidden);
+      sec.hidden = !hasVisible;
+    });
+
+    if (status) {
+      if (!q) {
+        status.hidden = true;
+      } else {
+        status.textContent = visible ? `Найдено страниц: ${visible}` : "Ничего не найдено — попробуйте другое слово";
+        status.hidden = false;
+      }
+    }
+  });
+</script>

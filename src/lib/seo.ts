@@ -6,6 +6,7 @@ import { cardTitle, getPosts, modified, type Post } from "@/lib/blog";
 import { getPlans } from "@/lib/plans";
 import { FAQ_DATA } from "@/lib/home-faq";
 import { BASE, cap, hasPage, plural, setUrl, setWords, wordQuestions, wordSet, wordUrl, type Word, type WordSet } from "@/lib/words";
+import type { LandingPageData } from "@/data/landings";
 
 export const SITE_URL = "https://sdadim.eu";
 export const SITE_NAME = "Сдадим";
@@ -294,3 +295,38 @@ export function wordSeo(w: Word): PageSeo {
     ],
   };
 }
+
+/* ─── Коммерческие посадочные (города и сценарии) ─────────── */
+
+export function landingSeo(page: LandingPageData): PageSeo {
+  const url = `${SITE_URL}/${page.slug}`;
+  return {
+    title: page.seoTitle,
+    description: clip(page.seoDescription),
+    canonical: url,
+    ogTitle: page.ogTitle,
+    ogImage: abs(page.ogImage),
+    ogType: "website",
+    jsonLd: [
+      ldCourse(),
+      faqLd(page.faq),
+      breadcrumbs([
+        { name: "Главная", url: `${SITE_URL}/` },
+        { name: page.shortName, url },
+      ]),
+    ],
+  };
+}
+
+export const SITEMAP_HTML_SEO: PageSeo = {
+  title: "Карта сайта — все разделы, города, статьи и словарь DGT | Сдадим",
+  description: "Полная структура сайта Sdadim.eu: онлайн-курс теории DGT, страницы по городам Испании, сценарии подготовки, статьи блога и тренажёр испанских слов.",
+  canonical: `${SITE_URL}/karta-sayta`,
+  ogType: "website",
+  jsonLd: [
+    breadcrumbs([
+      { name: "Главная", url: `${SITE_URL}/` },
+      { name: "Карта сайта", url: `${SITE_URL}/karta-sayta` },
+    ]),
+  ],
+};

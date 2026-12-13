@@ -10,13 +10,19 @@ import { botLink } from "@/lib/home-links";
 import { cn } from "@/lib/utils";
 import SectionHead from "./SectionHead.astro";
 
+interface Props {
+  index?: string;
+  showSelfLink?: boolean;
+}
+const { index = "06", showSelfLink = true } = Astro.props;
+
 const plans = getPlans();
 const minPrice = Math.min(...plans.map((p) => p.price));
 ---
 
 <section id="pricing" class="cv-auto scroll-mt-16 border-t border-slate-100 py-20 md:py-28">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <SectionHead index="06" eyebrow="Цены" title="Один курс — три уровня поддержки" desc="Во всех тарифах одинаковые 16 живых уроков. Разница — в том, сколько мы делаем за вас." />
+    <SectionHead index={index} eyebrow="Цены" title="Один курс — три уровня поддержки" desc="Во всех тарифах одинаковые 16 живых уроков. Разница — в том, сколько мы делаем за вас." />
 
         <!-- Якорь цены: пакет теории в автошколе (MARKET, общий с квизом и статьёй о ценах) против нашего минимального тарифа -->
     <div class="mb-10 grid gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 sm:grid-cols-2">
@@ -194,6 +200,24 @@ const minPrice = Math.min(...plans.map((p) => p.price));
         <a href="#pricing" data-show-tab="groups" class="font-medium text-blue-600 hover:text-blue-700">Групповые тарифы</a>
       </p>
     </div>
+
+    {
+      showSelfLink && (
+        <div class="mt-8 flex flex-col gap-4 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-blue-600">Самостоятельный формат · как Duolingo</p>
+            <p class="mt-1 font-semibold text-slate-900">Готовитесь сами без преподавателя? Попробуйте интерактивный курс в Skilyapp — от 9,99 €/мес</p>
+            <p class="mt-1 text-sm text-slate-600">Короткие уроки по всем темам DGT, курс испанского, 3000+ вопросов и ИИ-наставник. Первые 3 дня бесплатно.</p>
+          </div>
+          <a
+            href="/samostoyatelnyy-kurs-dgt"
+            class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition-colors hover:border-blue-300 hover:text-blue-700"
+          >
+            Подробнее <ArrowRight class="h-4 w-4" />
+          </a>
+        </div>
+      )
+    }
   </div>
 </section>
 

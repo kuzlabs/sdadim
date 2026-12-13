@@ -74,3 +74,21 @@ export const SKILY_EXAM = {
   cta: "Тренироваться в Skilyapp",
   path: "/ru",
 } as const;
+
+export interface SkilyPlan {
+  id: string;
+  period: string;
+  price: string;
+  perMonth: string;
+  discount?: string;
+  badge?: string;
+  highlight?: boolean;
+}
+
+/** Тарифы Skilyapp Premium (синхронно со Skilyapp). Первые 3 дня бесплатно. */
+export const SKILY_PREMIUM_PLANS: SkilyPlan[] = [
+  { id: "1m", period: "1 месяц", price: "9,99 €", perMonth: "9,99 €/мес" },
+  { id: "3m", period: "3 месяца", price: "24,99 €", perMonth: "8,33 €/мес", discount: "−17%", badge: "Оптимально", highlight: true },
+  { id: "6m", period: "6 месяцев", price: "39,99 €", perMonth: "6,66 €/мес", discount: "−33%" },
+  { id: "1y", period: "1 год", price: "59,99 €", perMonth: "4,99 €/мес", discount: "−50%" },
+];
