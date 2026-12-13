@@ -99,6 +99,8 @@ export default {
   content: ["./src/**/*.{astro,ts,tsx,mdx}"],
   theme: {
     extend: {
+      /** Ширина контейнера сайта (шапка, футер, главная, блог, тренажёр) — одна на всех: max-w-6xl = 80rem вместо 72rem */
+      maxWidth: { "6xl": "80rem" },
       fontFamily: {
         sans: ["Inter Variable", "Inter", "system-ui", "sans-serif"],
       },
