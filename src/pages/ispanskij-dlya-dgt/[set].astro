@@ -5,8 +5,9 @@ import Trainer from "@/components/words/Trainer.astro";
 import GameGrid from "@/components/words/GameGrid.astro";
 import WordItem from "@/components/words/WordItem.astro";
 import Crumbs from "@/components/words/Crumbs.astro";
-import { BASE, WORD_SETS, plural, setUrl, setWords, type WordSet } from "@/lib/words";
+import { BASE, WORD_SETS, plural, setUrl, setWords, wordImg, type WordSet } from "@/lib/words";
 import { wordSetSeo } from "@/lib/seo";
+import { Volume2 } from "@lucide/astro";
 
 export function getStaticPaths() {
   return WORD_SETS.map((set) => ({ params: { set: set.slug }, props: { set } }));
@@ -24,8 +25,15 @@ const others = WORD_SETS.filter((s) => s.slug !== set.slug);
     <Crumbs items={[{ name: "Главная", href: "/" }, { name: "Испанский для DGT", href: BASE }, { name: set.short }]} />
 
     <header class="max-w-3xl">
-      <p class="text-5xl" aria-hidden="true">{set.emoji}</p>
-      <h1 class="mt-3 text-[1.9rem] font-extrabold leading-[1.12] tracking-tight text-slate-900 sm:text-4xl text-balance">{set.title}</h1>
+      <img
+        src={wordImg(set.img)}
+        alt=""
+        width="640"
+        height="480"
+        fetchpriority="high"
+        class="h-20 w-[106px] rounded-2xl bg-slate-100 object-cover ring-1 ring-slate-200 sm:h-24 sm:w-32"
+      />
+      <h1 class="mt-4 text-[1.9rem] font-extrabold leading-[1.12] tracking-tight text-slate-900 sm:text-4xl text-balance">{set.title}</h1>
       <p class="mt-4 text-lg leading-relaxed text-slate-600 text-pretty">{set.intro}</p>
       <p class="mt-3 text-sm text-slate-500">
         {plural(words.length, "слово", "слова", "слов")}{inExam > 0 && inExam < words.length && ` · ${inExam} встречаются в вопросах экзамена`} · выучено: <b class="tabular-nums text-slate-700" data-set-pct={set.module}>0%</b>
@@ -40,7 +48,7 @@ const others = WORD_SETS.filter((s) => s.slug !== set.slug);
 
     <section class="mt-14" aria-labelledby="list">
       <h2 id="list" class="text-xl font-bold text-slate-900">Все слова темы — от частых к редким</h2>
-      <p class="mt-1 text-sm text-slate-500">«в N вопр.» — в скольких официальных вопросах DGT встречается слово. 🔊 — послушать произношение.</p>
+      <p class="mt-1 text-sm text-slate-500">«в N вопр.» — в скольких официальных вопросах DGT встречается слово. <Volume2 class="inline h-3.5 w-3.5 align-[-2px]" aria-hidden="true" /> — послушать произношение.</p>
       <ul class="mt-5 grid grid-cols-1 gap-3 lg:grid-cols-2">
         {words.map((w, i) => <WordItem w={w} eager={i < 2} />)}
       </ul>
@@ -51,8 +59,9 @@ const others = WORD_SETS.filter((s) => s.slug !== set.slug);
       <div class="flex flex-wrap gap-2">
         {
           others.map((s) => (
-            <a href={setUrl(s)} class="rounded-full border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:border-blue-300 hover:text-blue-700">
-              {s.emoji} {s.short}
+            <a href={setUrl(s)} class="inline-flex items-center gap-2 rounded-full border border-slate-200 py-1.5 pl-1.5 pr-4 text-sm font-medium text-slate-700 transition hover:border-blue-300 hover:text-blue-700">
+              <img src={wordImg(s.img)} alt="" width="640" height="480" loading="lazy" decoding="async" class="h-6 w-8 rounded-full bg-slate-100 object-cover" />
+              <span>{s.short}</span>
             </a>
           ))
         }

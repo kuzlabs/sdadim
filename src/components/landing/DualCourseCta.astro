@@ -1,0 +1,97 @@
+---
+/**
+ * Двухуровневый CTA для страниц словаря (/ispanskij-dlya-dgt/slovo/...):
+ * переводит трафик терминов в два формата — самостоятельный курс как Duolingo (Skilyapp)
+ * или живой курс с преподавателем (Сдадим).
+ */
+import { ArrowRight, Check, GraduationCap, Smartphone } from "@lucide/astro";
+import { getPlans } from "@/lib/plans";
+import { courseMonthsText, lessonsText } from "@/lib/course";
+import { skilyUrl } from "@/lib/skily";
+
+interface Props {
+  word?: string;
+  topic?: string;
+  place?: string;
+}
+
+const { word, topic, place = "word-page" } = Astro.props;
+const minPrice = Math.min(...getPlans().map((p) => p.price));
+---
+
+<section class="mt-12 rounded-3xl border border-slate-200 bg-slate-50/80 p-5 sm:p-8" aria-labelledby="dual-course-cta">
+  <div class="max-w-2xl">
+    <p class="text-xs font-bold uppercase tracking-widest text-blue-600">Следующий шаг к экзамену DGT</p>
+    <h2 id="dual-course-cta" class="mt-1.5 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl text-balance">
+      {word ? `Термин «${word}» — только часть билетов. Пройдите всю теорию системно` : "Пройдите всю теорию DGT на русском системно"}
+    </h2>
+    <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+      {topic ? `В теме «${topic}» и других разделах экзамена важны не только слова, но и логика правил.` : "Важны не только отдельные слова, но и логика правил и ловушки формулировок."}{" "}
+      Выберите удобный формат подготовки:
+    </p>
+  </div>
+
+  <div class="mt-6 grid gap-4 md:grid-cols-2">
+    <div class="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+      <div class="flex items-center justify-between gap-2">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600">
+          <Smartphone class="h-3.5 w-3.5" /> Самостоятельно
+        </span>
+        <span class="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700">от 9,99 €/мес</span>
+      </div>
+      <h3 class="mt-3 text-lg font-bold text-slate-900">Интерактивный курс как Duolingo</h3>
+      <p class="mt-1.5 text-sm text-slate-600">Занимайтесь в телефоне в своём темпе — без привязки к расписанию.</p>
+      <ul class="mt-4 flex-1 space-y-2 text-sm text-slate-700">
+        <li class="flex items-start gap-2"><Check class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />Короткие уроки по всем темам DGT (/learning)</li>
+        <li class="flex items-start gap-2"><Check class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />Курс испанского под экзамен (/lingo)</li>
+        <li class="flex items-start gap-2"><Check class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />3000+ вопросов с переводом и ИИ-наставник</li>
+      </ul>
+      <div class="mt-5 flex flex-wrap items-center gap-2.5">
+        <a
+          href={skilyUrl("/learning", place)}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+        >
+          3 дня бесплатно <ArrowRight class="h-4 w-4" />
+        </a>
+        <a
+          href="/samostoyatelnyy-kurs-dgt"
+          class="inline-flex items-center justify-center rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-blue-300 hover:text-blue-700"
+        >
+          Подробнее
+        </a>
+      </div>
+    </div>
+
+    <div class="flex flex-col rounded-2xl bg-night p-5 text-white ring-1 ring-white/10 sm:p-6">
+      <div class="flex items-center justify-between gap-2">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#60a5fa]">
+          <GraduationCap class="h-3.5 w-3.5" /> С преподавателем
+        </span>
+        <span class="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-semibold text-white">от €{minPrice}</span>
+      </div>
+      <h3 class="mt-3 text-lg font-bold text-white">Живой онлайн-курс «Сдадим»</h3>
+      <p class="mt-1.5 text-sm text-white/70">9 из 10 студентов сдают теорию DGT с первой попытки за {courseMonthsText()}.</p>
+      <ul class="mt-4 flex-1 space-y-2 text-sm text-white/85">
+        <li class="flex items-start gap-2"><Check class="mt-0.5 h-4 w-4 shrink-0 text-[#34d399]" />{lessonsText("эфир")} на русском + записи</li>
+        <li class="flex items-start gap-2"><Check class="mt-0.5 h-4 w-4 shrink-0 text-[#34d399]" />Подписка Skilyapp включена в подарок</li>
+        <li class="flex items-start gap-2"><Check class="mt-0.5 h-4 w-4 shrink-0 text-[#34d399]" />Помощь куратора с Cita, Tasa и медкомиссией</li>
+      </ul>
+      <div class="mt-5 flex flex-wrap items-center gap-2.5">
+        <a
+          href="/#pricing"
+          class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#ffffff] px-4 py-2.5 text-sm font-semibold text-[#0f172a] transition-colors hover:bg-[#e2e8f0]"
+        >
+          Выбрать тариф <ArrowRight class="h-4 w-4" />
+        </a>
+        <a
+          href="/kurs-teorii-dgt-na-russkom"
+          class="inline-flex items-center justify-center rounded-xl border border-white/20 px-3.5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+        >
+          О курсе
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

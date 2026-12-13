@@ -6,6 +6,11 @@
 import { TESTIMONIALS } from "@/data/home/content";
 import SectionHead from "./SectionHead.astro";
 
+interface Props {
+  index?: string;
+}
+const { index = "07" } = Astro.props;
+
 const COLUMNS = [
   { items: TESTIMONIALS.slice(0, 3), duration: 28, class: "" },
   { items: TESTIMONIALS.slice(3, 6), duration: 34, class: "hidden md:block" },
@@ -15,7 +20,7 @@ const COLUMNS = [
 
 <section id="reviews" class="cv-auto scroll-mt-16 border-t border-slate-100 bg-slate-50/60 py-20 md:py-28">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <SectionHead index="07" eyebrow="Отзывы" title="Уже сдали с нами" desc="Барселона, Мадрид, Малага, Бильбао — разный возраст и уровень испанского." />
+    <SectionHead index={index} eyebrow="Отзывы" title="Уже сдали с нами" desc="Барселона, Мадрид, Малага, Бильбао — разный возраст и уровень испанского." />
     <div class="grid max-h-[640px] grid-cols-1 gap-4 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)] md:grid-cols-2 lg:grid-cols-3">
       {
         COLUMNS.map((col) => (

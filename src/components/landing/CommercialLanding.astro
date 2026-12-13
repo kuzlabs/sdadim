@@ -1,0 +1,384 @@
+---
+/**
+ * Шаблон коммерческой посадочной страницы (города и горячие сценарии).
+ * Переиспользует компоненты главной (HeroBadge, Included, Pricing, Testimonials, FinalCta, StickyBar)
+ * и рендерит уникальные блоки под интент конкретного запроса.
+ */
+import { ArrowRight, Check, Clock, MapPin, MessageCircle, ShieldCheck } from "@lucide/astro";
+import HeroBadge from "@/components/home/HeroBadge.astro";
+import SectionHead from "@/components/home/SectionHead.astro";
+import Included from "@/components/home/Included.astro";
+import Pricing from "@/components/home/Pricing.astro";
+import Testimonials from "@/components/home/Testimonials.astro";
+import FinalCta from "@/components/home/FinalCta.astro";
+import StickyBar from "@/components/home/StickyBar.astro";
+import Accordion from "@/components/article/Accordion.astro";
+import Crumbs from "@/components/words/Crumbs.astro";
+import { CITY_LANDINGS, SCENARIO_LANDINGS, type LandingPageData } from "@/data/landings";
+import { HERO_FACTS } from "@/data/home/content";
+import { botLink } from "@/lib/home-links";
+import { SKILY_PREMIUM_PLANS, skilyUrl } from "@/lib/skily";
+import { cardTitle, getPosts, postUrl } from "@/lib/blog";
+import { coverSrcSet } from "@/lib/covers";
+
+interface Props {
+  page: LandingPageData;
+}
+
+const { page } = Astro.props;
+
+const allPosts = await getPosts();
+const relatedPosts = page.relatedSlugs
+  .map((slug) => allPosts.find((p) => p.id === slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+const otherCities = CITY_LANDINGS.filter((c) => c.slug !== page.slug);
+const otherScenarios = SCENARIO_LANDINGS.filter((s) => s.slug !== page.slug);
+---
+
+<div class="bg-white text-slate-900">
+  <main>
+    <!-- Hero -->
+    <section id="hero" class="relative overflow-hidden">
+      <div aria-hidden="true" class="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_70%_40%,#000_20%,transparent_75%)]"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -top-16 right-[-10%] h-[520px] w-[620px] rounded-full bg-blue-100/60 blur-3xl"></div>
+
+      <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 pt-8 sm:px-6 md:pt-12 lg:grid-cols-[1.28fr_1fr] lg:gap-16 lg:pb-24 lg:pt-16">
+        <div>
+          <Crumbs items={[{ name: "Главная", href: "/" }, { name: page.shortName }]} />
+          <div class="mb-6 flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+              {page.kind === "city" ? <MapPin class="h-3.5 w-3.5" /> : <ShieldCheck class="h-3.5 w-3.5" />}
+              {page.eyebrow}
+            </span>
+            <div class="min-h-[32px]"><HeroBadge /></div>
+          </div>
+
+          <h1 class="text-[2.25rem] font-semibold leading-[1.06] tracking-[-0.03em] text-slate-900 sm:text-5xl lg:text-[3.25rem] text-balance">
+            {page.h1Main} <span class="text-slate-400">{page.h1Accent}</span>
+          </h1>
+          <p class="mt-5 max-w-xl text-lg leading-relaxed text-slate-600 text-pretty">{page.lead}</p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            {
+              page.selfPace ? (
+                <>
+                  <a
+                    href={skilyUrl("/learning", "landing-self-hero")}
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-base font-semibold text-white shadow-[0_1px_0_rgba(255,255,255,0.2)_inset,0_8px_20px_-8px_rgba(37,99,235,0.6)] transition-colors hover:bg-blue-700"
+                  >
+                    Попробовать 3 дня бесплатно <ArrowRight class="h-4 w-4" />
+                  </a>
+                  <a
+                    href="#self-pricing"
+                    class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3.5 text-base font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
+                  >
+                    Тарифы от 9,99 €
+                  </a>
+                </>
+              ) : (
+                <>
+                  <a
+                    href="#pricing"
+                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-base font-semibold text-white shadow-[0_1px_0_rgba(255,255,255,0.2)_inset,0_8px_20px_-8px_rgba(37,99,235,0.6)] transition-colors hover:bg-blue-700"
+                  >
+                    Выбрать тариф <ArrowRight class="h-4 w-4" />
+                  </a>
+                  <a
+                    href={botLink(page.botParam, null)}
+                    target="_blank"
+                    rel="noreferrer"
+                    class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3.5 text-base font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
+                  >
+                    <MessageCircle class="h-4 w-4 text-blue-600" />
+                    Задать вопрос куратору
+                  </a>
+                </>
+              )
+            }
+          </div>
+
+          <dl class="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-slate-200 pt-6 sm:gap-6">
+            {
+              HERO_FACTS.map((f) => (
+                <div>
+                  <dt class="whitespace-nowrap text-lg font-semibold tracking-tight text-slate-900 tabular-nums sm:text-2xl">{f.value}</dt>
+                  <dd class="mt-1 text-[13px] leading-snug text-slate-500 sm:text-sm">{f.label}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+
+        <!-- Локальная или сценарийная памятка -->
+        <aside class="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_24px_48px_-24px_rgba(15,23,42,0.16)] sm:p-8">
+          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-blue-600">{page.quickCard.badge}</p>
+          <h2 class="mt-2 text-xl font-semibold tracking-tight text-slate-900">{page.quickCard.title}</h2>
+          <dl class="mt-5 divide-y divide-slate-100 border-y border-slate-100">
+            {
+              page.quickCard.rows.map((r) => (
+                <div class="flex flex-col gap-0.5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <dt class="text-sm text-slate-500">{r.label}</dt>
+                  <dd class="text-sm font-semibold text-slate-900 sm:text-right">{r.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="mt-4 text-xs leading-relaxed text-slate-500">{page.quickCard.note}</p>
+          <a
+            href={page.selfPace ? "#self-pricing" : "#pricing"}
+            class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-inverse px-5 py-3 text-sm font-semibold text-on-inverse transition-colors hover:bg-inverse/85"
+          >
+            Посмотреть тарифы <ArrowRight class="h-4 w-4" />
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 01. Специфика города / сценария -->
+    <section class="cv-auto border-t border-slate-100 bg-slate-50/60 py-20 md:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <SectionHead index="01" eyebrow={page.detailsHead.eyebrow} title={page.detailsHead.title} desc={page.detailsHead.desc} />
+        <div class="grid gap-5 md:grid-cols-3">
+          {
+            page.details.map((card, i) => (
+              <div class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-blue-600/10 text-xs font-bold tabular-nums text-blue-600">
+                  0{i + 1}
+                </span>
+                <h3 class="mt-5 text-lg font-semibold text-slate-900 text-balance">{card.title}</h3>
+                <p class="mt-2.5 text-[15px] leading-relaxed text-slate-600">{card.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Сравнение вариантов -->
+    <section class="cv-auto border-t border-slate-100 py-20 md:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <SectionHead index="02" eyebrow="Сравнение" title={page.comparisonHead.title} desc={page.comparisonHead.desc} />
+        <div class="overflow-x-auto rounded-3xl border border-slate-200 bg-white">
+          <table class="w-full min-w-[680px] border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <th class="px-5 py-4">Критерий</th>
+                <th class="px-5 py-4">Очная автошкола</th>
+                <th class="px-5 py-4">Сами без курса</th>
+                <th class="bg-blue-600/5 px-5 py-4 text-blue-700">Онлайн-курс Сдадим</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              {
+                page.comparisonRows.map((row) => (
+                  <tr>
+                    <td class="px-5 py-4 font-semibold text-slate-900">{row.label}</td>
+                    <td class="px-5 py-4 text-slate-600">{row.school}</td>
+                    <td class="px-5 py-4 text-slate-600">{row.self}</td>
+                    <td class="bg-blue-600/5 px-5 py-4 font-medium text-slate-900">
+                      <span class="inline-flex items-start gap-2">
+                        <Check class="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+                        <span>{row.sdadim}</span>
+                      </span>
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Пошаговый маршрут -->
+    <section class="cv-auto border-t border-slate-100 bg-slate-50/60 py-20 md:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <SectionHead index="03" eyebrow="План" title={page.stepsHead.title} desc={page.stepsHead.desc} />
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            page.steps.map((step, i) => (
+              <div class="flex flex-col rounded-3xl border border-slate-200 bg-white p-6">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Шаг {i + 1}</span>
+                  <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">{step.time}</span>
+                </div>
+                <h3 class="mt-4 text-base font-semibold text-slate-900">{step.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">{step.desc}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Что входит в курс -->
+    <Included />
+
+    {
+      page.selfPace && (
+        <section id="self-pricing" class="cv-auto scroll-mt-16 border-t border-slate-100 py-20 md:py-24">
+          <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <SectionHead
+              index="05"
+              eyebrow="Подписка Skilyapp Premium"
+              title="Выберите срок самостоятельной подготовки"
+              desc="Первые 3 дня бесплатно. Включены интерактивный курс DGT по темам учебника, курс испанского (/lingo), все 3000+ вопросов и ИИ-наставник без лимитов."
+            />
+
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {SKILY_PREMIUM_PLANS.map((sp) => (
+                <div
+                  class:list={[
+                    "flex flex-col rounded-3xl p-6 transition-shadow",
+                    sp.highlight
+                      ? "bg-night text-white ring-1 ring-white/5 shadow-[0_24px_48px_-24px_rgba(15,23,42,0.6)]"
+                      : "border border-slate-200 bg-white",
+                  ]}
+                >
+                  <div class="mb-3 flex h-6 items-center justify-between gap-2">
+                    <span class:list={["text-sm font-semibold", sp.highlight ? "text-white/80" : "text-slate-600"]}>{sp.period}</span>
+                    {sp.badge && <span class="rounded-full bg-blue-600 px-2.5 py-0.5 text-xs font-semibold text-white">{sp.badge}</span>}
+                    {!sp.badge && sp.discount && (
+                      <span class="rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-700">{sp.discount}</span>
+                    )}
+                  </div>
+                  <p class:list={["text-4xl font-semibold tracking-tight tabular-nums", sp.highlight ? "text-white" : "text-slate-900"]}>{sp.price}</p>
+                  <p class:list={["mt-1 text-xs", sp.highlight ? "text-white/60" : "text-slate-500"]}>{sp.perMonth}</p>
+                  <a
+                    href={skilyUrl("/learning", `landing-self-${sp.id}`)}
+                    target="_blank"
+                    rel="noopener"
+                    class:list={[
+                      "mt-6 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-colors",
+                      sp.highlight ? "bg-blue-600 text-white hover:bg-blue-500" : "bg-slate-100 text-slate-900 hover:bg-slate-200",
+                    ]}
+                  >
+                    Начать 3 дня бесплатно <ArrowRight class="h-4 w-4" />
+                  </a>
+                </div>
+              ))}
+            </div>
+
+            <div class="mt-6 flex flex-col gap-4 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p class="font-semibold text-slate-900">Внутри также курс испанского для DGT (/lingo)</p>
+                <p class="mt-1 text-sm text-slate-600">Если в процессе решите пойти на живой поток с преподавателем — тарифы курса «Сдадим» ниже.</p>
+              </div>
+              <div class="flex flex-wrap gap-2.5 shrink-0">
+                <a
+                  href={skilyUrl("/lingo", "landing-self-lingo")}
+                  target="_blank"
+                  rel="noopener"
+                  class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-blue-300 hover:text-blue-700"
+                >
+                  Открыть /lingo →
+                </a>
+                <a href="#pricing" class="rounded-xl bg-inverse px-4 py-2.5 text-sm font-semibold text-on-inverse transition-colors hover:bg-inverse/85">
+                  Живой курс с преподавателем ↓
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    <!-- 05/06. Тарифы (живые цены из Supabase) -->
+    <Pricing index={page.selfPace ? "06" : "05"} showSelfLink={!page.selfPace} />
+
+    <!-- 06/07. Отзывы с реальными Apto -->
+    <Testimonials index={page.selfPace ? "07" : "06"} />
+
+    <!-- 07/08. FAQ по теме посадочной -->
+    <section id="faq" class="cv-auto scroll-mt-16 border-t border-slate-100 py-20 md:py-24">
+      <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <div>
+          <SectionHead index={page.selfPace ? "08" : "07"} eyebrow="Вопросы" title={page.faqTitle} />
+        </div>
+        <div>
+          <Accordion items={page.faq.map((f) => ({ question: f.q, answer: f.a }))} />
+        </div>
+      </div>
+    </section>
+
+    <!-- 08/09. Полезные статьи и другие направления -->
+    <section class="cv-auto border-t border-slate-100 bg-slate-50/60 py-20 md:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <SectionHead index={page.selfPace ? "09" : "08"} eyebrow="Материалы и маршруты" title="Что почитать перед стартом" />
+
+        {
+          relatedPosts.length > 0 && (
+            <div class="grid gap-5 md:grid-cols-3">
+              {relatedPosts.map((p) => (
+                <a href={postUrl(p)} class="group flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white transition-shadow hover:shadow-md">
+                  <div class="h-44 overflow-hidden">
+                    <img
+                      src={p.data.cover}
+                      srcset={coverSrcSet(p.data.cover)}
+                      sizes="(min-width: 768px) 360px, 100vw"
+                      alt=""
+                      width="1600"
+                      height="1000"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div class="flex flex-1 flex-col p-6">
+                    <span class="mb-2 flex items-center gap-1.5 text-xs text-slate-400">
+                      <Clock class="h-3.5 w-3.5" /> {p.data.readingTime} мин чтения
+                    </span>
+                    <h3 class="text-base font-semibold leading-snug text-slate-900 transition-colors group-hover:text-blue-600">{cardTitle(p)}</h3>
+                    <p class="mt-2 line-clamp-2 text-sm text-slate-600">{p.data.excerpt}</p>
+                    <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-blue-600">
+                      Читать <ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          )
+        }
+
+        <div class="mt-12 grid gap-6 border-t border-slate-200 pt-10 md:grid-cols-2">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Города Испании</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              {
+                otherCities.map((c) => (
+                  <a
+                    href={`/${c.slug}`}
+                    class="rounded-full border border-slate-200 bg-white px-4 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:border-blue-300 hover:text-blue-700"
+                  >
+                    {c.shortName}
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Сценарии подготовки</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              {
+                otherScenarios.map((s) => (
+                  <a
+                    href={`/${s.slug}`}
+                    class="rounded-full border border-slate-200 bg-white px-4 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:border-blue-300 hover:text-blue-700"
+                  >
+                    {s.shortName}
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <FinalCta />
+  </main>
+  <StickyBar />
+</div>

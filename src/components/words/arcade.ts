@@ -34,7 +34,7 @@ export function intro(ctx: Ctx, mode: ModeId, rules: [string, string][], start: 
     h(
       "div.wt-intro.is-" + info.color,
       {},
-      h("div.wt-intro-icon", { "aria-hidden": "true" }, info.emoji),
+      h("div.wt-intro-icon", { "aria-hidden": "true", html: ICON[info.icon] }),
       h("h2", {}, info.title),
       h("ul", {}, ...rules.map(([icon, text]) => h("li", {}, h("span", { "aria-hidden": "true", html: icon }), h("span", { html: text })))),
       best != null ? h("p.wt-intro-best", { html: `${ICON.trophy} Ваш рекорд: ${best}${mode === "pairs" ? " с" : ""}` }) : null,
@@ -88,7 +88,7 @@ export function radar(ctx: Ctx) {
 
   const hud = () => {
     const m = mult();
-    ctx.setHud(`<span class="wt-time${secs <= 10 ? " is-hot" : ""}">⏱ ${Math.max(0, secs)}</span>${m > 1 ? `<span class="wt-mult is-x${m}">×${m}</span>` : ""}<span class="wt-score">${score}</span>`);
+    ctx.setHud(`<span class="wt-time${secs <= 10 ? " is-hot" : ""}">${ICON.timer} ${Math.max(0, secs)}</span>${m > 1 ? `<span class="wt-mult is-x${m}">×${m}</span>` : ""}<span class="wt-score">${score}</span>`);
   };
 
   /** Старая карточка улетает в сторону ответа, следующая уже лежит под ней. */
@@ -211,9 +211,9 @@ export function radar(ctx: Ctx) {
   };
 
   intro(ctx, "radar", [
-    ["🇪🇸", "Испанское слово и перевод. <b>Верный</b> — жмите ✓ или смахните вправо, <b>неверный</b> — ✕ или влево."],
-    ["🔥", "Серия без ошибок умножает очки: ×2, ×3, до <b>×4</b>."],
-    ["⏱", "60 секунд. Ошибка отнимает <b>2 секунды</b> и сбрасывает серию."],
+    [ICON.globe, "Испанское слово и перевод. <b>Верный</b> — жмите ✓ или смахните вправо, <b>неверный</b> — ✕ или влево."],
+    [ICON.flame, "Серия без ошибок умножает очки: ×2, ×3, до <b>×4</b>."],
+    [ICON.timer, "60 секунд. Ошибка отнимает <b>2 секунды</b> и сбрасывает серию."],
   ], () => {
     ctx.stage.replaceChildren(wrap);
     deal();
@@ -234,7 +234,7 @@ export function pairs(ctx: Ctx) {
   const mistakes = new Map<string, Word>();
   let run = 0, best = 0, t0 = 0, timer = 0;
   const elapsed = () => (t0 ? (performance.now() - t0) / 1000 : 0) + penalty;
-  const hud = () => ctx.setHud(`<span class="wt-score">⏱ ${elapsed().toFixed(1)} с</span>`);
+  const hud = () => ctx.setHud(`<span class="wt-score">${ICON.timer} ${elapsed().toFixed(1)} с</span>`);
 
   const round = () => {
     const set: Word[] = [];
@@ -303,9 +303,9 @@ export function pairs(ctx: Ctx) {
     ctx.finish({ correct: matched, total: matched + errors, mistakes: [...mistakes.values()], xp: Math.max(10, Math.round(60 - t / 2)), score: t, scoreLabel: "секунд", lowerBetter: true, combo: best });
   };
   intro(ctx, "pairs", [
-    ["🔗", "Нажмите испанское слово, потом его перевод — пара исчезнет."],
-    ["🏁", `${ROUNDS} раунда по ${PAIRS} пар. Чем быстрее, тем лучше.`],
-    ["⏱", "Ошибка — <b>плюс 2 секунды</b> к времени."],
+    [ICON.link, "Нажмите испанское слово, потом его перевод — пара исчезнет."],
+    [ICON.flag, `${ROUNDS} раунда по ${PAIRS} пар. Чем быстрее, тем лучше.`],
+    [ICON.timer, "Ошибка — <b>плюс 2 секунды</b> к времени."],
   ], () => {
     t0 = performance.now();
     timer = window.setInterval(() => (ctx.alive() ? hud() : clearInterval(timer)), 100);

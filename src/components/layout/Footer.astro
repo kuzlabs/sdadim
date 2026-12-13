@@ -1,5 +1,6 @@
 ---
 import { ArrowUpRight } from "@lucide/astro";
+import { LANDING_PAGES } from "@/data/landings";
 
 /** [0] — разделы в верхней строке, [1] — юридические ссылки в нижней */
 const COLUMNS = [
@@ -20,6 +21,7 @@ const COLUMNS = [
       { href: "/legal/privacy", label: "Конфиденциальность" },
       { href: "/legal/cookies", label: "Cookies" },
       { href: "/legal/refund", label: "Возврат" },
+      { href: "/karta-sayta", label: "Карта сайта" },
     ],
   },
 ];
@@ -38,7 +40,12 @@ const COLUMNS = [
       </nav>
     </div>
 
-    <div class="mt-6 flex flex-col gap-3 border-t border-slate-200 pt-5 text-xs text-slate-400 lg:flex-row lg:items-center lg:justify-between">
+    <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-slate-200/80 pt-4 text-xs text-slate-500">
+      <span class="font-medium text-slate-400">Направления:</span>
+      {LANDING_PAGES.map((l) => <a href={`/${l.slug}`} class="transition-colors hover:text-slate-900">{l.shortName}</a>)}
+    </div>
+
+    <div class="mt-5 flex flex-col gap-3 border-t border-slate-200 pt-5 text-xs text-slate-400 lg:flex-row lg:items-center lg:justify-between">
       <p>© {new Date().getFullYear()} Sdadim.eu · Проект Skilyapp · Не автошкола, документы DGT не выдаёт · <a href="mailto:support@skilyapp.com" class="hover:text-slate-700">support@skilyapp.com</a></p>
       <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
         {COLUMNS[1].links.map((l) => <a href={l.href} class="transition-colors hover:text-slate-700">{l.label}</a>)}

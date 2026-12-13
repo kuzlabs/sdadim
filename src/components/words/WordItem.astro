@@ -1,6 +1,7 @@
 ---
 /** Слово в списке темы: картинка, испанское слово (ссылка на его страницу, если она есть), озвучка, перевод, толкование. */
 import { hasPage, wordImg, wordUrl, type Word } from "@/lib/words";
+import { Volume2 } from "@lucide/astro";
 
 interface Props {
   w: Word;
@@ -28,7 +29,7 @@ const { w, eager } = Astro.props;
   <div class="min-w-0 flex-1 [overflow-wrap:anywhere]">
     <div class="flex flex-wrap items-center gap-x-2">
       {hasPage(w) ? <a href={wordUrl(w)} class="text-lg font-bold text-slate-900 hover:text-blue-700">{w.es}</a> : <span class="text-lg font-bold text-slate-900">{w.es}</span>}
-      <button type="button" data-say={w.es} class="rounded-lg px-1 text-base leading-none hover:bg-slate-100" aria-label={`Произнести ${w.es}`}>🔊</button>
+      <button type="button" data-say={w.es} class="inline-grid h-7 w-7 place-items-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-blue-600" aria-label={`Произнести ${w.es}`}><Volume2 class="h-4 w-4" /></button>
       {w.q > 0 && <span class="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700">в {w.q} вопр.</span>}
     </div>
     <p class="font-medium text-blue-700">{w.ru}</p>

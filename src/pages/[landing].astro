@@ -1,0 +1,16 @@
+---
+import Base from "@/layouts/Base.astro";
+import CommercialLanding from "@/components/landing/CommercialLanding.astro";
+import { LANDING_PAGES, type LandingPageData } from "@/data/landings";
+import { landingSeo } from "@/lib/seo";
+
+export function getStaticPaths() {
+  return LANDING_PAGES.map((page) => ({ params: { landing: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: LandingPageData };
+---
+
+<Base seo={landingSeo(page)}>
+  <CommercialLanding page={page} />
+</Base>
