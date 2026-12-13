@@ -33,16 +33,7 @@ import StickyBar from "@/components/home/StickyBar.astro";
 </Base>
 
 <script>
-  import { loadStreams } from "@/lib/course-data";
   import { botLink, QUIZ_EVENT } from "@/lib/home-links";
-  import { openStreams, startLine } from "@/lib/streams";
-
-  // Финальный блок: дата ближайшего старта
-  loadStreams().then((streams) => {
-    const next = openStreams(streams)[0];
-    const el = document.querySelector("[data-next-start]");
-    if (next && el) el.textContent = `${startLine(next)}.`;
-  });
 
   // Калькулятор пройден — код ответов во все ссылки в бот
   addEventListener(QUIZ_EVENT, (e) => {
