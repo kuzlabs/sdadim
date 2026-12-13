@@ -3,7 +3,7 @@ import { ArrowRight } from "@lucide/astro";
 import { HERO_FACTS } from "@/data/home/content";
 import HeroBadge from "./HeroBadge.astro";
 import CourseChecklist from "./CourseChecklist.astro";
-import HeroProof from "./HeroProof.astro";
+import HeroTerms from "./HeroTerms.astro";
 ---
 
 <section id="hero" class="relative overflow-hidden">
@@ -18,7 +18,7 @@ import HeroProof from "./HeroProof.astro";
         Теория на права в Испании. <span class="text-slate-400">На русском.</span>
       </h1>
       <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 text-pretty">
-        Онлайн-курс подготовки к экзамену DGT: объясняем правила простым языком, учим нужным испанским словам и помогаем с документами.
+        Курс к экзамену DGT, сделанный для русскоязычных: разбираем каждый испанский термин и формулировку из вопросов, объясняем логику правил и помогаем с документами.
       </p>
       <div class="mt-9 flex flex-col gap-3 sm:flex-row">
         <a
@@ -39,9 +39,10 @@ import HeroProof from "./HeroProof.astro";
         }
       </dl>
     </div>
-    <div class="grid gap-4">
-      <CourseChecklist compact />
-      <HeroProof />
+    <!-- Квиз пройден — карточку слов прячем, чтобы правая колонка не перерастала левую -->
+    <div class="grid gap-4 [&:has([data-done]:not([hidden]))_[data-hero-terms]]:hidden">
+      <CourseChecklist />
+      <HeroTerms />
     </div>
   </div>
 </section>
