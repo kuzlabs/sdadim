@@ -3,14 +3,13 @@ import { ArrowRight } from "@lucide/astro";
 import { HERO_FACTS } from "@/data/home/content";
 import HeroBadge from "./HeroBadge.astro";
 import CourseChecklist from "./CourseChecklist.astro";
-import HeroTerms from "./HeroTerms.astro";
 ---
 
 <section id="hero" class="relative overflow-hidden">
   <div aria-hidden="true" class="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_70%_40%,#000_20%,transparent_75%)]"></div>
   <div aria-hidden="true" class="pointer-events-none absolute -top-16 right-[-10%] h-[520px] w-[620px] rounded-full bg-blue-100/60 blur-3xl"></div>
 
-  <div class="relative mx-auto grid max-w-6xl items-start gap-14 px-4 pb-20 pt-10 sm:px-6 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-28 lg:pt-20">
+  <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-4 pb-20 pt-10 sm:px-6 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-28 lg:pt-20">
     <div>
       <!-- Место под плашку потока занято заранее — без сдвига вёрстки, когда придут данные -->
       <div class="mb-7 min-h-[32px]"><HeroBadge /></div>
@@ -39,10 +38,7 @@ import HeroTerms from "./HeroTerms.astro";
         }
       </dl>
     </div>
-    <!-- Квиз пройден — карточку слов прячем, чтобы правая колонка не перерастала левую -->
-    <div class="grid gap-4 [&:has([data-done]:not([hidden]))_[data-hero-terms]]:hidden">
-      <CourseChecklist />
-      <HeroTerms />
-    </div>
+    <!-- Квиз по центру левой колонки: даже с результатом (расчёт свёрнут) он ниже неё, вёрстка не прыгает -->
+    <CourseChecklist />
   </div>
 </section>

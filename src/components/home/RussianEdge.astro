@@ -1,13 +1,13 @@
 ---
 /**
- * УТП: экзамен на испанском — объясняем на русском. Ложные друзья (turismo…) — в HeroTerms, здесь другие слова. Карточки — настоящие слова словаря
+ * УТП: экзамен на испанском — объясняем на русском. Карточки — настоящие слова словаря
  * (src/data/words.json, `npm run words:sync`): перевод, ловушка (h), пример из вопроса DGT и сколько раз слово встречается.
  */
 import { ArrowRight, BookA, Lightbulb, MessageSquareText } from "@lucide/astro";
 import { BASE, WORDS, wordUrl, type Word } from "@/lib/words";
 import SectionHead from "./SectionHead.astro";
 
-const TERMS = ["calzada", "arcen", "sentido"].map((id) => WORDS.find((w) => w.id === id)).filter(Boolean) as Word[];
+const TERMS = ["turismo", "calzada", "arcen"].map((id) => WORDS.find((w) => w.id === id)).filter(Boolean) as Word[];
 
 const POINTS = [
   { icon: BookA, title: "Каждый термин — по-русски", desc: "Перевод, толкование и чем слово отличается от похожего. Calzada, arcén, vía — больше не одно и то же." },
