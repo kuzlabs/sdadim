@@ -14,6 +14,7 @@ import * as fx from "./fx";
 import { radar, pairs } from "./arcade";
 import { road } from "./road";
 import { h, picture } from "./dom";
+import { ICON } from "./icons";
 import { loadWords } from "./data";
 
 export type Summary = {
@@ -116,18 +117,18 @@ export async function open(mode: ModeId, module?: string, only?: Word[], again =
 
   const bar = h("i");
   const hud = h("div.wt-hud");
-  const muteBtn = h("button.wt-icon", { type: "button", "aria-label": "Звук", title: "Звук" }, p.mute ? "🔇" : "🔊");
+  const muteBtn = h("button.wt-icon", { type: "button", "aria-label": "Звук", title: "Звук", html: p.mute ? ICON.mute : ICON.sound });
   muteBtn.onclick = () => {
     p.mute = !p.mute;
     fx.setMuted(p.mute);
-    muteBtn.textContent = p.mute ? "🔇" : "🔊";
+    muteBtn.innerHTML = p.mute ? ICON.mute : ICON.sound;
     E.save(p);
   };
   const stage = h("main.wt-stage");
   const barBox = h("div.wt-bar", {}, bar);
   const streakEl = h("span.wt-streak", { "aria-live": "polite" });
   root.replaceChildren(
-    h("header.wt-top", {}, h("button.wt-icon", { type: "button", "aria-label": "Закрыть", title: "Закрыть (Esc)", onclick: () => close() }, "✕"), h("div.wt-title", {}, `${info.emoji} ${info.title}`), barBox, streakEl, hud, muteBtn),
+    h("header.wt-top", {}, h("button.wt-icon", { type: "button", "aria-label": "Закрыть", title: "Закрыть (Esc)", onclick: () => close(), html: ICON.x }), h("div.wt-title", { html: `${ICON[info.icon]} ${info.title}` }), barBox, streakEl, hud, muteBtn),
     stage,
   );
   root.dataset.mode = mode;
@@ -219,7 +220,7 @@ function results(mode: ModeId, module: string | undefined, s: Summary, p: E.Prog
 
   const tone = levelUp || record ? "gold" : perfect || acc >= 70 ? "ok" : "calm";
   const title = levelUp ? "Новый ранг!" : record ? "Новый рекорд!" : perfect ? "Без единой ошибки!" : acc >= 70 ? "Отличный результат" : acc >= 40 ? "Неплохо, но можно лучше" : "Слова ещё новые — повторим";
-  const emoji = levelUp ? rank.emoji : record ? "🏆" : perfect ? "🌟" : acc >= 70 ? "🎉" : "💪";
+  const badge = levelUp ? ICON[rank.icon] : record ? ICON.trophy : perfect ? ICON.star : acc >= 70 ? ICON.award : ICON.zap;
   const celebrate = levelUp || record || perfect || goalNow;
 
   // Главное число: очки (секунды) в аркаде, точность — в упражнениях.
@@ -234,15 +235,15 @@ function results(mode: ModeId, module: string | undefined, s: Summary, p: E.Prog
         : s.scoreLabel ?? "очков"
     : `${s.correct} из ${s.total} верно`;
 
-  const chip = (icon: string, text: string, cls = "") => h("span.wt-chip" + cls, {}, h("span", { "aria-hidden": "true" }, icon), text);
+  const chip = (icon: string, text: string, cls = "") => h("span.wt-chip" + cls, {}, h("span", { "aria-hidden": "true", html: icon }), text);
   const xpNum = h("span", {}, "+0");
-  const xpChip = h("span.wt-chip.is-xp", {}, h("span", { "aria-hidden": "true" }, "⚡"), xpNum, " XP");
+  const xpChip = h("span.wt-chip.is-xp", {}, h("span", { "aria-hidden": "true", html: ICON.zap }), xpNum, " XP");
   const chips = h(
     "div.wt-chips",
     {},
     xpChip,
-    arcade && s.total ? chip("🎯", `${s.correct}/${s.total} верно`) : null,
-    s.combo && s.combo >= 3 ? chip("🔥", `серия ${s.combo}`) : null,
+    arcade && s.total ? chip(ICON.target, `${s.correct}/${s.total} верно`) : null,
+    s.combo && s.combo >= 3 ? chip(ICON.flame, `серия ${s.combo}`) : null,
   );
 
   // Ранг: полоса докручивается от «было» к «стало».
@@ -256,18 +257,18 @@ function results(mode: ModeId, module: string | undefined, s: Summary, p: E.Prog
   const progress = h(
     "div.wt-res-rank",
     {},
-    h("span.wt-res-rank-emoji", { "aria-hidden": "true" }, rank.emoji),
+    h("span.wt-res-rank-emoji", { "aria-hidden": "true", html: ICON[rank.icon] }),
     h(
       "div.wt-res-rank-body",
       {},
       h("div", {}, h("b", {}, rank.name), h("span", {}, rank.next ? `${p.xp} / ${rank.next.xp} XP` : `${p.xp} XP`)),
       h("div.wt-meter", {}, fill),
-      h("small", {}, goalFrac >= 1 ? (goalNow ? "Цель дня выполнена! 🎯" : "Цель дня выполнена") : `Цель дня: ещё ${E.DAILY_GOAL - p.today.xp} XP`),
+      h("small", {}, goalFrac >= 1 ? "Цель дня выполнена" : `Цель дня: ещё ${E.DAILY_GOAL - p.today.xp} XP`),
     ),
     goal,
   );
 
-  const again = h("button.wt-btn" + (s.mistakes.length ? "" : ".is-primary"), { type: "button", onclick: () => open(mode, module, undefined, true) }, "↻ Ещё раз");
+  const again = h("button.wt-btn" + (s.mistakes.length ? "" : ".is-primary"), { type: "button", onclick: () => open(mode, module, undefined, true), html: `${ICON.rotate} Ещё раз` });
   const fix = s.mistakes.length ? h("button.wt-btn.is-primary", { type: "button", onclick: () => open("daily", module, s.mistakes.slice(0, 8)) }, `Повторить ошибки · ${Math.min(8, s.mistakes.length)}`) : null;
   const main = fix ?? again;
 
@@ -277,7 +278,7 @@ function results(mode: ModeId, module: string | undefined, s: Summary, p: E.Prog
     h(
       "section.wt-res-hero.is-" + tone,
       {},
-      h("div.wt-res-badge", { "aria-hidden": "true" }, emoji),
+      h("div.wt-res-badge", { "aria-hidden": "true", html: badge }),
       h("p.wt-res-kicker", {}, levelUp ? `${rank.name}` : MODES.find((m) => m.id === mode)!.title),
       h("h2", {}, title),
       big,
@@ -299,7 +300,7 @@ function results(mode: ModeId, module: string | undefined, s: Summary, p: E.Prog
                 {},
                 picture(w, "is-thumb") ?? h("span.wt-pic.is-thumb.is-empty"),
                 h("div", {}, h("b", {}, w.es), h("span", {}, w.ru)),
-                h("button.wt-say", { type: "button", "aria-label": `Произнести ${w.es}`, onclick: () => fx.speak(w.es) }, "🔊"),
+                h("button.wt-say", { type: "button", "aria-label": `Произнести ${w.es}`, onclick: () => fx.speak(w.es), html: ICON.sound }),
               ),
             ),
           ),
@@ -447,7 +448,7 @@ function render(ctx: Ctx, step: Step, done: (ok: boolean) => void, next: () => v
     const el = h(
       "div.wt-sheet" + (ok ? ".is-ok" : ".is-bad"),
       { role: "status" },
-      h("div.wt-sheet-body", {}, h("b", {}, ok ? E.pick(["Верно!", "Точно!", "Отлично!", "Так держать!"]) : "Правильный ответ:"), h("div.wt-sheet-word", {}, h("button.wt-say", { type: "button", "aria-label": "Произнести", onclick: () => fx.speak(w.es) }, "🔊"), h("span", {}, h("b", {}, w.es), ` — ${w.ru}`)), extra ?? null, w.h ? h("p.wt-hint", {}, `💡 ${w.h}`) : null),
+      h("div.wt-sheet-body", {}, h("b", {}, ok ? E.pick(["Верно!", "Точно!", "Отлично!", "Так держать!"]) : "Правильный ответ:"), h("div.wt-sheet-word", {}, h("button.wt-say", { type: "button", "aria-label": "Произнести", onclick: () => fx.speak(w.es), html: ICON.sound }), h("span", {}, h("b", {}, w.es), ` — ${w.ru}`)), extra ?? null, w.h ? h("p.wt-hint", {}, h("span", { html: ICON.lightbulb }), w.h) : null),
       btn,
     );
     stage.append(el);
@@ -497,13 +498,13 @@ function render(ctx: Ctx, step: Step, done: (ok: boolean) => void, next: () => v
       h(
         "div.wt-q.wt-new",
         {},
-        h("p.wt-label", {}, "✨ Новое слово"),
+        h("p.wt-label", { html: `${ICON.sparkles} Новое слово` }),
         picture(w),
-        h("div.wt-big", {}, w.es, h("button.wt-say", { type: "button", "aria-label": "Произнести", onclick: () => fx.speak(w.es) }, "🔊")),
+        h("div.wt-big", {}, w.es, h("button.wt-say", { type: "button", "aria-label": "Произнести", onclick: () => fx.speak(w.es), html: ICON.sound })),
         h("div.wt-tr", {}, w.ru),
         w.d ? h("p.wt-desc", {}, w.d) : null,
         w.ex ? h("blockquote.wt-ex", {}, h("span", {}, w.ex.es), h("small", {}, w.ex.ru)) : null,
-        w.h ? h("p.wt-hint", {}, `💡 ${w.h}`) : null,
+        w.h ? h("p.wt-hint", {}, h("span", { html: ICON.lightbulb }), w.h) : null,
         h("button.wt-btn.is-primary", { type: "button", onclick: meet }, "Запомнил →"),
       ),
     );
@@ -520,8 +521,8 @@ function render(ctx: Ctx, step: Step, done: (ok: boolean) => void, next: () => v
   }
 
   if (k === "listen") {
-    const play = h("button.wt-play", { type: "button", "aria-label": "Прослушать", onclick: () => fx.speak(w.es) }, "🔊");
-    const slow = h("button.wt-play.is-slow", { type: "button", "aria-label": "Медленно", onclick: () => fx.speak(w.es, true) }, "🐢");
+    const play = h("button.wt-play", { type: "button", "aria-label": "Прослушать", onclick: () => fx.speak(w.es), html: ICON.sound });
+    const slow = h("button.wt-play.is-slow", { type: "button", "aria-label": "Медленно", onclick: () => fx.speak(w.es, true), html: ICON.turtle });
     stage.append(head("Что вы услышали?", h("div.wt-plays", {}, play, slow)), choices(E.distractors(w, ctx.all, "ru"), "ru"));
     setTimeout(() => fx.speak(w.es), 250);
     return;

@@ -30,7 +30,9 @@
   padding: 10px 16px;
   border-bottom: 1px solid var(--line);
 }
-.wt-title { font-weight: 700; font-size: 15px; white-space: nowrap; }
+.wt .ico { display: inline-block; flex: none; vertical-align: -0.15em; }
+.wt-title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; white-space: nowrap; }
+.wt-title .ico { color: var(--brand); }
 .wt-bar { flex: 1; height: 10px; border-radius: 99px; background: var(--soft); overflow: hidden; }
 .wt-bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, rgb(var(--c-blue-500)), rgb(var(--c-emerald-500))); transition: width 0.3s ease; }
 /* Капсулы прогресса (упражнения): по одной на вопрос */
@@ -80,10 +82,11 @@
 .wt-desc { color: var(--muted); max-width: 46ch; }
 .wt-sub { color: var(--muted); font-size: 14px; max-width: 52ch; }
 .wt-sub.is-lead { font-size: 17px; color: var(--ink); font-weight: 500; }
-.wt-hint { font-size: 14px; color: rgb(var(--c-amber-800)); background: rgb(var(--c-amber-50)); border-radius: 12px; padding: 8px 12px; text-align: left; }
+.wt-hint { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; color: rgb(var(--c-amber-800)); background: rgb(var(--c-amber-50)); border-radius: 12px; padding: 8px 12px; text-align: left; }
+.wt-hint .ico { margin-top: 2px; font-size: 16px; color: rgb(var(--c-amber-600)); }
 .wt-ex { border-left: 3px solid var(--brand); padding: 6px 12px; text-align: left; display: flex; flex-direction: column; gap: 2px; max-width: 52ch; }
 .wt-ex small { color: var(--muted); }
-.wt-say { font-size: 18px; line-height: 1; padding: 6px; border-radius: 10px; }
+.wt-say { display: inline-grid; place-items: center; font-size: 18px; line-height: 1; padding: 6px; border-radius: 10px; color: var(--brand); }
 .wt-say:hover { background: var(--soft); }
 
 /* Варианты */
@@ -159,9 +162,9 @@
 
 /* На слух */
 .wt-plays { display: flex; gap: 14px; align-items: center; }
-.wt-play { width: 96px; height: 96px; border-radius: 28px; font-size: 40px; background: var(--brand); color: #fff; box-shadow: 0 5px 0 rgb(var(--c-blue-800)); }
+.wt-play { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 28px; font-size: 40px; background: var(--brand); color: #fff; box-shadow: 0 5px 0 rgb(var(--c-blue-800)); }
 .wt-play:active { transform: translateY(4px); box-shadow: 0 1px 0 rgb(var(--c-blue-800)); }
-.wt-play.is-slow { width: 64px; height: 64px; font-size: 26px; border-radius: 20px; background: rgb(var(--c-blue-100)); box-shadow: 0 4px 0 rgb(var(--c-blue-200)); }
+.wt-play.is-slow { width: 64px; height: 64px; font-size: 26px; border-radius: 20px; background: rgb(var(--c-blue-100)); color: rgb(var(--c-blue-700)); box-shadow: 0 4px 0 rgb(var(--c-blue-200)); }
 
 /* Пропуск */
 .wt-sentence { font-size: 19px; line-height: 1.6; font-weight: 500; max-width: 52ch; }
@@ -216,7 +219,8 @@
   height: 84px;
   display: grid;
   place-items: center;
-  font-size: 44px;
+  font-size: 40px;
+  color: #fff;
   border-radius: 26px;
   background: linear-gradient(135deg, var(--tone-a), var(--tone-b));
   box-shadow: 0 14px 30px -8px var(--tone-b), inset 0 2px 0 rgb(255 255 255 / 0.35);
@@ -233,7 +237,7 @@
 .wt-chip.is-xp { background: rgb(var(--c-blue-600)); color: #fff; box-shadow: 0 6px 16px -6px rgb(var(--c-blue-600)); }
 
 .wt-res-rank { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 22px; animation: wt-rise 0.45s cubic-bezier(.2, 1, .3, 1) 0.12s both; }
-.wt-res-rank-emoji { flex: none; width: 46px; height: 46px; display: grid; place-items: center; font-size: 26px; border-radius: 14px; background: rgb(var(--c-blue-50)); }
+.wt-res-rank-emoji { flex: none; width: 46px; height: 46px; display: grid; place-items: center; font-size: 24px; border-radius: 14px; background: rgb(var(--c-blue-50)); color: var(--brand); }
 .wt-res-rank-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .wt-res-rank-body > div:first-child { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
 .wt-res-rank-body > div:first-child span { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -271,10 +275,13 @@
 
 /* Правила аркады */
 .wt-intro { margin: auto 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 12px 0; animation: wt-rise 0.4s cubic-bezier(.2, 1, .3, 1) both; }
-.wt-intro-icon { width: 92px; height: 92px; display: grid; place-items: center; font-size: 48px; border-radius: 30px; background: var(--tint-bg); box-shadow: 0 0 0 10px var(--tint-ring); animation: wt-badge 0.6s cubic-bezier(.3, 1.6, .5, 1) both; }
+.wt-intro-icon { width: 92px; height: 92px; display: grid; place-items: center; font-size: 42px; border-radius: 30px; background: var(--tint-bg); box-shadow: 0 0 0 10px var(--tint-ring); animation: wt-badge 0.6s cubic-bezier(.3, 1.6, .5, 1) both; }
 .wt-intro.is-amber { --tint-bg: rgb(var(--c-amber-100)); --tint-ring: rgb(var(--c-amber-50)); }
 .wt-intro.is-violet { --tint-bg: rgb(var(--c-violet-100)); --tint-ring: rgb(var(--c-violet-50)); }
 .wt-intro.is-emerald { --tint-bg: rgb(var(--c-emerald-100)); --tint-ring: rgb(var(--c-emerald-50)); }
+.wt-intro.is-amber .wt-intro-icon { color: rgb(var(--c-amber-700)); }
+.wt-intro.is-violet .wt-intro-icon { color: rgb(var(--c-violet-700)); }
+.wt-intro.is-emerald .wt-intro-icon { color: rgb(var(--c-emerald-700)); }
 .wt-intro h2 { font-size: 28px; font-weight: 900; margin-top: 6px; }
 .wt-intro ul { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 8px; text-align: left; }
 .wt-intro li { list-style: none; display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 16px; background: var(--soft); font-size: 15px; line-height: 1.4; }

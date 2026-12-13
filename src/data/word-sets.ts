@@ -7,7 +7,8 @@ export type WordSet = {
   slug: string;
   /** module слова в SkilyApp; 'top' — сборная тема из самых частых слов экзамена. */
   module: string;
-  emoji: string;
+  /** id слова из public/img/slova/<id>.webp — картинка темы. */
+  img: string;
   title: string;
   /** Короткое имя для карточек и меню. */
   short: string;
@@ -19,7 +20,7 @@ export const WORD_SETS: WordSet[] = [
   {
     slug: "top-100",
     module: "top",
-    emoji: "🔥",
+    img: "glorieta",
     title: "100 самых частых слов экзамена DGT",
     short: "Топ-100 экзамена",
     intro: "Слова, которые чаще всего попадаются в официальных вопросах DGT. Мы посчитали их по всей базе экзамена: выучите эту сотню — и половина формулировок перестанет пугать.",
@@ -27,7 +28,7 @@ export const WORD_SETS: WordSet[] = [
   {
     slug: "yazyk-voprosov",
     module: "lenguaje-dgt",
-    emoji: "🧩",
+    img: "libro-de-mantenimiento",
     title: "Язык вопросов DGT: связки и формулировки",
     short: "Язык вопросов",
     intro: "«Salvo», «únicamente», «está obligado» — маленькие слова, на которых строятся ловушки экзамена. Пропустили одно «no» или «excepto» — и правильный ответ становится неправильным.",
@@ -35,7 +36,7 @@ export const WORD_SETS: WordSet[] = [
   {
     slug: "doroga",
     module: "via",
-    emoji: "🛣️",
+    img: "carretera-convencional",
     title: "Дорога и её части по-испански",
     short: "Дорога",
     intro: "Calzada, arcén, carril, travesía — из этих слов начинается почти каждый вопрос. Без них не понять, где можно ехать, обгонять и останавливаться.",
@@ -43,7 +44,7 @@ export const WORD_SETS: WordSet[] = [
   {
     slug: "uchastniki",
     module: "usuarios",
-    emoji: "🚶",
+    img: "peaton",
     title: "Участники движения: пешеходы, велосипедисты, агенты",
     short: "Участники движения",
     intro: "Кому вы уступаете, кто уступает вам и кем вы становитесь, выйдя из машины. Отдельно — agente de tráfico и его жесты: его указания главнее знаков и светофора.",
@@ -51,7 +52,7 @@ export const WORD_SETS: WordSet[] = [
   {
     slug: "manevry",
     module: "maniobras",
-    emoji: "↪️",
+    img: "hacer-un-giro-en-u",
     title: "Манёвры: обгон, поворот, разворот, остановка",
     short: "Манёвры",
     intro: "Adelantar, rebasar, cambio de sentido, parada и estacionamiento — экзамен любит путать похожие манёвры. Здесь — точные значения без «примерно».",
@@ -59,7 +60,7 @@ export const WORD_SETS: WordSet[] = [
   {
     slug: "znaki",
     module: "senales",
-    emoji: "🚸",
+    img: "senal",
     title: "Знаки, разметка и сигналы",
     short: "Знаки и разметка",
     intro: "Как называются знаки, разметка и сигналы светофора в испанских вопросах. Картинки — официальные знаки, чтобы запоминать слово вместе с тем, что вы увидите на дороге.",
@@ -67,7 +68,7 @@ export const WORD_SETS: WordSet[] = [
   {
     slug: "skorost",
     module: "velocidad",
-    emoji: "⏱️",
+    img: "velocimetro",
     title: "Скорость, дистанция и торможение",
     short: "Скорость",
     intro: "Тормозной путь, дистанция безопасности, время реакции — темы с цифрами, где одно непонятое слово стоит балла.",
@@ -75,7 +76,7 @@ export const WORD_SETS: WordSet[] = [
   {
     slug: "svet",
     module: "luces",
-    emoji: "💡",
+    img: "luz-de-largo-alcance",
     title: "Световые приборы и сигналы",
     short: "Свет",
     intro: "Corto alcance, largo alcance, antiniebla, gálibo — какой свет когда включать. Одна из самых «словарных» тем экзамена: правила простые, названия — нет.",
@@ -83,7 +84,7 @@ export const WORD_SETS: WordSet[] = [
   {
     slug: "voditel",
     module: "conductor",
-    emoji: "🧠",
+    img: "conductor",
     title: "Водитель: алкоголь, усталость, лекарства",
     short: "Водитель",
     intro: "Слова о состоянии водителя: tasa de alcoholemia, somnolencia, fatiga, medicamentos. В этих вопросах DGT проверяет не правила, а понимание рисков.",
@@ -91,7 +92,7 @@ export const WORD_SETS: WordSet[] = [
   {
     slug: "avariya",
     module: "accidente",
-    emoji: "🚑",
+    img: "ambulancia",
     title: "Авария и первая помощь",
     short: "Авария",
     intro: "PAS — proteger, avisar, socorrer: что делать на месте ДТП и как это звучит по-испански. Короткая тема, но вопросы по ней есть в каждом экзамене.",
@@ -99,7 +100,7 @@ export const WORD_SETS: WordSet[] = [
   {
     slug: "avtomobil",
     module: "vehiculo",
-    emoji: "🚗",
+    img: "motor",
     title: "Автомобиль: устройство, безопасность, техосмотр",
     short: "Автомобиль",
     intro: "Самая большая тема словаря: от neumático и embrague до ITV и систем помощи водителю. Сначала идут слова, которые реально встречаются в вопросах, в конце — справочные.",
@@ -107,7 +108,7 @@ export const WORD_SETS: WordSet[] = [
   {
     slug: "dokumenty",
     module: "documentos",
-    emoji: "📄",
+    img: "documentacion-del-vehiculo",
     title: "Документы, штрафы и баллы",
     short: "Документы",
     intro: "Permiso de conducción, seguro obligatorio, sanción, puntos — бумажная сторона вождения в Испании и слова из вопросов про ответственность водителя.",
@@ -115,7 +116,7 @@ export const WORD_SETS: WordSet[] = [
   {
     slug: "praktika",
     module: "examen-practico",
-    emoji: "🎙️",
+    img: "gire-a-la-derecha",
     title: "Команды экзаменатора на практическом экзамене",
     short: "Команды экзаменатора",
     intro: "Что говорит examinador в машине: «gire a la derecha», «cambie de carril», «estacione». Выучите заранее — на экзамене не будет времени переводить.",

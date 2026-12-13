@@ -12,6 +12,7 @@ import "./road.css";
 
 <script>
   import * as E from "./engine";
+  import { ICON } from "./icons";
   import { speak } from "./fx";
   import { loadWords } from "./data";
   import type { Word } from "@/lib/words";
@@ -34,6 +35,7 @@ import "./road.css";
   });
 
   const set = (k: string, v: string) => document.querySelectorAll<HTMLElement>(`[data-ws="${k}"]`).forEach((el) => (el.textContent = v));
+  const setHtml = (k: string, v: string) => document.querySelectorAll<HTMLElement>(`[data-ws="${k}"]`).forEach((el) => (el.innerHTML = v));
   const bar = (k: string, f: number) => document.querySelectorAll<HTMLElement>(`[data-ws-bar="${k}"]`).forEach((el) => (el.style.width = `${Math.round(Math.min(1, f) * 100)}%`));
 
   async function paint() {
@@ -41,7 +43,7 @@ import "./road.css";
     const r = E.rankOf(p.xp);
     set("xp", String(p.xp));
     set("rank", r.name);
-    set("rank-emoji", r.emoji);
+    setHtml("rank-emoji", ICON[r.icon]);
     set("rank-next", r.next ? `до «${r.next.name}» — ${r.next.xp - p.xp} XP` : "высший ранг");
     set("streak", String(E.streak(p.days)));
     set("goal", p.today.xp >= E.DAILY_GOAL ? "выполнена ✓" : `${p.today.xp} / ${E.DAILY_GOAL} XP`);
@@ -49,10 +51,10 @@ import "./road.css";
     bar("rank", r.frac);
     bar("goal", p.today.xp / E.DAILY_GOAL);
     const due = Object.values(p.cards).filter((c) => E.isDue(c)).length;
-    set("due", due ? `🔁 ${plural(due, "слово", "слова", "слов")} пора повторить` : "");
+    setHtml("due", due ? `${ICON.repeat} ${plural(due, "слово", "слова", "слов")} пора повторить` : "");
     document.querySelectorAll<HTMLElement>("[data-ws-best]").forEach((el) => {
       const b = p.best[el.dataset.wsBest!];
-      el.textContent = b == null ? "" : `🏆 ${b}${el.dataset.wsBest === "pairs" ? " с" : ""}`;
+      el.innerHTML = b == null ? "" : `${ICON.trophy} ${b}${el.dataset.wsBest === "pairs" ? " с" : ""}`;
     });
     document.querySelectorAll<HTMLElement>("[data-ws-goal-ring]").forEach((el) => el.style.setProperty("--f", String(Math.min(1, p.today.xp / E.DAILY_GOAL))));
     // Прогресс по темам: нужен список слов — только тем, кто уже занимался.

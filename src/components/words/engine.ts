@@ -4,6 +4,7 @@
  * тренажёр работает без сохранения.
  */
 import type { Word } from "@/lib/words";
+import type { IconName } from "./icons";
 
 /** Слово в системе Лейтнера: b — коробка 0…5, d — когда повторить (ms), c/w — верно/ошибок. */
 export type Card = { b: number; d: number; c: number; w: number };
@@ -28,14 +29,14 @@ const INTERVAL = [0, 1, 3, 7, 16, 35].map((d) => d * DAY);
 export const LEARNED = 3;
 export const DAILY_GOAL = 50;
 
-export const RANKS = [
-  { xp: 0, name: "Пешеход", emoji: "🚶" },
-  { xp: 100, name: "Ученик автошколы", emoji: "📘" },
-  { xp: 300, name: "Новичок с «L»", emoji: "🔰" },
-  { xp: 700, name: "Водитель", emoji: "🚗" },
-  { xp: 1500, name: "Опытный водитель", emoji: "🏎️" },
-  { xp: 3000, name: "Ас дорог", emoji: "🏆" },
-  { xp: 6000, name: "Легенда DGT", emoji: "👑" },
+export const RANKS: { xp: number; name: string; icon: IconName }[] = [
+  { xp: 0, name: "Пешеход", icon: "footprints" },
+  { xp: 100, name: "Ученик автошколы", icon: "book" },
+  { xp: 300, name: "Новичок с «L»", icon: "cap" },
+  { xp: 700, name: "Водитель", icon: "car" },
+  { xp: 1500, name: "Опытный водитель", icon: "gauge" },
+  { xp: 3000, name: "Ас дорог", icon: "trophy" },
+  { xp: 6000, name: "Легенда DGT", icon: "crown" },
 ];
 export function rankOf(xp: number) {
   let i = 0;

@@ -4,6 +4,7 @@
  * Мышь — наведение; телефон — первый тап открывает подсказку, второй — страницу слова; клавиатура — фокус.
  * Данные — в data-атрибутах ссылки, без запросов к серверу. Без JS остаётся обычная ссылка.
  */
+import { Volume2 } from "@lucide/astro";
 ---
 
 <div class="wtip" id="wtip" role="tooltip" hidden>
@@ -11,7 +12,7 @@
   <div class="wtip-body">
     <div class="wtip-head">
       <b class="wtip-es" lang="es"></b>
-      <button type="button" class="wtip-say" aria-label="Произнести">🔊</button>
+      <button type="button" class="wtip-say" aria-label="Произнести"><Volume2 class="h-4 w-4" /></button>
     </div>
     <p class="wtip-ru"></p>
     <p class="wtip-d"></p>
@@ -49,7 +50,7 @@
   .wtip-body { padding: 12px 14px 14px; }
   .wtip-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .wtip-es { font-size: 18px; font-weight: 800; color: rgb(var(--c-slate-900)); }
-  .wtip-say { flex: none; width: 32px; height: 32px; border-radius: 10px; font-size: 15px; background: rgb(var(--c-blue-50)); }
+  .wtip-say { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: rgb(var(--c-blue-600)); background: rgb(var(--c-blue-50)); }
   .wtip-say:hover { background: rgb(var(--c-blue-100)); }
   .wtip-ru { margin-top: 2px; font-weight: 600; color: rgb(var(--c-blue-700)); }
   .wtip-d { margin-top: 6px; color: rgb(var(--c-slate-500)); font-size: 13px; }

@@ -1,17 +1,19 @@
 /** Игры тренажёра — одно описание для карточек на страницах и для самого тренажёра. */
+import type { IconName } from "./icons";
+
 export type ModeId = "daily" | "road" | "radar" | "pairs" | "build" | "phrase" | "gap" | "listen";
 
 /**
  * kind: daily — главный урок; drill — упражнения, пишут в интервальное повторение;
  * arcade — на скорость и рекорд, дают только опыт. text — одна фраза «что делать».
  */
-export type ModeInfo = { id: ModeId; kind: "daily" | "drill" | "arcade"; emoji: string; title: string; text: string; tag: string; color: string };
+export type ModeInfo = { id: ModeId; kind: "daily" | "drill" | "arcade"; icon: IconName; title: string; text: string; tag: string; color: string };
 
 export const MODES: ModeInfo[] = [
   {
     id: "daily",
     kind: "daily",
-    emoji: "🎯",
+    icon: "target",
     title: "Тренировка дня",
     text: "Повторяет то, что вы начали забывать, и добавляет новые слова. Картинка, слух, сборка — всё в одном уроке.",
     tag: "5 минут",
@@ -20,7 +22,7 @@ export const MODES: ModeInfo[] = [
   {
     id: "build",
     kind: "drill",
-    emoji: "🔤",
+    icon: "type",
     title: "Конструктор",
     text: "Соберите испанское слово из букв по картинке и переводу.",
     tag: "написание",
@@ -29,7 +31,7 @@ export const MODES: ModeInfo[] = [
   {
     id: "listen",
     kind: "drill",
-    emoji: "🎧",
+    icon: "headphones",
     title: "На слух",
     text: "Слушаете слово — выбираете перевод. Как на практике, где команды звучат.",
     tag: "аудирование",
@@ -38,7 +40,7 @@ export const MODES: ModeInfo[] = [
   {
     id: "gap",
     kind: "drill",
-    emoji: "🕳️",
+    icon: "gap",
     title: "Пропуск в вопросе",
     text: "Из вопроса экзамена пропало слово — вставьте нужное.",
     tag: "контекст",
@@ -47,7 +49,7 @@ export const MODES: ModeInfo[] = [
   {
     id: "phrase",
     kind: "drill",
-    emoji: "🧩",
+    icon: "puzzle",
     title: "Собери вопрос",
     text: "Сложите настоящий вопрос DGT из кусочков по русскому переводу.",
     tag: "вопросы DGT",
@@ -56,7 +58,7 @@ export const MODES: ModeInfo[] = [
   {
     id: "road",
     kind: "arcade",
-    emoji: "🏁",
+    icon: "flag",
     title: "Трасса",
     text: "Слово на знаке — перестройтесь в полосу с правильным переводом.",
     tag: "3 жизни",
@@ -65,7 +67,7 @@ export const MODES: ModeInfo[] = [
   {
     id: "radar",
     kind: "arcade",
-    emoji: "📡",
+    icon: "radar",
     title: "Радар",
     text: "Перевод верный или нет? Отвечайте быстро — серия умножает очки.",
     tag: "60 секунд",
@@ -74,7 +76,7 @@ export const MODES: ModeInfo[] = [
   {
     id: "pairs",
     kind: "arcade",
-    emoji: "🔗",
+    icon: "link",
     title: "Пары на время",
     text: "Соедините слова с переводами быстрее своего рекорда.",
     tag: "3 раунда",
