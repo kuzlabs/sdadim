@@ -106,6 +106,25 @@ export function getPlans(dbPrices?: DbPlanPrices): (Plan & { paymentLink?: strin
   });
 }
 
+/** Программа персональных форматов: 10 официальных тем DGT (skilyapp landing/src/data/temario/index.json).
+ *  Число занятий — ориентир от Дмитрия (дек. 2026): программа презентаций ещё не закончена.
+ *  Поменялось — правим только SESSIONS_APPROX, тексты карточек и блока программы подтянутся. */
+export const SESSIONS_APPROX = 12;
+export const SESSION_HOURS = 2;
+
+export const COURSE_TEMAS: string[] = [
+  "Определения и дороги",
+  "Манёвры",
+  "Знаки и сигналы",
+  "Освещение",
+  "Использование ТС",
+  "Документация",
+  "Аварии",
+  "Действия при аварии",
+  "Механика и обслуживание",
+  "Техники вождения",
+];
+
 /** Персональные форматы — вкладка «Индивидуально» (как на лендинге skilyapp.com/course).
  *  Цены по умолчанию; актуальные — course_plans (mini_group, individual) и course_addons. */
 export interface IndividualPlan {
@@ -128,7 +147,7 @@ export const INDIVIDUAL_PLANS: IndividualPlan[] = [
     price: 499,
     botParam: "buy_mini",
     dark: false,
-    features: ["10 живых занятий по 10 темам DGT", "Группа 2–3 человека", "Платформа Skilyapp на 3 мес", "Чат группы с куратором", "Записи занятий"],
+    features: [`Около ${SESSIONS_APPROX} живых занятий по ${SESSION_HOURS} часа`, "Группа 2–3 человека", "Платформа Skilyapp на 3 мес", "Чат группы с куратором", "Записи занятий"],
   },
   {
     id: "individual",
@@ -138,34 +157,9 @@ export const INDIVIDUAL_PLANS: IndividualPlan[] = [
     price: 799,
     botParam: "buy_individual",
     dark: true,
-    features: ["10 занятий по 10 темам DGT — в вашем темпе", "Только вы и преподаватель", "Платформа Skilyapp на 6 мес", "Личный куратор 24/7", "Гибкое расписание — ваши даты", "Записи навсегда"],
+    features: [`Около ${SESSIONS_APPROX} занятий по ${SESSION_HOURS} часа — в вашем темпе`, "Только вы и преподаватель", "Платформа Skilyapp на 6 мес", "Личный куратор 24/7", "Гибкое расписание — ваши даты", "Записи навсегда"],
   },
 ];
-
-/** Программа персональных форматов — те же занятия, что в живом курсе: 10 официальных тем DGT.
- *  Источник — план уроков skilyapp (scripts/teach/README.md, «Группа — 10 занятий») и темы
- *  skilyapp landing/src/data/temario/index.json. Тема 1 самая большая — два занятия, маленькие темы 9 и 10 — одно. */
-export interface CourseSession {
-  temas: string;
-  title: string;
-}
-
-export const COURSE_SESSIONS: CourseSession[] = [
-  { temas: "Тема 1", title: "Транспорт, дороги и скорости" },
-  { temas: "Тема 1", title: "Приоритет" },
-  { temas: "Тема 2", title: "Манёвры, обгон, остановка и стоянка" },
-  { temas: "Тема 3", title: "Знаки, сигналы и разметка" },
-  { temas: "Тема 4", title: "Освещение" },
-  { temas: "Тема 5", title: "Использование ТС" },
-  { temas: "Тема 6", title: "Документы, ITV и баллы" },
-  { temas: "Тема 7", title: "Аварии: алкоголь, усталость, безопасность" },
-  { temas: "Тема 8", title: "Действия при аварии" },
-  { temas: "Темы 9–10", title: "Механика и техники вождения" },
-];
-
-/** TODO(Дмитрий): длительность одного занятия в минутах. В коде её нигде нет — не выдумываем.
- *  Пока null, на сайте длительность не показывается. */
-export const SESSION_MINUTES: number | null = null;
 
 export interface Addon {
   addon_key: string;
