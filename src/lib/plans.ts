@@ -106,24 +106,11 @@ export function getPlans(dbPrices?: DbPlanPrices): (Plan & { paymentLink?: strin
   });
 }
 
-/** Программа персональных форматов: 10 официальных тем DGT (skilyapp landing/src/data/temario/index.json).
+/** Персональные форматы: число и длительность занятий (темы курса — src/data/course-temas.ts).
  *  Число занятий — ориентир от Дмитрия (дек. 2026): программа презентаций ещё не закончена.
- *  Поменялось — правим только SESSIONS_APPROX, тексты карточек и блока программы подтянутся. */
+ *  Поменялось — правим только SESSIONS_APPROX, тексты карточек подтянутся. */
 export const SESSIONS_APPROX = 12;
 export const SESSION_HOURS = 2;
-
-export const COURSE_TEMAS: string[] = [
-  "Определения и дороги",
-  "Манёвры",
-  "Знаки и сигналы",
-  "Освещение",
-  "Использование ТС",
-  "Документация",
-  "Аварии",
-  "Действия при аварии",
-  "Механика и обслуживание",
-  "Техники вождения",
-];
 
 /** Персональные форматы — вкладка «Индивидуально» (как на лендинге skilyapp.com/course).
  *  Цены по умолчанию; актуальные — course_plans (mini_group, individual) и course_addons. */

@@ -1,0 +1,154 @@
+---
+/**
+ * «Программа курса» под тарифами: 10 тем DGT карточками с обложками, подробности темы — в <dialog>.
+ * Один диалог на страницу, содержимое темы — из <template> (без JS-фреймворков, ~1 КБ скрипта).
+ */
+import { ArrowLeft, ArrowRight, BookOpen, CircleHelp, X } from "@lucide/astro";
+import { COURSE_TEMAS } from "@/data/course-temas";
+
+/** Обложка из хранилища SkilyApp через оптимизатор Vercel (как картинки вопросов в src/lib/words.ts) */
+const img = (src: string, w: 640 | 1200) => (import.meta.env.PROD ? `/_vercel/image?url=${encodeURIComponent(src)}&w=${w}&q=75` : src);
+const plural = (n: number, one: string, few: string, many: string) => {
+  const m10 = n % 10, m100 = n % 100;
+  return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many;
+};
+---
+
+<div class="mt-16 md:mt-20">
+  <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <h3 class="text-2xl font-semibold tracking-tight text-slate-900">Программа курса</h3>
+      <p class="mt-1 text-slate-500">10 официальных тем DGT — ровно те, по которым составлен экзамен. Нажмите на тему, чтобы посмотреть, что в ней.</p>
+    </div>
+  </div>
+
+  <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+    {
+      COURSE_TEMAS.map((t) => (
+        <li>
+          <button
+            type="button"
+            data-tema-open={t.n}
+            aria-haspopup="dialog"
+            class="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-left transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
+          >
+            <span class="block aspect-[4/3] w-full overflow-hidden bg-slate-100">
+              <img src={img(t.image, 640)} alt="" width="640" height="480" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+            </span>
+            <span class="flex flex-1 flex-col p-3.5">
+              <span class="text-xs font-semibold uppercase tracking-wide text-blue-600">Тема {t.n}</span>
+              <span class="mt-1 font-semibold leading-snug text-slate-900">{t.title}</span>
+              <span class="mt-auto pt-2 text-xs text-slate-500">{t.questions} {plural(t.questions, "вопрос", "вопроса", "вопросов")} DGT</span>
+            </span>
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+{
+  COURSE_TEMAS.map((t) => (
+    <template data-tema={t.n}>
+      <div class="relative aspect-[16/9] w-full overflow-hidden bg-slate-100 sm:aspect-[2/1]">
+        <img src={img(t.image, 1200)} alt={`Тема ${t.n}. ${t.title}`} width="1200" height="600" decoding="async" class="h-full w-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+        <div class="absolute bottom-0 left-0 p-5 sm:p-7">
+          <p class="text-sm font-medium text-white/80">
+            Тема {t.n} из 10 · <span lang="es">{t.es}</span>
+          </p>
+          <h3 data-tema-title class="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-3xl">{t.title}</h3>
+        </div>
+      </div>
+      <div class="p-5 sm:p-7">
+        <p class="text-[15px] leading-relaxed text-slate-700 sm:text-base">{t.about}</p>
+        <p class="mt-6 text-sm font-semibold text-slate-900">Что разберём</p>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {t.highlights.map((h) => (
+            <li class="rounded-full bg-blue-50 px-3 py-1.5 text-sm text-blue-900 ring-1 ring-inset ring-blue-100">{h}</li>
+          ))}
+        </ul>
+        <div class="mt-6 grid grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-slate-50 p-4">
+            <p class="text-2xl font-semibold tabular-nums text-slate-900">{t.lessons}</p>
+            <p class="text-sm text-slate-500">{plural(t.lessons, "урок", "урока", "уроков")} в приложении Skilyapp</p>
+          </div>
+          <div class="rounded-2xl bg-slate-50 p-4">
+            <p class="text-2xl font-semibold tabular-nums text-slate-900">{t.questions}</p>
+            <p class="text-sm text-slate-500">{plural(t.questions, "вопрос", "вопроса", "вопросов")} DGT с разбором</p>
+          </div>
+        </div>
+        {t.blog && (
+          <a href={t.blog} class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 hover:text-blue-700">
+            Читать разбор темы в блоге <ArrowRight class="h-4 w-4" />
+          </a>
+        )}
+      </div>
+    </template>
+  ))
+}
+
+<dialog data-tema-dialog aria-labelledby="tema-dialog-title" class="tema-dialog m-auto w-[min(720px,94vw)] max-h-[92vh] overflow-hidden rounded-3xl bg-white p-0 shadow-2xl backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm">
+  <div class="flex max-h-[92vh] flex-col">
+    <div data-tema-body class="min-h-0 flex-1 overflow-y-auto"></div>
+    <div class="flex items-center justify-between gap-2 border-t border-slate-100 px-4 py-3 sm:px-6">
+      <button type="button" data-tema-step="-1" class="tema-nav"><ArrowLeft class="h-4 w-4" /> <span data-tema-prev></span></button>
+      <button type="button" data-tema-step="1" class="tema-nav"><span data-tema-next></span> <ArrowRight class="h-4 w-4" /></button>
+    </div>
+  </div>
+  <button type="button" data-tema-close aria-label="Закрыть" class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur transition hover:bg-black/60">
+    <X class="h-5 w-5" />
+  </button>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("[data-tema-dialog]")!;
+  const body = dialog.querySelector<HTMLElement>("[data-tema-body]")!;
+  const tpl = (n: number) => document.querySelector<HTMLTemplateElement>(`template[data-tema="${n}"]`);
+  const titleOf = (n: number) => tpl(n)?.content.querySelector("[data-tema-title]")?.textContent ?? "";
+  let current = 1;
+
+  const show = (n: number) => {
+    const t = tpl(n);
+    if (!t) return;
+    current = n;
+    body.replaceChildren(t.content.cloneNode(true));
+    body.querySelector("[data-tema-title]")!.id = "tema-dialog-title";
+    body.scrollTop = 0;
+    const prev = dialog.querySelector<HTMLButtonElement>('[data-tema-step="-1"]')!;
+    const next = dialog.querySelector<HTMLButtonElement>('[data-tema-step="1"]')!;
+    prev.hidden = !tpl(n - 1);
+    next.hidden = !tpl(n + 1);
+    dialog.querySelector("[data-tema-prev]")!.textContent = tpl(n - 1) ? `Тема ${n - 1}` : "";
+    dialog.querySelector("[data-tema-next]")!.textContent = tpl(n + 1) ? `Тема ${n + 1}. ${titleOf(n + 1)}` : "";
+    if (!dialog.open) dialog.showModal();
+  };
+
+  document.querySelectorAll<HTMLElement>("[data-tema-open]").forEach((b) => b.addEventListener("click", () => show(Number(b.dataset.temaOpen))));
+  dialog.querySelectorAll<HTMLElement>("[data-tema-step]").forEach((b) => b.addEventListener("click", () => show(current + Number(b.dataset.temaStep))));
+  dialog.querySelector("[data-tema-close]")!.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => e.target === dialog && dialog.close());
+  dialog.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" && tpl(current + 1)) show(current + 1);
+    if (e.key === "ArrowLeft" && tpl(current - 1)) show(current - 1);
+  });
+</script>
+
+<style>
+  .tema-nav {
+    @apply inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900;
+  }
+  .tema-nav[hidden] {
+    @apply invisible;
+    display: inline-flex;
+  }
+  .tema-dialog[open] {
+    animation: tema-in 0.22s ease-out;
+  }
+  @keyframes tema-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
+  }
+</style>
