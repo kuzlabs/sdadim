@@ -1,5 +1,5 @@
 ---
-/** Дата старта и код квиза в ссылке подставляются скриптом страницы (index.astro) */
+/** Таймер до старта и места — скрипт ниже (данные потока из Supabase); код квиза в ссылке — скрипт index.astro */
 import { ArrowRight } from "@lucide/astro";
 import { botLink } from "@/lib/home-links";
 ---
@@ -11,6 +11,26 @@ import { botLink } from "@/lib/home-links";
     <p class="relative mx-auto mt-5 max-w-xl text-lg text-white/60">
       <span data-next-start>Новый поток стартует каждый месяц.</span> Есть вопросы — ответим в Telegram.
     </p>
+
+    <div data-countdown hidden class="relative mx-auto mt-10 max-w-md">
+      <div class="grid grid-cols-3 gap-2 sm:gap-3">
+        {[["d", "дней"], ["h", "часов"], ["m", "минут"]].map(([k, label]) => (
+          <div class="rounded-2xl border border-white/10 bg-white/[0.04] py-4 backdrop-blur">
+            <span data-cd={k} class="block text-3xl font-semibold tabular-nums tracking-tight text-white sm:text-4xl">00</span>
+            <span data-cd-label={k} class="mt-1 block text-xs uppercase tracking-wider text-white/40">{label}</span>
+          </div>
+        ))}
+      </div>
+      <div class="mt-5">
+        <div class="flex justify-between text-sm">
+          <span class="text-white/60">Места в потоке</span>
+          <span data-spots-text class="font-medium text-white"></span>
+        </div>
+        <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
+          <div data-spots-bar class="h-full rounded-full bg-gradient-to-r from-[#3b82f6] to-[#60a5fa] transition-[width] duration-700" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
     <div class="relative mt-9 flex flex-col justify-center gap-3 sm:flex-row">
       <a href="#pricing" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#ffffff] px-6 py-3.5 text-base font-semibold text-[#0f172a] transition-colors hover:bg-[#e2e8f0]">
         Выбрать тариф <ArrowRight class="h-4 w-4" />
@@ -27,3 +47,35 @@ import { botLink } from "@/lib/home-links";
     </div>
   </div>
 </section>
+
+<script>
+  import { loadStreams, spotsLeft } from "@/lib/course-data";
+  import { openStreams, startLine } from "@/lib/streams";
+  import { plural } from "@/lib/widget-fx";
+
+  loadStreams().then((streams) => {
+    const next = openStreams(streams)[0];
+    const box = document.querySelector<HTMLElement>("[data-countdown]");
+    if (!next || !box) return;
+    document.querySelector("[data-next-start]")!.textContent = `${startLine(next)}.`;
+
+    const left = spotsLeft(next);
+    const taken = next.spots_total - left;
+    box.querySelector("[data-spots-text]")!.textContent = `занято ${taken} из ${next.spots_total}`;
+    requestAnimationFrame(() => (box.querySelector<HTMLElement>("[data-spots-bar]")!.style.width = `${(taken / next.spots_total) * 100}%`));
+
+    const start = new Date(`${next.start_date}T00:00:00`).getTime();
+    const words: Record<string, [string, string, string]> = { d: ["день", "дня", "дней"], h: ["час", "часа", "часов"], m: ["минута", "минуты", "минут"] };
+    const tick = () => {
+      const ms = Math.max(0, start - Date.now());
+      const v = { d: Math.floor(ms / 864e5), h: Math.floor(ms / 36e5) % 24, m: Math.floor(ms / 6e4) % 60 };
+      (Object.keys(v) as (keyof typeof v)[]).forEach((k) => {
+        box.querySelector(`[data-cd="${k}"]`)!.textContent = String(v[k]).padStart(2, "0");
+        box.querySelector(`[data-cd-label="${k}"]`)!.textContent = plural(v[k], ...words[k]);
+      });
+    };
+    tick();
+    setInterval(tick, 30_000);
+    box.hidden = false;
+  });
+</script>

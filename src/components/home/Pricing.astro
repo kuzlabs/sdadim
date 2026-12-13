@@ -5,6 +5,7 @@
  */
 import { ArrowRight, Check, User, Users } from "@lucide/astro";
 import { FALLBACK_ADDONS, getPlans, INDIVIDUAL_PLANS } from "@/lib/plans";
+import { MARKET } from "@/lib/license-costs";
 import { botLink } from "@/lib/home-links";
 import { cn } from "@/lib/utils";
 import SectionHead from "./SectionHead.astro";
@@ -12,11 +13,26 @@ import CourseProgram from "./CourseProgram.astro";
 import { lessonsText } from "@/lib/course";
 
 const plans = getPlans();
+const minPrice = Math.min(...plans.map((p) => p.price));
 ---
 
 <section id="pricing" class="cv-auto scroll-mt-16 py-20 md:py-28">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <SectionHead index="04" eyebrow="Цены" title="Один курс — три уровня поддержки" desc={`Во всех тарифах одинаковые ${lessonsText()}. Разница — в том, сколько мы делаем за вас.`} />
+    <SectionHead index="03" eyebrow="Цены" title="Один курс — три уровня поддержки" desc={`Во всех тарифах одинаковые ${lessonsText()}. Разница — в том, сколько мы делаем за вас.`} />
+
+        <!-- Якорь цены: пакет теории в автошколе (MARKET, общий с квизом и статьёй о ценах) против нашего минимального тарифа -->
+    <div class="mb-10 grid gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 sm:grid-cols-2">
+      <div class="bg-slate-50 p-5 sm:p-6">
+        <p class="text-sm text-slate-500">Теория в местной автошколе</p>
+        <p class="mt-1 flex items-baseline gap-2"><span class="text-3xl font-semibold tracking-tight text-slate-400 line-through decoration-slate-300 tabular-nums">≈ €{MARKET.schoolTheory}</span></p>
+        <p class="mt-2 text-sm leading-relaxed text-slate-500">На испанском, в классе по расписанию, без помощи с документами.</p>
+      </div>
+      <div class="bg-white p-5 sm:p-6">
+        <p class="text-sm font-medium text-blue-600">Курс Сдадим</p>
+        <p class="mt-1 text-3xl font-semibold tracking-tight text-slate-900 tabular-nums">от <span data-min-price>€{minPrice}</span></p>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">На русском, живые уроки онлайн, тренажёр и куратор по документам.</p>
+      </div>
+    </div>
 
     <div role="tablist" aria-label="Формат обучения" class="mx-auto mb-8 flex max-w-xs gap-1 rounded-xl bg-slate-100 p-1">
       <button type="button" role="tab" id="tab-groups" aria-controls="panel-groups" aria-selected="true" data-tab="groups" class="pricing-tab">
@@ -238,6 +254,8 @@ const plans = getPlans();
       card.dataset.base = String(p.price_eur);
       recalc(card);
     });
+    const min = document.querySelector("[data-min-price]");
+    if (min) min.textContent = `€${Math.min(...getPlans(prices).map((p) => p.price))}`;
     getPlans(prices).forEach((p) => {
       const card = document.querySelector<HTMLElement>(`[data-plan="${p.id}"]`);
       if (!card) return;

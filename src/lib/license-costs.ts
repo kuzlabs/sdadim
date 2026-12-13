@@ -6,6 +6,7 @@
  *   - пошлина DGT          → migran/src/data/facts/spain.ts (tasas.dgtExam)
  *   - средние цены рынка   → migran/src/data/driving.ts (DRIVING_DEFAULTS)
  *   - формула пошлин       → migran/src/components/tools/DrivingBudgetCalculator.astro
+ *   - MARKET, TASA_DGT     → skilyapp/supabase/functions/telegram-bot/course-quiz.ts (бюджет в боте)
  * Меняете цифру здесь — поменяйте и там.
  */
 
