@@ -1,6 +1,6 @@
 ---
 /**
- * Калькулятор (#calc) и тарифы (#pricing). Карточки — в HTML с ценами по умолчанию;
+ * Тарифы (#pricing); квиз-калькулятор (#calc) — в hero. Карточки — в HTML с ценами по умолчанию;
  * скрипт подмешивает цены и потоки из Supabase и подсвечивает тариф, который выбрал квиз.
  */
 import { ArrowRight, Check, User, Users } from "@lucide/astro";
@@ -8,19 +8,11 @@ import { FALLBACK_ADDONS, getPlans, INDIVIDUAL_PLANS } from "@/lib/plans";
 import { botLink } from "@/lib/home-links";
 import { cn } from "@/lib/utils";
 import SectionHead from "./SectionHead.astro";
-import CourseChecklist from "./CourseChecklist.astro";
 import CourseProgram from "./CourseProgram.astro";
 import { lessonsText } from "@/lib/course";
 
 const plans = getPlans();
 ---
-
-<section id="calc" class="scroll-mt-16 border-t border-slate-100 bg-slate-50/60 py-20 md:py-28">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <SectionHead index="03" eyebrow="Подбор тарифа" title="Сколько будут стоить права именно вам" desc="Пять вопросов — и вы увидите полный бюджет: курс, пошлины, медкомиссию и практику." />
-    <CourseChecklist />
-  </div>
-</section>
 
 <section id="pricing" class="cv-auto scroll-mt-16 py-20 md:py-28">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">

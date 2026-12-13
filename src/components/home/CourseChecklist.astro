@@ -3,7 +3,10 @@
  * Подбор тарифа + калькулятор полной стоимости прав (главная, #calc).
  * Все вопросы и начальный расчёт — в HTML; скрипт ведёт шаги, считает и подсвечивает тариф в #pricing.
  * Логика и тексты — @/lib/course-quiz.
+ * compact — вариант для hero: одна колонка, расчёт бюджета появляется под итогом.
  */
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
 import { ArrowLeft, ArrowRight, Check, Info, RotateCcw } from "@lucide/astro";
 import { costRows, costTableHtml, costVerdictHtml, QUESTIONS, recommend } from "@/lib/course-quiz";
 import { getPlans } from "@/lib/plans";
@@ -16,28 +19,48 @@ const total = QUESTIONS.length;
 ---
 
 <div
+  id={compact ? "calc" : undefined}
   data-checklist
+  data-compact={compact ? "" : undefined}
   data-plans={JSON.stringify(plans.map((p) => ({ id: p.id, name: p.name, price: p.price, botParam: p.botParam })))}
   data-bot={BOT_URL}
-  class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_24px_48px_-24px_rgba(15,23,42,0.18)]"
+  class={`overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_24px_48px_-24px_rgba(15,23,42,0.18)]${compact ? " scroll-mt-20" : ""}`}
 >
-  <div class="grid lg:grid-cols-[1.15fr_1fr]">
-    <div class="p-6 sm:p-10">
-      <div class="flex items-center justify-between text-sm">
-        <button type="button" data-back class="invisible inline-flex items-center gap-1.5 font-medium text-slate-500 transition-colors hover:text-slate-900">
+  <div class={compact ? "grid" : "grid lg:grid-cols-[1.15fr_1fr]"}>
+    <div class={compact ? "p-6 sm:p-8" : "p-6 sm:p-10"}>
+      <div class="flex items-center justify-between gap-4 text-sm">
+        {compact && (
+          <p data-label class="text-xs font-semibold uppercase tracking-[0.12em] text-blue-600">Сколько будут стоить права</p>
+        )}
+        <button type="button" data-back class={`${compact ? "hidden" : "invisible"} inline-flex items-center gap-1.5 font-medium text-slate-500 transition-colors hover:text-slate-900`}>
           <ArrowLeft class="h-4 w-4" /> Назад
         </button>
-        <span data-counter class="tabular-nums text-slate-400">1 из {total}</span>
+        <span data-counter class="shrink-0 tabular-nums text-slate-400">1 из {total}</span>
       </div>
-      <div class="mt-4 flex gap-1.5">
+      <div class={`${compact ? "mt-3" : "mt-4"} flex gap-1.5`}>
         {QUESTIONS.map(() => <div data-bar class="h-1 flex-1 rounded-full bg-slate-100 transition-colors duration-300" />)}
       </div>
 
       {
         QUESTIONS.map((q, qi) => (
-          <div data-step={qi} hidden={qi > 0} class="cl-step mt-8">
-            <h3 class="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl text-balance">{q.title}</h3>
+          <div data-step={qi} hidden={qi > 0} class={`cl-step ${compact ? "mt-6" : "mt-8"}`}>
+            <h3 class={`${compact ? "text-xl" : "text-xl sm:text-2xl"} font-semibold tracking-tight text-slate-900 text-balance`}>{q.title}</h3>
             {q.note && <p class="mt-2 text-sm leading-relaxed text-slate-500">{q.note}</p>}
+            {compact ? (
+              <div class="mt-5 flex flex-wrap gap-2">
+                {q.choices.map((c, ci) => (
+                  <button
+                    type="button"
+                    data-choice={ci}
+                    aria-pressed="false"
+                    class="inline-flex items-baseline gap-1.5 rounded-full border px-4 py-2.5 text-left text-[15px] font-medium text-slate-900 transition-all aria-pressed:border-blue-600 aria-pressed:bg-blue-50/60 aria-[pressed=false]:border-slate-200 aria-[pressed=false]:hover:border-slate-300 aria-[pressed=false]:hover:bg-slate-50 aria-[pressed=false]:active:scale-[0.97]"
+                  >
+                    {c.label}
+                    {c.hint && <span class="text-sm font-normal text-slate-500">· {c.hint}</span>}
+                  </button>
+                ))}
+              </div>
+            ) : (
             <div class="mt-6 grid gap-2">
               {q.choices.map((c, ci) => (
                 <button
@@ -56,11 +79,12 @@ const total = QUESTIONS.length;
                 </button>
               ))}
             </div>
+            )}
           </div>
         ))
       }
 
-      <div data-done hidden class="cl-done mt-8">
+      <div data-done hidden class={`cl-done ${compact ? "mt-6" : "mt-8"}`}>
         <div data-eu hidden>
           <p class="text-sm font-medium text-emerald-700">Хорошая новость</p>
           <h3 class="mt-2 text-2xl font-semibold tracking-tight text-slate-900">Экзамен вам, скорее всего, не нужен</h3>
@@ -95,7 +119,7 @@ const total = QUESTIONS.length;
       </div>
     </div>
 
-    <div data-cost-panel class="hidden border-t border-slate-100 bg-slate-50/70 p-6 sm:p-10 lg:block lg:border-l lg:border-t-0">
+    <div data-cost-panel class={compact ? "hidden border-t border-slate-100 bg-slate-50/70 p-6 sm:p-8" : "hidden border-t border-slate-100 bg-slate-50/70 p-6 sm:p-10 lg:block lg:border-l lg:border-t-0"}>
       <p class="text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">Сколько стоят права целиком</p>
       <div data-cost-table class="mt-6 grid grid-cols-[1fr_auto_auto] gap-x-5 text-sm" set:html={costTableHtml(init)} />
       <div data-cost-verdict set:html={costVerdictHtml(init)} />
@@ -123,6 +147,7 @@ const total = QUESTIONS.length;
     type P = { id: string; name: string; price: number; botParam?: string };
     let plans = JSON.parse(root.dataset.plans!) as P[];
     const bot = root.dataset.bot!;
+    const compact = root.hasAttribute("data-compact");
     const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
     const steps = [...root.querySelectorAll<HTMLElement>("[data-step]")];
     const bars = [...root.querySelectorAll<HTMLElement>("[data-bar]")];
@@ -159,7 +184,8 @@ const total = QUESTIONS.length;
       const started = Object.keys(answers).length > 0;
       const code = encodeAnswers(answers);
 
-      $("[data-back]").classList.toggle("invisible", step === 0);
+      $("[data-back]").classList.toggle(compact ? "hidden" : "invisible", step === 0);
+      if (compact) $("[data-label]").hidden = step > 0;
       $("[data-counter]").textContent = done ? "Готово" : `${step + 1} из ${QUESTIONS.length}`;
       bars.forEach((b, i) => {
         b.classList.toggle("bg-blue-600", i < step);
@@ -193,7 +219,7 @@ const total = QUESTIONS.length;
       }
 
       const panel = $("[data-cost-panel]");
-      panel.classList.toggle("hidden", !started);
+      panel.classList.toggle("hidden", compact ? !done : !started);
       $("[data-cost-table]").innerHTML = costTableHtml(cost);
       $("[data-cost-verdict]").innerHTML = costVerdictHtml(cost);
       $("[data-cost-note]").textContent = started
