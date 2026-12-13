@@ -4,7 +4,7 @@
  * скрипт подмешивает цены и потоки из Supabase и подсвечивает тариф, который выбрал квиз.
  */
 import { ArrowRight, Check, User, Users } from "@lucide/astro";
-import { FALLBACK_ADDONS, getPlans, INDIVIDUAL_PLANS } from "@/lib/plans";
+import { COURSE_SESSIONS, FALLBACK_ADDONS, getPlans, INDIVIDUAL_PLANS, SESSION_MINUTES } from "@/lib/plans";
 import { botLink } from "@/lib/home-links";
 import { cn } from "@/lib/utils";
 import SectionHead from "./SectionHead.astro";
@@ -180,6 +180,20 @@ const plans = getPlans();
             );
           })
         }
+      </div>
+      <div class="mx-auto mt-6 max-w-4xl rounded-3xl border border-slate-200 p-6 sm:p-8">
+        <p class="font-semibold text-slate-900">Программа: {COURSE_SESSIONS.length} занятий по 10 официальным темам DGT</p>
+        <p class="mt-1 text-sm text-slate-500">Одно занятие — одна тема экзамена. Исключения: самую большую тему 1 проходим за два занятия, а маленькие темы 9 и 10 — вместе.{SESSION_MINUTES && ` Занятие длится ${SESSION_MINUTES} минут.`}</p>
+        <ol class="mt-5 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
+          {
+            COURSE_SESSIONS.map((s, i) => (
+              <li class="flex gap-3 text-[15px] leading-snug text-slate-700">
+                <span class="w-5 shrink-0 text-right font-semibold tabular-nums text-slate-400">{i + 1}</span>
+                <span><span class="font-medium text-slate-900">{s.temas}.</span> {s.title}</span>
+              </li>
+            ))
+          }
+        </ol>
       </div>
       <p class="mx-auto mt-6 max-w-4xl text-sm text-slate-500">
         Расписание согласуем в течение 24 часов после записи. Мини-группы собираются по мере набора участников.{" "}
