@@ -1,9 +1,9 @@
 /**
- * Лендинг учебника теории DGT (/uchebnik). Сам учебник, покупка и доступ живут в Skilyapp (/kniga):
+ * Лендинг учебника теории DGT (/uchebnik-dgt). Сам учебник, покупка и доступ живут в Skilyapp (/kniga):
  * второй кассы на sdadim нет, кнопки ведут в магазин Skilyapp.
  *
  * Оглавление — живое: RPC get_book_toc (тот же, что у читалки Skilyapp; открыт anon) при сборке.
- * Без сети — снимок src/data/uchebnik-toc.json. Новая тема в базе → появится на лендинге со следующей сборкой.
+ * Без сети — снимок src/data/uchebnik-toc.json. Новый раздел в базе → появится на лендинге со следующей сборкой.
  */
 import snapshot from "@/data/uchebnik-toc.json";
 import { SKILY_PREMIUM_PLANS, skilyUrl } from "@/lib/skily";
@@ -24,7 +24,6 @@ export interface Topic {
   n: number;
   title: string;
   es: string;
-  /** Готовые разделы; пусто — тема ещё в работе */
   sections: TocSection[];
   minutes: number;
 }
@@ -40,20 +39,6 @@ export const buyUrl = (place: string) => skilyUrl("/kniga?modal=boost-shop&initi
 export const sectionUrl = (s: TocSection, place: string) => skilyUrl(`/kniga/${s.tema}/${s.slug}`, `uchebnik-${place}`);
 export const tocUrl = (place: string) => skilyUrl("/kniga", `uchebnik-${place}`);
 export { KNIGA };
-
-/** Все 10 тем экзамена DGT. Названия готовых тем приходят из базы, остальные — отсюда. */
-const ALL_TOPICS: { n: number; title: string; es: string }[] = [
-  { n: 1, title: "Определения и дороги", es: "Definiciones y uso de las vías" },
-  { n: 2, title: "Манёвры, остановка и стоянка", es: "Maniobras, parada y estacionamiento" },
-  { n: 3, title: "Сигналы, знаки и разметка", es: "Señales, señalización y marcas viales" },
-  { n: 4, title: "Освещение и световые сигналы", es: "Alumbrado y señalización óptica" },
-  { n: 5, title: "Использование транспортного средства", es: "El uso del vehículo" },
-  { n: 6, title: "Документы и права", es: "Documentación" },
-  { n: 7, title: "Аварии и факторы риска", es: "Los accidentes" },
-  { n: 8, title: "Действия при аварии", es: "Comportamiento en caso de accidente" },
-  { n: 9, title: "Механика и обслуживание", es: "Mecánica y mantenimiento del vehículo" },
-  { n: 10, title: "Техники вождения", es: "Tipos y técnicas de conducción" },
-];
 
 let cache: Promise<{ sections: TocSection[]; live: boolean }> | null = null;
 
@@ -71,24 +56,20 @@ function loadToc() {
         body: JSON.stringify({ p_edition: "ru" }),
       });
       const sections = (await res.json())?.sections;
-      return Array.isArray(sections) && sections.length >= fallback.sections.length ? { sections, live: true } : fallback;
+      return Array.isArray(sections) && sections.length >= 50 ? { sections, live: true } : fallback;
     } catch {
       return fallback;
     }
   })());
 }
 
+/** Темы по порядку — из оглавления учебника, названия глав тоже оттуда */
 export async function getTopics(): Promise<Topic[]> {
   const { sections } = await loadToc();
-  return ALL_TOPICS.map((t) => {
-    const own = sections.filter((s) => s.tema === t.n);
-    return {
-      n: t.n,
-      title: own[0]?.chapter_title ?? t.title,
-      es: own[0]?.chapter_es ?? t.es,
-      sections: own,
-      minutes: own.reduce((sum, s) => sum + s.minutes, 0),
-    };
+  const nums = [...new Set(sections.map((s) => s.tema))].sort((a, b) => a - b);
+  return nums.map((n) => {
+    const own = sections.filter((s) => s.tema === n);
+    return { n, title: own[0].chapter_title, es: own[0].chapter_es, sections: own, minutes: own.reduce((sum, s) => sum + s.minutes, 0) };
   });
 }
 
@@ -97,8 +78,8 @@ export const SAMPLE_QUESTION_ID = "7f12fbfa-89a9-4bcd-b5a6-a238c2e2c4e2";
 
 export const UCHEBNIK_FAQ: { q: string; a: string }[] = [
   {
-    q: "Что значит «ранний доступ»?",
-    a: "Учебник выходит по темам. Готовые темы уже можно читать, новые появляются в вашем доступе сами, по мере выхода. Платите один раз: все следующие темы и PDF для печати — без доплаты.",
+    q: "На какой срок покупается учебник?",
+    a: "Навсегда. Платите один раз — все 10 тем ваши, а правки по изменениям правил приходят сами, без доплаты.",
   },
   {
     q: "Учебник на русском, а экзамен на испанском. Как это сочетается?",

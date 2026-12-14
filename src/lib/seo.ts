@@ -322,12 +322,11 @@ export function landingSeo(page: LandingPageData): PageSeo {
 /* ─── Учебник теории DGT (продаётся в Skilyapp) ──────────── */
 
 export function uchebnikSeo(topics: Topic[]): PageSeo {
-  const url = `${SITE_URL}/uchebnik`;
-  const ready = topics.filter((t) => t.sections.length);
-  const sections = ready.reduce((n, t) => n + t.sections.length, 0);
+  const url = `${SITE_URL}/uchebnik-dgt`;
+  const sections = topics.reduce((n, t) => n + t.sections.length, 0);
   return {
     title: "Учебник теории DGT на русском — с испанскими терминами и вопросами | Сдадим",
-    description: clip(`Учебник к экзамену DGT для русскоязычных: ${sections} разделов в ${ready.length} темах из 10, испанский текст с переводом, термины и все вопросы банка DGT с разбором. Первый раздел каждой темы бесплатно.`),
+    description: clip(`Учебник к экзамену DGT для русскоязычных: все ${topics.length} тем, ${sections} разделов, испанский текст с переводом, термины и все вопросы банка DGT с разбором. Первый раздел каждой темы бесплатно.`),
     canonical: url,
     ogTitle: "Учебник теории DGT на русском",
     ogType: "website",
@@ -341,7 +340,7 @@ export function uchebnikSeo(topics: Topic[]): PageSeo {
         bookFormat: "https://schema.org/EBook",
         url,
         publisher: { "@id": `${SITE_URL}/#org` },
-        hasPart: ready.map((t) => ({ "@type": "Chapter", name: t.title, position: t.n })),
+        hasPart: topics.map((t) => ({ "@type": "Chapter", name: t.title, position: t.n })),
         offers: { "@type": "Offer", price: String(BOOK_PRICE), priceCurrency: "EUR", availability: "https://schema.org/InStock", url: KNIGA },
       },
       faqLd(UCHEBNIK_FAQ),

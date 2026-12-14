@@ -5,10 +5,10 @@ import SectionHead from "@/components/home/SectionHead.astro";
 import { BOOK_PREMIUM, BOOK_PRICE, buyUrl } from "@/lib/uchebnik";
 
 const own = [
-  "Все готовые темы сразу",
-  "Следующие темы — сами, без доплаты",
-  "PDF для печати A4 — готовим, тоже без доплаты",
-  "Обновления по изменениям правил",
+  "Все 10 тем — сразу и навсегда",
+  "Все вопросы банка DGT по темам с разбором",
+  "Телефон, компьютер и печать A4",
+  "Правки по изменениям правил — бесплатно",
 ];
 const premium = ["Учебник — пока действует подписка", "Все вопросы DGT с переводом и пробный экзамен", "Курс по темам и ИИ-наставник", "Дуэли и банк ошибок"];
 ---
@@ -20,8 +20,8 @@ const premium = ["Учебник — пока действует подписк�
     <div class="grid gap-5 md:grid-cols-2 lg:max-w-4xl">
       <div class="relative flex flex-col rounded-3xl bg-night p-7 text-[#ffffff] sm:p-8">
         <div aria-hidden="true" class="pointer-events-none absolute -right-10 -top-16 h-48 w-64 rounded-full bg-blue-600/30 blur-3xl"></div>
-        <p class="relative inline-flex w-fit rounded-full bg-[#2563eb] px-2.5 py-0.5 text-xs font-semibold">Ранний доступ</p>
-        <p class="relative mt-4 text-lg font-semibold">Учебник навсегда</p>
+        <p class="relative inline-flex w-fit rounded-full bg-[#2563eb] px-2.5 py-0.5 text-xs font-semibold">Навсегда</p>
+        <p class="relative mt-4 text-lg font-semibold">Учебник теории DGT</p>
         <p class="relative mt-2 flex items-baseline gap-2"><span class="text-5xl font-semibold tracking-tight tabular-nums">{BOOK_PRICE} €</span><span class="text-sm text-[rgba(255,255,255,0.6)]">один раз</span></p>
         <ul class="relative mt-6 space-y-2.5 text-[15px] text-[rgba(255,255,255,0.85)]">
           {own.map((x) => <li class="flex gap-2.5"><Check class="mt-0.5 h-4 w-4 shrink-0 text-[#60a5fa]" />{x}</li>)}
