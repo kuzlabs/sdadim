@@ -7,6 +7,7 @@ import { COURSE, getPlans } from "@/lib/plans";
 import { FAQ_DATA } from "@/lib/home-faq";
 import { BASE, cap, hasPage, plural, setUrl, setWords, wordQuestions, wordSet, wordUrl, type Word, type WordSet } from "@/lib/words";
 import type { LandingPageData } from "@/data/landings";
+import { BOOK_PRICE, KNIGA, UCHEBNIK_FAQ, type Topic } from "@/lib/uchebnik";
 
 export const SITE_URL = "https://sdadim.eu";
 export const SITE_NAME = "Сдадим";
@@ -313,6 +314,40 @@ export function landingSeo(page: LandingPageData): PageSeo {
       breadcrumbs([
         { name: "Главная", url: `${SITE_URL}/` },
         { name: page.shortName, url },
+      ]),
+    ],
+  };
+}
+
+/* ─── Учебник теории DGT (продаётся в Skilyapp) ──────────── */
+
+export function uchebnikSeo(topics: Topic[]): PageSeo {
+  const url = `${SITE_URL}/uchebnik`;
+  const ready = topics.filter((t) => t.sections.length);
+  const sections = ready.reduce((n, t) => n + t.sections.length, 0);
+  return {
+    title: "Учебник теории DGT на русском — с испанскими терминами и вопросами | Сдадим",
+    description: clip(`Учебник к экзамену DGT для русскоязычных: ${sections} разделов в ${ready.length} темах из 10, испанский текст с переводом, термины и все вопросы банка DGT с разбором. Первый раздел каждой темы бесплатно.`),
+    canonical: url,
+    ogTitle: "Учебник теории DGT на русском",
+    ogType: "website",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Book",
+        name: "Учебник теории DGT",
+        alternateName: "Teoría del examen DGT en ruso",
+        inLanguage: "ru",
+        bookFormat: "https://schema.org/EBook",
+        url,
+        publisher: { "@id": `${SITE_URL}/#org` },
+        hasPart: ready.map((t) => ({ "@type": "Chapter", name: t.title, position: t.n })),
+        offers: { "@type": "Offer", price: String(BOOK_PRICE), priceCurrency: "EUR", availability: "https://schema.org/InStock", url: KNIGA },
+      },
+      faqLd(UCHEBNIK_FAQ),
+      breadcrumbs([
+        { name: "Главная", url: `${SITE_URL}/` },
+        { name: "Учебник", url },
       ]),
     ],
   };
