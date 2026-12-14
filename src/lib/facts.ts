@@ -25,6 +25,8 @@ export const TASA = {
   renewal: TASAS.renewal,
   /** 4.4 — дубликат прав */
   duplicate: TASAS.duplicate,
+  /** 4.5 — международное разрешение */
+  international: TASAS.international,
 } as const;
 
 export type TasaKey = keyof typeof TASA;

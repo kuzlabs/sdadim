@@ -1,0 +1,199 @@
+---
+/**
+ * Маршрут к испанским правам (экзамены DGT) — 7 шагов с отметкой «сделано».
+ * Отметки — в localStorage (`sdadim:route`), следующий шаг подсвечен. «Как сделать» — нативный <details>:
+ * без JS текст всё равно в HTML и виден поисковикам.
+ * Цены — из license-costs.ts (пошлина DGT и средние цены рынка), руками не писать.
+ */
+import { ArrowUpRight, Check, Clock, Euro, Route } from "@lucide/astro";
+import Shell from "./Shell.astro";
+import { MARKET, eur } from "@/lib/license-costs";
+import { T } from "@/lib/facts";
+
+interface Step {
+  title: string;
+  time: string;
+  cost?: string;
+  text: string;
+  how: string[];
+  link?: { href: string; text: string };
+}
+
+const STEPS: Step[] = [
+  {
+    title: "Резиденция и карта TIE",
+    time: "старт отсчёта",
+    text: "С даты резиденции идут 6 месяцев, пока можно ездить на правах из страны без соглашения.",
+    how: [
+      "Нужна резиденция: проживание в Испании от 185 дней в году или учёба от 6 месяцев. Одного NIE мало.",
+      "Сразу проверьте, нельзя ли обменять права без экзаменов: это решает страна выдачи.",
+      "Заведите Cl@ve или цифровой сертификат: с ними запись, оплата и результаты — онлайн.",
+    ],
+    link: { href: "/blog/obmen-prav-v-ispanii", text: "Обмен прав без экзаменов" },
+  },
+  {
+    title: "Подготовка к теории",
+    time: "4–8 недель",
+    text: "Самый долгий шаг, который зависит только от вас. Начинайте сразу, не дожидаясь остального.",
+    how: [
+      "Выберите формат: курс на русском, автошкола или самостоятельно с тренажёром.",
+      "Решайте тесты каждый день по 20–30 минут, разбирайте каждую ошибку.",
+      "Параллельно учите испанские слова из вопросов: экзамен не на русском.",
+    ],
+    link: { href: "/blog/teoreticheskiy-ekzamen-dgt", text: "Как устроен экзамен по теории" },
+  },
+  {
+    title: "Медкомиссия в центре CRC",
+    time: "1 визит, ~30 минут",
+    cost: `≈ ${eur(MARKET.medical)}`,
+    text: "Зрение, слух, координация. Справка действует 90 дней, поэтому идите незадолго до подачи заявления.",
+    how: [
+      "Центр CRC (centro de reconocimiento de conductores) — любой рядом с домом, во многие можно прийти без записи.",
+      "Возьмите паспорт и TIE, очки или линзы, если носите.",
+      "Многие центры сами делают фото и отправляют справку в DGT онлайн — спросите об этом.",
+    ],
+    link: { href: "/blog/prodlenie-prav-i-medkomissiya#crc", text: "Что проверяют в CRC" },
+  },
+  {
+    title: "Пошлина DGT и запись на теорию",
+    time: "1 вечер",
+    cost: T.exam,
+    text: "Tasa 2.1 покрывает экзамены до второго провала. Записывает автошкола или вы сами на sede.dgt.gob.es.",
+    how: [
+      "Оплатите tasa 2.1 на сайте DGT картой и сохраните 12-значный номер пошлины.",
+      "Подайте заявление «Solicitud examen teórico por libre» с Cl@ve или сертификатом, выберите язык экзамена.",
+      "Не можете прийти в назначенный день — отмените заранее, иначе попытка сгорит.",
+    ],
+    link: { href: "/blog/teoriya-dgt-bez-avtoshkoly#zapis", text: "Запись без автошколы по шагам" },
+  },
+  {
+    title: "Экзамен по теории",
+    time: "30 минут",
+    text: "30 вопросов, можно ошибиться не больше трёх раз. Сданная теория действует 2 года.",
+    how: [
+      "Приходите заранее с паспортом и TIE: без документа не пустят.",
+      "Язык выбирают при записи: испанский, английский, французский или немецкий. Русского нет.",
+      "Результат — на sede.dgt.gob.es в разделе «Consulta de notas» в тот же или на следующий день.",
+    ],
+    link: { href: "/blog/teoreticheskiy-ekzamen-dgt#lovushki", text: "Где ошибаются чаще всего" },
+  },
+  {
+    title: "Автошкола и экзамен по вождению",
+    time: "от 2 недель до нескольких месяцев",
+    cost: `урок ≈ ${eur(MARKET.lesson)}`,
+    text: "Экзамен в городе, не меньше 25 минут, на машине автошколы с двойными педалями. Дольше всего ждут дату.",
+    how: [
+      `Запишитесь в автошколу (matrícula ≈ ${eur(MARKET.matricula)}) сразу после теории: очередь на экзамен идёт через школу.`,
+      `За каждый выезд на экзамен школа берёт около ${eur(MARKET.examPresentation)} за машину и инструктора.`,
+      "Выучите команды экзаменатора по-испански: «gire a la derecha», «siga recto», «estacione».",
+    ],
+    link: { href: "/blog/oshibki-ekzamen-vozhdeniya", text: "За что снимают баллы на вождении" },
+  },
+  {
+    title: "Временное разрешение и карточка",
+    time: "сразу после сдачи",
+    text: "Можно ехать уже на следующий день: временное разрешение действует 3 месяца, только в Испании.",
+    how: [
+      "Откройте «Consulta de notas» на sede.dgt.gob.es и нажмите «Obtener autorización» — это PDF, распечатайте его.",
+      "Пластиковая карточка приходит почтой на адрес из прописки, обычно примерно через полтора месяца.",
+      "Водили раньше по другим правам — подайте на зачёт стажа, чтобы получить 12 баллов и снять знак L.",
+    ],
+    link: { href: "/blog/stazh-rossiyskih-prav-v-ispanii", text: "Как зачесть водительский стаж" },
+  },
+];
+---
+
+<Shell icon={Route} title="Маршрут к испанским правам" sub="Отмечайте пройденные шаги — прогресс сохранится в этом браузере" bleed data-route>
+  <span slot="aside" class="flex-none text-xs font-semibold tabular-nums text-slate-500"><span data-done class="wx-num">0</span> из {STEPS.length}</span>
+  <div class="wx-track mb-6" aria-hidden="true"><div data-bar class="wx-track-fill" style="width:0%"></div></div>
+  <ol class="relative">
+    {
+      STEPS.map((s, i) => (
+        <li data-step={i} class="route-step group relative flex gap-4 pb-6 last:pb-0">
+          {i < STEPS.length - 1 && <span aria-hidden="true" class="route-line absolute left-[15px] top-9 bottom-1 w-0.5 rounded bg-slate-200" />}
+          <button
+            type="button"
+            data-toggle
+            aria-pressed="false"
+            aria-label={`Шаг ${i + 1}: ${s.title} — отметить как сделанный`}
+            class="route-dot relative z-[1] flex h-8 w-8 flex-none items-center justify-center rounded-full border-2 border-slate-300 bg-white text-xs font-bold text-slate-600 transition-colors hover:border-blue-500"
+          >
+            <span class="route-num">{i + 1}</span>
+            <Check class="route-check hidden h-4 w-4" stroke-width={3} />
+          </button>
+          <div class="route-card min-w-0 flex-1 rounded-2xl border border-transparent p-0 transition-colors">
+            <p class="route-next mb-1 hidden text-[11px] font-bold uppercase tracking-widest text-blue-600">Следующий шаг</p>
+            <h4 class="route-title text-[15px] font-bold leading-snug text-slate-900 md:text-base">{s.title}</h4>
+            <p class="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-slate-500">
+              <span class="inline-flex items-center gap-1"><Clock class="h-3.5 w-3.5" /> {s.time}</span>
+              {s.cost && <span class="inline-flex items-center gap-1"><Euro class="h-3.5 w-3.5" /> {s.cost}</span>}
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{s.text}</p>
+            <details class="smooth-details mt-2">
+              <summary class="inline-flex cursor-pointer list-none items-center gap-1 text-sm font-semibold text-blue-600 hover:underline [&::-webkit-details-marker]:hidden">Как сделать</summary>
+              <ul class="mt-2 space-y-1.5 border-l-2 border-slate-100 pl-3 text-sm leading-relaxed text-slate-600">
+                {s.how.map((h) => <li>{h}</li>)}
+              </ul>
+            </details>
+            {s.link && (
+              <a href={s.link.href} class="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-slate-700 underline decoration-slate-300 underline-offset-2 hover:text-blue-600">
+                {s.link.text} <ArrowUpRight class="h-3.5 w-3.5" />
+              </a>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+  <p data-finish hidden class="mt-6 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">Все шаги пройдены — поздравляем с испанскими правами!</p>
+</Shell>
+
+<style>
+  .route-step[data-done] .route-dot { border-color: rgb(var(--c-emerald-500)); background: rgb(var(--c-emerald-500)); color: #fff; }
+  .route-step[data-done] .route-num { display: none; }
+  .route-step[data-done] .route-check { display: block; }
+  .route-step[data-done] .route-line { background: rgb(var(--c-emerald-500)); }
+  .route-step[data-done] .route-title { color: rgb(var(--c-slate-500)); }
+  .route-step[data-next] .route-dot { border-color: rgb(var(--c-blue-500)); color: rgb(var(--c-blue-700)); box-shadow: 0 0 0 4px rgb(var(--c-blue-500) / 0.15); }
+  .route-step[data-next] .route-next { display: block; }
+  .route-dot { background: rgb(var(--surface)); }
+</style>
+
+<script>
+  import { replay, tween } from "@/lib/widget-fx";
+
+  document.querySelectorAll<HTMLElement>("[data-route]").forEach((root) => {
+    const KEY = "sdadim:route";
+    const steps = [...root.querySelectorAll<HTMLElement>("[data-step]")];
+    let done = new Set<number>();
+    try {
+      done = new Set(JSON.parse(localStorage.getItem(KEY) ?? "[]"));
+    } catch {
+      /* приватный режим — отметки просто не сохранятся */
+    }
+    const render = () => {
+      const next = steps.findIndex((_, i) => !done.has(i));
+      steps.forEach((li, i) => {
+        li.toggleAttribute("data-done", done.has(i));
+        li.toggleAttribute("data-next", i === next);
+        li.querySelector("[data-toggle]")!.setAttribute("aria-pressed", String(done.has(i)));
+      });
+      tween(root.querySelector<HTMLElement>("[data-done]")!, done.size);
+      root.querySelector<HTMLElement>("[data-bar]")!.style.width = `${(done.size / steps.length) * 100}%`;
+      root.querySelector<HTMLElement>("[data-finish]")!.hidden = done.size < steps.length;
+    };
+    steps.forEach((li, i) =>
+      li.querySelector("[data-toggle]")!.addEventListener("click", (e) => {
+        done.has(i) ? done.delete(i) : done.add(i);
+        try {
+          localStorage.setItem(KEY, JSON.stringify([...done]));
+        } catch {
+          /* без localStorage работает до перезагрузки */
+        }
+        replay(e.currentTarget as Element);
+        render();
+      })
+    );
+    render();
+  });
+</script>
