@@ -1,0 +1,74 @@
+---
+/** Оглавление: 10 тем. Готовые раскрываются в список разделов (первый — бесплатно в Skilyapp), остальные — «готовим». */
+import { ChevronDown, Clock, Lock } from "@lucide/astro";
+import SectionHead from "@/components/home/SectionHead.astro";
+import { plural } from "@/lib/words";
+import { sectionUrl, type Topic } from "@/lib/uchebnik";
+
+interface Props {
+  topics: Topic[];
+}
+
+const { topics } = Astro.props;
+const ready = topics.filter((t) => t.sections.length).length;
+---
+
+<section id="oglavlenie" class="cv-auto scroll-mt-16 py-20 md:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <SectionHead index="02" eyebrow="Оглавление" title="Все 10 тем экзамена DGT" desc={`Готово ${ready} из 10 — читайте уже сейчас. Остальные темы появятся в вашем доступе сами, по мере выхода.`} />
+
+    <div class="grid items-start gap-3 md:grid-cols-2 [&>*]:min-w-0">
+      {
+        topics.map((t) =>
+          t.sections.length ? (
+            <details class="group/toc smooth-details rounded-2xl border border-slate-200 bg-white transition-shadow open:shadow-lg open:shadow-slate-900/5">
+              <summary class="flex cursor-pointer list-none items-center gap-4 p-4 sm:p-5 [&::-webkit-details-marker]:hidden">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-lg font-semibold tabular-nums text-white">{t.n}</span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-semibold leading-snug text-slate-900">{t.title}</span>
+                  <span class="mt-0.5 block truncate text-sm text-slate-500" lang="es">{t.es}</span>
+                </span>
+                <span class="hidden text-right text-xs leading-tight text-slate-500 sm:block">
+                  {plural(t.sections.length, "раздел", "раздела", "разделов")}
+                  <br />≈ {Math.round(t.minutes / 6) / 10} ч
+                </span>
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 transition-transform group-open/toc:rotate-180">
+                  <ChevronDown class="h-4 w-4 text-slate-500" />
+                </span>
+              </summary>
+              <ol class="border-t border-slate-100 px-4 pb-3 pt-2 sm:px-5">
+                {t.sections.map((s) => (
+                  <li class="flex items-baseline gap-3 border-b border-slate-100 py-2.5 last:border-0">
+                    <span class="w-9 shrink-0 text-sm font-semibold tabular-nums text-blue-600">{s.code}</span>
+                    <span class="min-w-0 flex-1 text-[15px] leading-snug text-slate-800">
+                      {s.title}
+                      {s.is_free && (
+                        <a href={sectionUrl(s, "toc-free")} class="ml-2 inline-flex translate-y-[-1px] items-center rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-200">
+                          читать бесплатно
+                        </a>
+                      )}
+                    </span>
+                    <span class="inline-flex shrink-0 items-center gap-1 text-xs tabular-nums text-slate-400">
+                      <Clock class="h-3 w-3" />{s.minutes} мин
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          ) : (
+            <div class="flex items-center gap-4 rounded-2xl border border-dashed border-slate-200 p-4 sm:p-5">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-lg font-semibold tabular-nums text-slate-400">{t.n}</span>
+              <span class="min-w-0 flex-1">
+                <span class="block font-semibold leading-snug text-slate-500">{t.title}</span>
+                <span class="mt-0.5 block truncate text-sm text-slate-400" lang="es">{t.es}</span>
+              </span>
+              <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-500">
+                <Lock class="h-3 w-3" /> Готовим
+              </span>
+            </div>
+          )
+        )
+      }
+    </div>
+  </div>
+</section>

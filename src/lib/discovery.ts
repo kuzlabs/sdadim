@@ -39,6 +39,7 @@ export async function discoveryPages(): Promise<{ pages: DiscoveryPage[]; posts:
       lastmod: BUILD_DATE,
       kind: "landing" as const,
     })),
+    { route: "/uchebnik", outputPath: "uchebnik.html", canonical: `${SITE_URL}/uchebnik`, changefreq: "weekly", priority: "0.9", lastmod: BUILD_DATE, kind: "landing" },
     { route: "/blog", outputPath: "blog.html", canonical: `${SITE_URL}/blog`, changefreq: "daily", priority: "0.9", lastmod: blogLastmod, kind: "blog-index" },
     { route: "/karta-sayta", outputPath: "karta-sayta.html", canonical: `${SITE_URL}/karta-sayta`, changefreq: "weekly", priority: "0.7", lastmod: BUILD_DATE, kind: "sitemap-html" },
     // Тренажёр слов: хаб, темы, страницы слов (lastmod — дата изменения словаря, npm run words:sync)

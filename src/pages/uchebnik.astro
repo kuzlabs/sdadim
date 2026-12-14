@@ -1,0 +1,64 @@
+---
+/**
+ * Лендинг учебника теории DGT. Данные и ссылки — src/lib/uchebnik.ts; сам учебник и касса — в Skilyapp (/kniga).
+ */
+import { ArrowRight, Map } from "@lucide/astro";
+import Base from "@/layouts/Base.astro";
+import SectionHead from "@/components/home/SectionHead.astro";
+import Accordion from "@/components/article/Accordion.astro";
+import Hero from "@/components/uchebnik/Hero.astro";
+import Sample from "@/components/uchebnik/Sample.astro";
+import Toc from "@/components/uchebnik/Toc.astro";
+import Pricing from "@/components/uchebnik/Pricing.astro";
+import { uchebnikSeo } from "@/lib/seo";
+import { BOOK_PRICE, UCHEBNIK_FAQ, buyUrl, getTopics, sectionUrl } from "@/lib/uchebnik";
+
+const topics = await getTopics();
+const first = topics[0].sections[0];
+---
+
+<Base seo={uchebnikSeo(topics)}>
+  <div class="bg-white text-slate-900">
+    <main>
+      <Hero topics={topics} />
+      <Sample />
+      <Toc topics={topics} />
+      <Pricing />
+
+      <section id="faq" class="cv-auto scroll-mt-16 py-20 md:py-28">
+        <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:gap-16 [&>*]:min-w-0">
+          <div>
+            <SectionHead index="04" eyebrow="Вопросы" title="Частые вопросы" />
+            <a href="/blog/kak-poluchit-prava-v-ispanii" class="group flex items-center gap-4 rounded-2xl border border-slate-200 p-4 transition-colors hover:bg-slate-50">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600"><Map class="h-5 w-5" /></span>
+              <span class="min-w-0 flex-1 text-[15px] leading-snug">
+                <span class="block font-semibold text-slate-900">Весь путь к правам — по шагам</span>
+                <span class="text-slate-500">TIE, медкомиссия, пошлина и запись: учебник — это шаг 2</span>
+              </span>
+              <ArrowRight class="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5" />
+            </a>
+          </div>
+          <Accordion items={UCHEBNIK_FAQ.map((f) => ({ question: f.q, answer: f.a }))} />
+        </div>
+      </section>
+
+      <section class="cv-auto px-4 pb-20 sm:px-6 md:pb-24">
+        <div class="relative mx-auto grid max-w-6xl items-center gap-8 overflow-hidden rounded-[2rem] bg-night p-7 sm:p-10 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
+          <div aria-hidden="true" class="pointer-events-none absolute -left-20 -top-32 h-[280px] w-[480px] rounded-full bg-blue-600/30 blur-3xl"></div>
+          <div class="relative">
+            <h2 class="text-2xl font-semibold tracking-tight text-[#ffffff] sm:text-[2rem] sm:leading-tight text-balance">Прочитайте первый раздел — это бесплатно</h2>
+            <p class="mt-3 text-[rgba(255,255,255,0.6)]">Понравится — весь учебник за {BOOK_PRICE} €, все следующие темы без доплаты.</p>
+          </div>
+          <div class="relative flex flex-col gap-2.5 sm:flex-row">
+            <a href={sectionUrl(first, "final-free")} class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#ffffff] px-5 py-3 text-[15px] font-semibold text-[#0f172a] transition-colors hover:bg-[#e2e8f0]">
+              Читать бесплатно <ArrowRight class="h-4 w-4" />
+            </a>
+            <a href={buyUrl("final")} class="inline-flex flex-1 items-center justify-center rounded-xl border border-[rgba(255,255,255,0.15)] px-5 py-3 text-[15px] font-semibold text-[#ffffff] transition-colors hover:bg-[rgba(255,255,255,0.1)]">
+              Купить за {BOOK_PRICE} €
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</Base>

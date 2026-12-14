@@ -1,0 +1,103 @@
+---
+/** Первый экран лендинга учебника: обещание, две кнопки (купить / читать бесплатно) и обложка — чистый CSS, без картинок. */
+import { ArrowRight, BookOpen, Check } from "@lucide/astro";
+import { YEAR } from "@/lib/facts";
+import { plural } from "@/lib/words";
+import { BOOK_PRICE, buyUrl, sectionUrl, type Topic } from "@/lib/uchebnik";
+
+interface Props {
+  topics: Topic[];
+}
+
+const { topics } = Astro.props;
+const ready = topics.filter((t) => t.sections.length);
+const sections = ready.reduce((n, t) => n + t.sections.length, 0);
+const hours = Math.round(ready.reduce((n, t) => n + t.minutes, 0) / 60);
+const first = ready[0].sections[0];
+const latest = ready[ready.length - 1];
+
+const facts = [
+  { value: `${ready.length} из 10`, label: "тем уже готовы" },
+  { value: String(sections), label: "разделов по 12–15 минут" },
+  { value: `≈ ${hours} ч`, label: "чтения в готовых темах" },
+];
+---
+
+<section class="relative overflow-hidden">
+  <div aria-hidden="true" class="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_70%_40%,#000_20%,transparent_75%)]"></div>
+  <div aria-hidden="true" class="pointer-events-none absolute -top-16 right-[-10%] h-[520px] w-[620px] rounded-full bg-blue-100/60 blur-3xl"></div>
+
+  <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-4 pb-20 pt-10 sm:px-6 md:pt-16 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:pb-28 lg:pt-20">
+    <div>
+      <p class="mb-7 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 py-1 pl-1 pr-3 text-[13px] font-medium text-blue-700">
+        <span class="rounded-full bg-blue-600 px-2 py-0.5 text-xs font-semibold text-white">Ранний доступ</span>
+        Новые темы — без доплаты
+      </p>
+      <h1 class="text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] text-slate-900 sm:text-6xl lg:text-[3.5rem] text-balance">
+        Учебник теории DGT. <span class="text-slate-400">Объясняем по-русски, читаем по-испански.</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 text-pretty">
+        Полный текст всех тем экзамена: каждое правило — коротко и с картинкой, испанские формулировки с переводом по кнопке, ловушки и все вопросы банка DGT по разделу с разбором.
+      </p>
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <a
+          href={buyUrl("hero")}
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-base font-semibold text-white shadow-[0_1px_0_rgba(255,255,255,0.2)_inset,0_8px_20px_-8px_rgba(37,99,235,0.6)] transition-colors hover:bg-blue-700"
+        >
+          Купить за {BOOK_PRICE} € <ArrowRight class="h-4 w-4" />
+        </a>
+        <a
+          href={sectionUrl(first, "hero-free")}
+          class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-base font-semibold text-slate-900 transition-colors hover:bg-slate-50"
+        >
+          <BookOpen class="h-4 w-4 text-slate-500" /> Читать раздел бесплатно
+        </a>
+      </div>
+      <dl class="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-slate-200 pt-7 sm:gap-6">
+        {
+          facts.map((f) => (
+            <div>
+              <dt class="whitespace-nowrap text-lg font-semibold tracking-tight text-slate-900 tabular-nums sm:text-2xl">{f.value}</dt>
+              <dd class="mt-1 text-[13px] leading-snug text-slate-500 sm:text-sm">{f.label}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <!-- Обложка: страницы-«срез» справа и снизу, поверх — две плашки с тем, что внутри -->
+    <div class="relative mx-auto w-full max-w-[340px] pb-6 pr-6 sm:max-w-[380px]" aria-hidden="true">
+      <div class="absolute inset-0 left-6 top-6 rounded-r-2xl rounded-l-md border border-slate-200 bg-slate-100"></div>
+      <div class="absolute inset-0 left-3 top-3 bottom-3 right-3 rounded-r-2xl rounded-l-md border border-slate-200 bg-white"></div>
+      <div class="relative flex aspect-[3/4] flex-col overflow-hidden rounded-r-2xl rounded-l-md bg-[linear-gradient(150deg,#2563eb_0%,#1d4ed8_45%,#1e3a8a_100%)] p-7 text-[#ffffff] shadow-[0_30px_60px_-25px_rgba(30,58,138,0.55)]">
+        <div class="absolute inset-y-0 left-0 w-3 bg-[linear-gradient(90deg,rgba(0,0,0,0.25),rgba(255,255,255,0.08),transparent)]"></div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#bfdbfe]">Теория DGT · на русском</p>
+        <p class="mt-4 text-[2.6rem] font-semibold leading-none tracking-[-0.03em]">Учебник</p>
+        <p class="mt-2 text-[15px] text-[#dbeafe]">Teoría del permiso B</p>
+        <!-- Дорога в перспективе -->
+        <svg viewBox="0 0 200 120" class="mt-auto w-full" fill="none">
+          <path d="M70 120 L96 18 L104 18 L130 120 Z" fill="rgba(255,255,255,0.14)" />
+          <path d="M20 120 L94 18" stroke="rgba(255,255,255,0.55)" stroke-width="2" />
+          <path d="M180 120 L106 18" stroke="rgba(255,255,255,0.55)" stroke-width="2" />
+          <path d="M100 116 L100 100 M100 88 L100 76 M100 66 L100 57 M100 49 L100 42 M100 36 L100 31 M100 27 L100 24" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="160" cy="30" r="13" fill="#ffffff" />
+          <circle cx="160" cy="30" r="10" fill="none" stroke="#dc2626" stroke-width="4" />
+          <text x="160" y="34.5" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" font-family="Inter, sans-serif">90</text>
+        </svg>
+        <div class="mt-4 flex items-center justify-between border-t border-[rgba(255,255,255,0.2)] pt-4 text-[12px] text-[#dbeafe]">
+          <span>10 тем экзамена</span>
+          <span>Издание {YEAR}</span>
+        </div>
+      </div>
+
+      <div class="absolute -left-4 top-[46%] rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-xl shadow-slate-900/10 sm:-left-12">
+        <p class="text-[15px] font-semibold text-blue-600">deslumbrar</p>
+        <p class="text-[13px] text-slate-500">ослеплять фарами</p>
+      </div>
+      <div class="absolute -right-1 -bottom-2 flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white py-2.5 pl-2.5 pr-4 shadow-xl shadow-slate-900/10 sm:-right-8">
+        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100 text-emerald-700"><Check class="h-4 w-4" /></span>
+        <span class="text-[13px] leading-tight text-slate-600"><span class="block font-semibold text-slate-900">Тема {latest.n} готова</span>{plural(latest.sections.length, "раздел", "раздела", "разделов")}</span>
+      </div>
+    </div>
+  </div>
+</section>

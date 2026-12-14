@@ -1,0 +1,201 @@
+---
+/**
+ * Образец разворота учебника: шапка раздела, «Суть», испанский абзац с переводом по кнопке 文A,
+ * термины (карточка слова из тренажёра) и настоящий бесплатный вопрос DGT. Скрипт — ниже, ~1 КБ.
+ * Слова и вопрос — из данных тренажёра слов (src/data/words.json, word-questions.json), не копии.
+ */
+import { AlertTriangle, ArrowRight, Languages } from "@lucide/astro";
+import SectionHead from "@/components/home/SectionHead.astro";
+import { WORDS, hasPage, qImg, qSrcset, wordImg, wordQuestions, wordUrl, type Word } from "@/lib/words";
+import { SAMPLE_QUESTION_ID } from "@/lib/uchebnik";
+
+const word = (id: string): Word => {
+  const w = WORDS.find((x) => x.id === id);
+  if (!w) throw new Error(`Образец учебника: нет слова «${id}» в words.json`);
+  return w;
+};
+const terms = ["luz-de-largo-alcance", "deslumbrar", "luces-de-corto-alcance"].map(word);
+const q = wordQuestions(word("alumbrado")).find((x) => x.id === SAMPLE_QUESTION_ID);
+if (!q) throw new Error(`Образец учебника: вопрос ${SAMPLE_QUESTION_ID} пропал из word-questions.json — выберите другой бесплатный`);
+
+const t = (i: number) => terms[i];
+const features = [
+  { title: "Суть — одной фразой", text: "Каждый подраздел начинается с главного. Перечитали «Суть» перед экзаменом — вспомнили правило." },
+  { title: "Испанский — первым", text: "Абзац на языке экзамена, перевод — по кнопке 文A. Привыкаете к формулировкам, а не к русскому пересказу." },
+  { title: "Термины с карточкой", text: "Синие слова открывают карточку: картинка, перевод и где слово встречается в вопросах DGT." },
+  { title: "Вопросы DGT сразу после правила", text: "Настоящие вопросы банка с разбором. В конце раздела — все остальные вопросы по теме, ни один не пропущен." },
+];
+const mark = "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-400 text-xs font-bold text-[#0f172a]";
+---
+
+<section id="obrazec" class="cv-auto scroll-mt-16 border-t border-slate-100 bg-slate-50/60 py-20 md:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <SectionHead index="01" eyebrow="Как устроен раздел" title="Откройте страницу учебника" desc="Это живой фрагмент раздела «Ближний и дальний свет»: нажмите на синее слово, на значок перевода и ответьте на вопрос." />
+
+    <div class="grid gap-10 lg:grid-cols-[1fr_1.45fr] lg:gap-14 [&>*]:min-w-0">
+      <ol class="order-2 space-y-6 lg:order-1 lg:pt-4">
+        {
+          features.map((f, i) => (
+            <li class="flex gap-4">
+              <span class={mark}>{i + 1}</span>
+              <div>
+                <p class="font-semibold text-slate-900">{f.title}</p>
+                <p class="mt-1 text-[15px] leading-relaxed text-slate-600">{f.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <article data-sample class="order-1 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_30px_60px_-30px_rgba(15,23,42,0.25)] lg:order-2">
+        <!-- Шапка раздела, как в учебнике -->
+        <header class="bg-[linear-gradient(135deg,#2563eb,#1e40af)] px-6 pb-6 pt-5 text-[#ffffff] sm:px-8">
+          <p class="text-xs font-medium text-[#bfdbfe]">Тема 4 · Освещение и световые сигналы</p>
+          <div class="mt-3 flex items-end gap-4">
+            <span class="text-5xl font-semibold leading-none tracking-[-0.04em] tabular-nums sm:text-6xl">4.3</span>
+            <div class="pb-1">
+              <p class="text-lg font-semibold leading-tight sm:text-xl">Ближний и дальний свет</p>
+              <p class="text-sm text-[#dbeafe]">Luz de cruce y luz de carretera</p>
+            </div>
+          </div>
+        </header>
+
+        <div class="space-y-6 px-6 py-7 sm:px-8">
+          <h3 class="flex items-center gap-2.5 text-lg font-semibold text-slate-900">
+            <span class="rounded-md bg-blue-600 px-2 py-0.5 text-sm tabular-nums text-white">4.3.2</span> Когда переходить на ближний
+          </h3>
+
+          <div class="relative rounded-2xl bg-blue-50 p-5">
+            <span class:list={[mark, "absolute -left-3 -top-3"]}>1</span>
+            <p class="text-xs font-semibold uppercase tracking-wider text-blue-700">Суть</p>
+            <p class="mt-1.5 text-[17px] font-medium leading-snug text-slate-900">Дальний свет — только пока <b>никого не слепишь</b>. Встречный, попутный впереди, пешеход у дороги — <b>сразу на ближний</b>.</p>
+          </div>
+
+          <div class="relative">
+            <span class:list={[mark, "absolute -left-3 -top-3"]}>2</span>
+            <div class="flex items-start gap-3 rounded-2xl border border-slate-200 p-5">
+              <p class="flex-1 text-[16px] leading-relaxed text-slate-800" lang="es">
+                La <button type="button" data-term="0" class="sample-term">{t(0).es}</button> ilumina la vía a mucha distancia, pero puede <button type="button" data-term="1" class="sample-term">{t(1).es}</button>. Cámbiala por las <button type="button" data-term="2" class="sample-term">{t(2).es}</button> en cuanto haya alguien delante, de frente o junto a la vía.
+              </p>
+              <button type="button" data-translate aria-pressed="false" aria-label="Перевод" title="Перевод" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition hover:text-blue-600 active:scale-90 aria-pressed:border-blue-600 aria-pressed:bg-blue-600 aria-pressed:text-white">
+                <Languages class="h-4 w-4" />
+              </button>
+            </div>
+            <p data-ru hidden class="sample-fade mt-2 px-1 text-[15px] leading-relaxed text-slate-500">Дальний свет освещает дорогу далеко вперёд, но может ослепить. Переходи на ближний, как только кто-то есть впереди, навстречу или у края дороги.</p>
+          </div>
+
+          <!-- Карточка термина: та же картинка и перевод, что в тренажёре слов -->
+          <div class="relative">
+            <span class:list={[mark, "absolute -left-3 -top-3 z-10"]}>3</span>
+            <p data-term-hint class="rounded-2xl border border-dashed border-slate-300 px-5 py-4 text-sm text-slate-500">Нажмите на синее испанское слово — здесь откроется его карточка.</p>
+            {
+              terms.map((w, i) => (
+                <div data-term-card={i} hidden class="sample-fade flex items-center gap-4 rounded-2xl border border-slate-200 p-3 pr-5">
+                  {w.img && <img src={wordImg(w.id)} alt="" width="96" height="72" loading="lazy" class="h-[72px] w-24 shrink-0 rounded-xl object-cover" />}
+                  <div class="min-w-0 flex-1">
+                    <p class="font-semibold text-blue-600" lang="es">{w.es}</p>
+                    <p class="text-[15px] text-slate-900">{w.ru}</p>
+                    {w.q > 0 && <p class="mt-0.5 text-xs text-slate-500">встречается в вопросах DGT: {w.q}</p>}
+                  </div>
+                  {hasPage(w) && (
+                    <a href={wordUrl(w)} class="hidden shrink-0 items-center gap-1 text-sm font-medium text-blue-600 hover:underline sm:inline-flex">
+                      Слово <ArrowRight class="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                </div>
+              ))
+            }
+          </div>
+
+          <div class="flex gap-3 rounded-2xl bg-amber-50 p-4 text-[15px] leading-relaxed text-slate-700">
+            <AlertTriangle class="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+            <p><b class="text-slate-900">Ловушка.</b> В вопросе может мелькнуть скорость или тоннель. Скорость тут ни при чём: решает только одно — можно ли кого-то ослепить.</p>
+          </div>
+
+          <!-- Настоящий вопрос DGT -->
+          <div data-quiz class="relative rounded-2xl border border-slate-200 p-4 sm:p-5">
+            <span class:list={[mark, "absolute -left-3 -top-3 z-10"]}>4</span>
+            <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">Вопрос DGT</p>
+            {q.img && <img src={qImg(q.img.src)} srcset={qSrcset(q.img.src)} sizes="(min-width: 1024px) 560px, 92vw" alt="" width={q.img.w} height={q.img.h} loading="lazy" class="mb-4 aspect-[16/9] w-full rounded-xl object-cover" />}
+            <p class="font-medium leading-snug text-slate-900" lang="es">{q.es}</p>
+            <p class="mt-1 text-sm text-slate-500">{q.ru}</p>
+            <div class="mt-4 space-y-2">
+              {
+                q.a.map((a, i) => (
+                  <button type="button" data-answer={a.ok ? "ok" : "no"} class="sample-answer flex w-full items-start gap-3 rounded-xl border border-slate-200 px-4 py-3 text-left text-[15px] leading-snug text-slate-800 transition hover:border-blue-300 active:scale-[0.99]">
+                    <span class="mt-px flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-600">{"ABC"[i]}</span>
+                    <span lang="es">{a.es}</span>
+                  </button>
+                ))
+              }
+            </div>
+            <p data-explain hidden class="sample-fade mt-4 rounded-xl bg-slate-50 p-4 text-[15px] leading-relaxed text-slate-700">
+              <b data-verdict class="text-slate-900"></b> Тоннель и скорость — отвлекающие варианты: на ближний переходят, как только дальним можно ослепить кого угодно — встречного, попутного через зеркало, пешехода у дороги.
+            </p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sample-term {
+    @apply rounded font-semibold text-blue-600 underline decoration-blue-300 decoration-dotted underline-offset-4 transition-colors hover:bg-blue-50;
+  }
+  .sample-term[aria-pressed="true"] {
+    @apply bg-blue-100;
+  }
+  .sample-fade:not([hidden]) {
+    animation: sample-in 0.25s ease-out;
+  }
+  @keyframes sample-in {
+    from { opacity: 0; transform: translateY(4px); }
+  }
+  .sample-answer[data-state="ok"] {
+    @apply border-emerald-500 bg-emerald-50;
+  }
+  .sample-answer[data-state="no"] {
+    @apply border-rose-400 bg-rose-50;
+  }
+  .sample-answer:disabled {
+    @apply cursor-default hover:border-inherit;
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-sample]");
+  if (root) {
+    const $$ = <T extends HTMLElement>(s: string) => [...root.querySelectorAll<T>(s)];
+
+    const tr = root.querySelector<HTMLButtonElement>("[data-translate]")!;
+    tr.addEventListener("click", () => {
+      const on = tr.getAttribute("aria-pressed") !== "true";
+      tr.setAttribute("aria-pressed", String(on));
+      root.querySelector<HTMLElement>("[data-ru]")!.hidden = !on;
+    });
+
+    const terms = $$<HTMLButtonElement>("[data-term]");
+    terms.forEach((b) =>
+      b.addEventListener("click", () => {
+        terms.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        root.querySelector<HTMLElement>("[data-term-hint]")!.hidden = true;
+        $$("[data-term-card]").forEach((c) => (c.hidden = c.dataset.termCard !== b.dataset.term));
+      })
+    );
+
+    const answers = $$<HTMLButtonElement>("[data-answer]");
+    answers.forEach((b) =>
+      b.addEventListener("click", () => {
+        const ok = b.dataset.answer === "ok";
+        answers.forEach((x) => {
+          x.disabled = true;
+          if (x.dataset.answer === "ok") x.dataset.state = "ok";
+        });
+        if (!ok) b.dataset.state = "no";
+        root.querySelector<HTMLElement>("[data-verdict]")!.textContent = ok ? "Верно!" : "Не совсем.";
+        root.querySelector<HTMLElement>("[data-explain]")!.hidden = false;
+      })
+    );
+  }
+</script>
