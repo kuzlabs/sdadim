@@ -147,6 +147,11 @@
         "protocol": "https",
         "hostname": "yffjnqegeiorunyvcxkn.supabase.co",
         "pathname": "/storage/v1/object/public/dgt-images/**"
+      },
+      {
+        "protocol": "https",
+        "hostname": "yffjnqegeiorunyvcxkn.supabase.co",
+        "pathname": "/storage/v1/object/public/dictionary/**"
       }
     ]
   }

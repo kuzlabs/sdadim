@@ -1,3 +1,4 @@
+import { courseMonthsText, lessonsText, LESSONS_PER_WEEK } from "@/lib/course";
 import { BookOpen, Car, FileText, Languages, MessageCircle, PlayCircle, Smartphone, Stethoscope, Video } from "@lucide/astro";
 
 
@@ -13,8 +14,8 @@ export interface Testimonial {
 
 
 export const HERO_FACTS = [
-  { value: "2 месяца", label: "до экзамена" },
-  { value: "16 уроков", label: "вживую, на русском" },
+  { value: courseMonthsText(), label: "до экзамена" },
+  { value: lessonsText("урок", false), label: "вживую, на русском" },
   { value: "9 из 10", label: "сдают с первого раза" },
 ];
 
@@ -22,8 +23,8 @@ export const STEPS = [
   {
     icon: BookOpen,
     title: "Учите теорию",
-    time: "≈ 2 месяца",
-    desc: "Живые уроки 2 раза в неделю и тренажёр с базой вопросов DGT. Всё объясняем на русском.",
+    time: `≈ ${courseMonthsText()}`,
+    desc: `Живые уроки ${LESSONS_PER_WEEK} раза в неделю и тренажёр с базой вопросов DGT. Всё объясняем на русском.`,
     ours: true,
   },
   {

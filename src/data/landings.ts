@@ -5,6 +5,7 @@
 import { T, YEAR } from "@/lib/facts";
 import { MARKET, eur } from "@/lib/license-costs";
 import { getPlans } from "@/lib/plans";
+import { accessText, courseMonthsText, lessonHoursText, lessonsText, LESSONS_PER_WEEK, LIVE_LESSONS } from "@/lib/course";
 
 export type LandingKind = "city" | "scenario";
 
@@ -89,7 +90,7 @@ const BASE_COMPARISON: LandingComparisonRow[] = [
     label: "Подготовка к теории",
     school: `≈ ${schoolTheoryPrice} + матрикула ${matriculaPrice}`,
     self: "Только тренажёр, без преподавателя",
-    sdadim: `От ${minPlanPrice} (16 живых уроков + Skilyapp)`,
+    sdadim: `От ${minPlanPrice} (${lessonsText()} + Skilyapp)`,
   },
   {
     label: "Пошлина DGT (tasa 2.1)",
@@ -118,13 +119,13 @@ export const LANDING_PAGES: LandingPageData[] = [
     kind: "city",
     shortName: "Барселона",
     seoTitle: `Права и теория DGT в Барселоне на русском ${YEAR} — без местной автошколы | Сдадим`,
-    seoDescription: `Подготовка к теоретическому экзамену DGT в Барселоне на русском языке: 16 живых уроков онлайн, запись в Jefatura de Tráfico (Gran Via 184) и экономия до ${schoolTheoryPrice} на теории автошколы.`,
+    seoDescription: `Подготовка к теоретическому экзамену DGT в Барселоне на русском языке: ${lessonsText()} онлайн, запись в Jefatura de Tráfico (Gran Via 184) и экономия до ${schoolTheoryPrice} на теории автошколы.`,
     ogTitle: "Права в Барселоне: теория DGT на русском онлайн",
     ogImage: "/assets/blog/kak-poluchit-prava-v-ispanii.jpg",
     eyebrow: "Барселона и Каталония",
     h1Main: "Права в Барселоне.",
     h1Accent: "Теория DGT на русском.",
-    lead: "В Барселоне нет автошкол с официальным курсом на русском, но теорию не обязательно учить на испанском или каталанском. Пройдите 16 живых уроков онлайн, сдайте теорию в DGT Барселоны и идите в местную автошколу только за практикой.",
+    lead: `В Барселоне нет автошкол с официальным курсом на русском, но теорию не обязательно учить на испанском или каталанском. Пройдите ${lessonsText()} онлайн, сдайте теорию в DGT Барселоны и идите в местную автошколу только за практикой.`,
     botParam: "city_barcelona",
     quickCard: {
       badge: "Памятка по Барселоне",
@@ -168,8 +169,8 @@ export const LANDING_PAGES: LandingPageData[] = [
     steps: [
       {
         title: "Пройдите теорию на русском онлайн",
-        time: "2 месяца",
-        desc: "16 живых уроков по 2 часа + тренажёр Skilyapp со всеми вопросами DGT и переводом сложных терминов.",
+        time: `${courseMonthsText()}`,
+        desc: `${lessonsText()} ${lessonHoursText()} + тренажёр Skilyapp со всеми вопросами DGT и переводом сложных терминов.`,
       },
       {
         title: "Сделайте psicotécnico в Барселоне",
@@ -214,7 +215,7 @@ export const LANDING_PAGES: LandingPageData[] = [
     kind: "city",
     shortName: "Мадрид",
     seoTitle: `Права и теория DGT в Мадриде на русском ${YEAR} — подготовка онлайн | Сдадим`,
-    seoDescription: `Онлайн-курс теории DGT в Мадриде на русском языке: 16 живых эфиров, помощь с записью в Jefatura de Tráfico (Arturo Soria, 143) и подготовка к сдаче без языкового барьера.`,
+    seoDescription: `Онлайн-курс теории DGT в Мадриде на русском языке: ${lessonsText("эфир")}, помощь с записью в Jefatura de Tráfico (Arturo Soria, 143) и подготовка к сдаче без языкового барьера.`,
     ogTitle: "Права в Мадриде: теория DGT на русском онлайн",
     ogImage: "/assets/blog/teoreticheskiy-ekzamen-dgt.jpg",
     eyebrow: "Мадрид и Комунидад",
@@ -229,7 +230,7 @@ export const LANDING_PAGES: LandingPageData[] = [
         { label: "Jefatura de Tráfico", value: "Calle de Arturo Soria, 143" },
         { label: "Крупный центр экзамена", value: "Móstoles (теория и практика)" },
         { label: "Пошлина DGT (tasa 2.1)", value: T.exam },
-        { label: "Курс теории на русском", value: `от ${minPlanPrice} (16 уроков)` },
+        { label: "Курс теории на русском", value: `от ${minPlanPrice} (${lessonsText("урок", false)})` },
       ],
       note: "Сдадим готовит к теоретическому экзамену онлайн. Практический экзамен сдаётся через любую автошколу Мадрида.",
     },
@@ -264,7 +265,7 @@ export const LANDING_PAGES: LandingPageData[] = [
     steps: [
       {
         title: "Учите теорию в группе или 1-на-1",
-        time: "2 месяца",
+        time: `${courseMonthsText()}`,
         desc: "Разбираем все темы DGT на русском с преподавателем и тренируемся на точной базе вопросов в Skilyapp.",
       },
       {
@@ -320,7 +321,7 @@ export const LANDING_PAGES: LandingPageData[] = [
       rows: [
         { label: "Jefatura de Tráfico", value: "Carrer de Móra de Rubiols, 2" },
         { label: "Пошлина DGT (tasa 2.1)", value: T.exam },
-        { label: "Живой курс на русском", value: "16 уроков (2 месяца)" },
+        { label: "Живой курс на русском", value: `${lessonsText("урок", false)} (${courseMonthsText()})` },
         { label: "Стоимость курса", value: `от ${minPlanPrice}` },
       ],
       note: "Готовим к теории онлайн для жителей Валенсии, Гандии, Сагунто, Торрента и Патерны.",
@@ -356,7 +357,7 @@ export const LANDING_PAGES: LandingPageData[] = [
     steps: [
       {
         title: "Занимаетесь онлайн по 2 раза в неделю",
-        time: "2 месяца",
+        time: `${courseMonthsText()}`,
         desc: "Разбираете все темы с преподавателем и доводите пробные тесты до 0–1 ошибки в Skilyapp.",
       },
       {
@@ -387,7 +388,7 @@ export const LANDING_PAGES: LandingPageData[] = [
       },
       {
         q: "Сколько времени уходит на подготовку до уверенного Apto?",
-        a: "Курс длится 2 месяца (16 живых эфиров по 2 часа). Большинство студентов выходят на экзамен сразу после окончания потока.",
+        a: `Курс длится ${courseMonthsText()} (${lessonsText("эфир")} ${lessonHoursText()}). Большинство студентов выходят на экзамен сразу после окончания потока.`,
       },
     ],
     relatedSlugs: ["kak-poluchit-prava-v-ispanii", "teoriya-dgt-bez-avtoshkoly", "tseny-na-prava"],
@@ -398,7 +399,7 @@ export const LANDING_PAGES: LandingPageData[] = [
     kind: "city",
     shortName: "Аликанте",
     seoTitle: `Права и теория DGT в Аликанте и Торревьехе на русском ${YEAR} | Сдадим`,
-    seoDescription: `Подготовка к теории DGT на русском в Аликанте, Торревьехе, Бенидорме и Эльче. 16 живых уроков онлайн, помощь с записью в Tráfico (Ferré Vidiella, 4) и тренажёр Skilyapp.`,
+    seoDescription: `Подготовка к теории DGT на русском в Аликанте, Торревьехе, Бенидорме и Эльче. ${lessonsText()} онлайн, помощь с записью в Tráfico (Ferré Vidiella, 4) и тренажёр Skilyapp.`,
     ogTitle: "Права в Аликанте и на Коста-Бланке: теория DGT на русском",
     ogImage: "/assets/blog/teoriya-dgt-bez-avtoshkoly.jpg",
     eyebrow: "Аликанте и Коста-Бланка",
@@ -413,7 +414,7 @@ export const LANDING_PAGES: LandingPageData[] = [
         { label: "Jefatura de Tráfico", value: "C/ Catedrático Ferré Vidiella, 4" },
         { label: "География курса", value: "Аликанте, Торревьеха, Бенидорм, Эльче" },
         { label: "Пошлина DGT (tasa 2.1)", value: T.exam },
-        { label: "Онлайн-курс", value: `16 уроков · от ${minPlanPrice}` },
+        { label: "Онлайн-курс", value: `${lessonsText("урок", false)} · от ${minPlanPrice}` },
       ],
       note: "Онлайн-подготовка к теории экономит десятки часов на дорогу по побережью.",
     },
@@ -425,7 +426,7 @@ export const LANDING_PAGES: LandingPageData[] = [
     details: [
       {
         title: "Не нужно ездить в другой город ради очной группы",
-        text: "Если вы живёте в Торревьехе, Кальпе, Алтее или Ориуэла-Косте, подходящей школы на понятном языке рядом часто нет. Все 16 уроков идут онлайн в прямом эфире и в записи.",
+        text: `Если вы живёте в Торревьехе, Кальпе, Алтее или Ориуэла-Косте, подходящей школы на понятном языке рядом часто нет. Все ${LIVE_LESSONS} уроков идут онлайн в прямом эфире и в записи.`,
       },
       {
         title: "Подскажем порядок записи для провинции Аликанте",
@@ -447,8 +448,8 @@ export const LANDING_PAGES: LandingPageData[] = [
     },
     steps: [
       {
-        title: "Проходите 16 живых уроков онлайн",
-        time: "2 месяца",
+        title: `Проходите ${lessonsText()} онлайн`,
+        time: `${courseMonthsText()}`,
         desc: "Разбираете логику правил DGT на русском, делаете домашние тесты и тренируетесь на реальных вопросах.",
       },
       {
@@ -490,13 +491,13 @@ export const LANDING_PAGES: LandingPageData[] = [
     kind: "city",
     shortName: "Малага",
     seoTitle: `Права и теория DGT в Малаге и Марбелье на русском ${YEAR} | Сдадим`,
-    seoDescription: `Онлайн-подготовка к экзамену DGT на русском в Малаге, Марбелье, Фуэнхироле и Бенальмадене. 16 живых уроков, разбор ловушек и помощь с записью в Tráfico (Max Estrella, 12).`,
+    seoDescription: `Онлайн-подготовка к экзамену DGT на русском в Малаге, Марбелье, Фуэнхироле и Бенальмадене. ${lessonsText()}, разбор ловушек и помощь с записью в Tráfico (Max Estrella, 12).`,
     ogTitle: "Права в Малаге и на Коста-дель-Соль: теория на русском",
     ogImage: "/assets/blog/istoriya-sdachi-prav-malaga.jpg",
     eyebrow: "Малага и Коста-дель-Соль",
     h1Main: "Права в Малаге и Марбелье.",
     h1Accent: "Теория DGT на русском.",
-    lead: "На Коста-дель-Соль очереди на практику бывают долгими, поэтому терять месяцы на непонятную теорию на испанском — непозволительная роскошь. Пройдите курс за 2 месяца на русском и выходите на экзамен в Малаге с первой попытки.",
+    lead: `На Коста-дель-Соль очереди на практику бывают долгими, поэтому терять месяцы на непонятную теорию на испанском — непозволительная роскошь. Пройдите курс за ${courseMonthsText()} на русском и выходите на экзамен в Малаге с первой попытки.`,
     botParam: "city_malaga",
     quickCard: {
       badge: "Малага и Коста-дель-Соль",
@@ -505,7 +506,7 @@ export const LANDING_PAGES: LandingPageData[] = [
         { label: "Jefatura de Tráfico", value: "Calle Max Estrella, 12 (Малага)" },
         { label: "География курса", value: "Малага, Марбелья, Фуэнхирола, Эстепона" },
         { label: "Пошлина DGT (tasa 2.1)", value: T.exam },
-        { label: "Курс теории на русском", value: `16 уроков · от ${minPlanPrice}` },
+        { label: "Курс теории на русском", value: `${lessonsText("урок", false)} · от ${minPlanPrice}` },
       ],
       note: "В блоге есть реальный опыт сдачи в Малаге — почитайте про очереди и ошибки на практике.",
     },
@@ -540,8 +541,8 @@ export const LANDING_PAGES: LandingPageData[] = [
     steps: [
       {
         title: "Осваиваете теорию на русском",
-        time: "2 месяца",
-        desc: "16 живых вебинаров + тренажёр Skilyapp, где переведено и объяснено каждое сложное слово DGT.",
+        time: `${courseMonthsText()}`,
+        desc: `${LIVE_LESSONS} живых вебинаров + тренажёр Skilyapp, где переведено и объяснено каждое сложное слово DGT.`,
       },
       {
         title: "Проходите психотехнический тест",
@@ -583,20 +584,20 @@ export const LANDING_PAGES: LandingPageData[] = [
     kind: "scenario",
     shortName: "Курс теории DGT на русском",
     seoTitle: `Курс теории DGT на русском языке онлайн ${YEAR} — сдать экзамен в Испании | Сдадим`,
-    seoDescription: `Онлайн-курс подготовки к теоретическому экзамену DGT на русском: 16 живых уроков с преподавателем, база вопросов в Skilyapp, испанские термины и помощь с документами.`,
+    seoDescription: `Онлайн-курс подготовки к теоретическому экзамену DGT на русском: ${lessonsText()} с преподавателем, база вопросов в Skilyapp, испанские термины и помощь с документами.`,
     ogTitle: "Онлайн-курс теории DGT на русском языке",
     ogImage: "/assets/blog/teoreticheskiy-ekzamen-dgt.jpg",
     eyebrow: "Онлайн-курс · вся Испания",
     h1Main: "Курс теории DGT",
     h1Accent: "на русском языке.",
-    lead: "Учить ПДД Испании по переведённым тестам вслепую — лотерея: один неверно понятый предлог меняет ответ на противоположный. На живом курсе за 2 месяца вы понимаете логику каждого правила и выходите на экзамен без страха.",
+    lead: `Учить ПДД Испании по переведённым тестам вслепую — лотерея: один неверно понятый предлог меняет ответ на противоположный. На живом курсе за ${courseMonthsText()} вы понимаете логику каждого правила и выходите на экзамен без страха.`,
     botParam: "scenario_course_ru",
     quickCard: {
       badge: "Программа курса",
       title: "Что даёт онлайн-курс «Сдадим»",
       rows: [
-        { label: "Формат", value: "16 живых эфиров по 2 часа + записи" },
-        { label: "Длительность", value: "2 месяца (2 раза в неделю)" },
+        { label: "Формат", value: `${lessonsText("эфир")} ${lessonHoursText()} + записи` },
+        { label: "Длительность", value: `${courseMonthsText()} (${LESSONS_PER_WEEK} раза в неделю)` },
         { label: "Тренажёр вопросов", value: "Skilyapp включён в каждый тариф" },
         { label: "Стоимость", value: `от ${minPlanPrice} (разовый платёж)` },
       ],
@@ -660,7 +661,7 @@ export const LANDING_PAGES: LandingPageData[] = [
       },
       {
         q: "Что если я пропущу живой эфир из-за работы?",
-        a: "Запись урока появляется в личном кабинете в тот же день. В тарифе «Теория» записи доступны 30 дней, в «С сопровождением» — 6 месяцев, в «VIP» — 12 месяцев.",
+        a: `Запись урока появляется в личном кабинете в тот же день. В тарифе «Теория» записи доступны: ${accessText(2)}, в «С сопровождением» — ${accessText(4)}, в «VIP» — ${accessText("exam")}.`,
       },
       {
         q: "Действителен ли ваш курс в любой провинции Испании?",
@@ -724,7 +725,7 @@ export const LANDING_PAGES: LandingPageData[] = [
     },
     steps: [
       {
-        title: "Проходите теорию на русском за 2 месяца",
+        title: `Проходите теорию на русском за ${courseMonthsText()}`,
         time: "Этап 1",
         desc: "Живые уроки + тренажёр Skilyapp до стабильного результата 0–2 ошибки в пробниках.",
       },
@@ -773,7 +774,7 @@ export const LANDING_PAGES: LandingPageData[] = [
     eyebrow: "Без соглашения об обмене · Canje",
     h1Main: "Обмен прав невозможен?",
     h1Accent: "Сдайте в Испании без стресса.",
-    lead: "Между Испанией и Россией, Беларусью, Казахстаном, Арменией, Узбекистаном нет соглашения об обмене (canje). Через 6 месяцев резиденции ездить по своим правам запрещено. Поможем за 2 месяца сдать теорию DGT на русском, не потерять стаж и вернуться за руль легально.",
+    lead: `Между Испанией и Россией, Беларусью, Казахстаном, Арменией, Узбекистаном нет соглашения об обмене (canje). Через 6 месяцев резиденции ездить по своим правам запрещено. Поможем за ${courseMonthsText()} сдать теорию DGT на русском, не потерять стаж и вернуться за руль легально.`,
     botParam: "scenario_no_canje",
     quickCard: {
       badge: "РФ, Беларусь, Казахстан и др.",
@@ -816,7 +817,7 @@ export const LANDING_PAGES: LandingPageData[] = [
     },
     steps: [
       {
-        title: "Закрываете теорию на русском за 2 месяца",
+        title: `Закрываете теорию на русском за ${courseMonthsText()}`,
         time: "Неделя 1–8",
         desc: "Фокусируетесь на отличиях испанских ПДД от привычных и привыкаете к формулировкам вопросов DGT.",
       },
@@ -966,11 +967,11 @@ export const LANDING_PAGES: LandingPageData[] = [
       },
       {
         q: "Чем самостоятельный курс в Skilyapp отличается от живого курса Сдадим?",
-        a: "В Skilyapp вы учитесь полностью самостоятельно в своём темпе в формате интерактивных уроков и тестов. На живом курсе «Сдадим» (от 199 €) вы дополнительно получаете 16 живых эфиров с преподавателем, закрытый чат и помощь куратора с документами (Cita, Tasa, CRC).",
+        a: `В Skilyapp вы учитесь полностью самостоятельно в своём темпе в формате интерактивных уроков и тестов. На живом курсе «Сдадим» (от 199 €) вы дополнительно получаете ${lessonsText("эфир")} с преподавателем, закрытый чат и помощь куратора с документами (Cita, Tasa, CRC).`,
       },
       {
         q: "А если я начну сам, но пойму, что нужен преподаватель?",
-        a: "Вы в любой момент можете присоединиться к ближайшему живому потоку «Сдадим» — в каждый живой тариф подписка Skilyapp уже включена на 3–12 месяцев.",
+        a: "Вы в любой момент можете присоединиться к ближайшему живому потоку «Сдадим» — в каждый живой тариф подписка Skilyapp уже включена: на весь курс и ещё минимум 2 месяца после него.",
       },
     ],
     relatedSlugs: ["teoriya-dgt-bez-avtoshkoly", "teoreticheskiy-ekzamen-dgt", "slovar-dgt"],

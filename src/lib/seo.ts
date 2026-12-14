@@ -2,6 +2,7 @@
  * SEO — единый источник для <head> всех страниц (рендерится на сервере в Base.astro).
  * Тексты, даты и обложки статей — во frontmatter MDX (src/content/blog).
  */
+import { lessonsText } from "@/lib/course";
 import { cardTitle, getPosts, modified, type Post } from "@/lib/blog";
 import { getPlans } from "@/lib/plans";
 import { FAQ_DATA } from "@/lib/home-faq";
@@ -59,7 +60,7 @@ function ldCourse() {
     "@type": "Course",
     name: "Подготовка к теоретическому экзамену DGT в Испании",
     description:
-      "Онлайн-курс на русском: 16 живых уроков, тренажёр с вопросами DGT, испанский для водителей и помощь с документами (Cita Previa, Tasa, Psicotécnico).",
+      `Онлайн-курс на русском: ${lessonsText()}, тренажёр с вопросами DGT, испанский для водителей и помощь с документами (Cita Previa, Tasa, Psicotécnico).`,
     url: `${SITE_URL}/`,
     inLanguage: "ru",
     provider: { "@id": `${SITE_URL}/#org` },
@@ -102,7 +103,7 @@ export const breadcrumbs = (items: { name: string; url: string }[]) => ({
 export const HOME_SEO: PageSeo = {
   title: "Водительские права в Испании — теория DGT с первого раза | Сдадим",
   description:
-    "Онлайн-курс подготовки к теоретическому экзамену DGT на русском языке. 16 живых уроков, тренажёр с вопросами DGT, помощь с Cita и Tasa. 9 из 10 студентов сдают с первой попытки.",
+    `Онлайн-курс подготовки к теоретическому экзамену DGT на русском языке. ${lessonsText()}, тренажёр с вопросами DGT, помощь с Cita и Tasa. 9 из 10 студентов сдают с первой попытки.`,
   canonical: `${SITE_URL}/`,
   ogTitle: "Теория на права в Испании. На русском.",
   ogType: "website",
