@@ -66,13 +66,13 @@ Frontmatter — единственный источник: страница, к�
 - Только бесплатные вопросы (`is_premium = false`): платная база SkilyApp на сайт не попадает.
 - Упражнения пишут в интервальное повторение, аркады (трасса, радар, пары) — только опыт и рекорды.
 - «Трасса» — полноэкранная сцена на SVG/CSS (`road.ts`, блок `.r3-*` в `words.css`); время на ответ — `timeOf()`, не пиксели.
-- «Трасса» на других сайтах (migran.es, SkilyApp RU): `src/components/words/embed.ts` → `public/embed/trassa.js`
+- «Трасса» на других сайтах (pasoplan.com, SkilyApp RU): `src/components/words/embed.ts` → `public/embed/trassa.js`
   (собирает `scripts/build-embed.mjs` в prebuild, стили внутри, CORS и кэш 5 мин — `vercel.json`). Правим игру только здесь:
   после деплоя её сразу получают все сайты. API `mount({ words, onAnswer, onFinish, onExit })` менять только совместимо.
   Язык интерфейса игры — `mount({ lang: "ru" | "en" })`, тексты в `road-i18n.ts` (новая строка — в оба языка); перевод слова — поле `tr`
   (`ru` оставлен для совместимости). Копия SkilyApp не знает про `lang` — при следующем `sync-trassa` обновить и `trassa.d.ts`.
   После релиза игры — чек-лист по потребителям:
-  - **migran** — копии нет (`TrassaButton.astro` делает `import()` бандла по клику): ничего не делать, проверить, что прод отдаёт
+  - **pasoplan** — копии нет (`TrassaButton.astro` делает `import()` бандла по клику): ничего не делать, проверить, что прод отдаёт
     новую версию (`curl -s https://sdadim.eu/embed/trassa.js | grep <новый класс>`). Если копия когда-то появится — это баг, вернуть `import()`.
   - **SkilyApp** — вшитая копия `src/features/road-game/trassa.js` (`scripts/sync-trassa.mjs`, типы — копия `EmbedOptions`
     в `trassa.d.ts`), обновляется вручную ради ревью диффа: `node scripts/sync-trassa.mjs` в skilyapp и коммит
@@ -102,7 +102,7 @@ Frontmatter — единственный источник: страница, к�
 | FAQ (и FAQPage-схема) | `src/lib/home-faq.ts` |
 | Тарифы: группы и вкладка «Индивидуально» (цены и опции из Supabase поверх) | `src/lib/plans.ts` (`INDIVIDUAL_PLANS`, `FALLBACK_ADDONS`), `src/lib/course-data.ts` |
 | Квиз подбора тарифа | `src/lib/course-quiz.ts` (порядок ответов синхронно с ботом) |
-| Цены прав, пошлина DGT | `src/lib/license-costs.ts` (синхронно с migran.es) |
+| Цены прав, пошлина DGT | `src/lib/license-costs.ts` (синхронно с pasoplan.com) |
 | SEO, JSON-LD | `src/lib/seo.ts`; sitemap/RSS/llms — `src/pages/*.ts` |
 | Логотип и фавиконы | `public/logo.svg` → `npm run icons` (favicon.png, apple-touch-icon.png, logo.png) |
 

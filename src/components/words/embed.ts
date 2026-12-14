@@ -1,5 +1,5 @@
 /**
- * «Трасса» для других сайтов (migran.es, SkilyApp): один файл https://sdadim.eu/embed/trassa.js,
+ * «Трасса» для других сайтов (pasoplan.com, SkilyApp): один файл https://sdadim.eu/embed/trassa.js,
  * стили внутри. Правка игры здесь, в sdadim, — после деплоя её сразу получают все сайты.
  *
  *   const { mount } = await import("https://sdadim.eu/embed/trassa.js");

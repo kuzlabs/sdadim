@@ -1,7 +1,7 @@
 /**
  * Квиз «Сколько будут стоить права именно вам» на главной: вопросы, подбор тарифа и расчёт.
  * Без React — общий модуль для серверного HTML и клиентского скрипта CourseChecklist.astro.
- * Цены и формулы — @/lib/license-costs (общие со статьёй о ценах и migran.es).
+ * Цены и формулы — @/lib/license-costs (общие со статьёй о ценах и pasoplan.com).
  */
 import { MARKET, TASA_DGT, tasasNeeded } from "@/lib/license-costs";
 
@@ -88,7 +88,7 @@ export function recommend(risk: number, spanishRisk: number): PlanId {
   return "theory";
 }
 
-/* Оценочные цифры — средние по рынку, не оферта. Формулы и цены — @/lib/license-costs (общие со статьёй и migran.es) */
+/* Оценочные цифры — средние по рынку, не оферта. Формулы и цены — @/lib/license-costs (общие со статьёй и pasoplan.com) */
 export const LESSONS: Record<NonNullable<Choice["lessons"]>, number> = { none: 2, few: 8, many: 20 };
 
 export function costRows(ourPrice: number, spanishRisk: number, risk: number, lessons: Choice["lessons"]) {

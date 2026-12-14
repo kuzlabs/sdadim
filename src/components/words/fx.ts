@@ -181,7 +181,7 @@ export function engine() {
   }
 }
 
-/* ─── Искры и вспышки (как ParticleBurst в SkilyApp / migran, только без React) ─── */
+/* ─── Искры и вспышки (как ParticleBurst в SkilyApp / pasoplan, только без React) ─── */
 
 const OK = ["#14b8a6", "#10b981", "#34d399", "#6ee7b7", "#a7f3d0"];
 const BAD = ["#f43f5e", "#e11d48", "#fb7185", "#fda4af", "#fecaca"];
@@ -207,7 +207,7 @@ const dot = (c: string, size: number) => {
 };
 
 /**
- * Искры от ответа — точный перенос ParticleBurst из migran/SkilyApp (там framer-motion).
+ * Искры от ответа — точный перенос ParticleBurst из pasoplan/SkilyApp (там framer-motion).
  * С `to` искры вылетают кольцом вокруг ответа, зависают у вершины дуги и срываются к цели
  * (сегмент прогресса, счёт): плавность — на каждом отрезке пути отдельно, как keyframes во framer.
  * Без `to` — разлетаются салютом. tone: ok — зелёные, bad — красные, gold — серия и рекорды.

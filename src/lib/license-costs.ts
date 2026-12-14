@@ -2,10 +2,10 @@
  * Стоимость прав в Испании — единая логика для всех калькуляторов sdadim.eu
  * (квиз на главной — CourseChecklist, статья /blog/tseny-na-prava — ArticleCosts).
  *
- * СИНХРОННО с migran.es:
- *   - пошлина DGT          → migran/src/data/facts/spain.ts (tasas.dgtExam)
- *   - средние цены рынка   → migran/src/data/driving.ts (DRIVING_DEFAULTS)
- *   - формула пошлин       → migran/src/components/tools/DrivingBudgetCalculator.astro
+ * СИНХРОННО с pasoplan.com:
+ *   - пошлина DGT          → pasoplan/src/data/facts/spain.ts (tasas.dgtExam)
+ *   - средние цены рынка   → pasoplan/src/data/driving.ts (DRIVING_DEFAULTS)
+ *   - формула пошлин       → pasoplan/src/components/tools/DrivingBudgetCalculator.astro
  *   - MARKET, TASA_DGT     → skilyapp/supabase/functions/telegram-bot/course-quiz.ts (бюджет в боте)
  * Меняете цифру здесь — поменяйте и там.
  */
