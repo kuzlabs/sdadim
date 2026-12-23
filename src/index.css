@@ -75,12 +75,6 @@ html.dark img[src^="/assets/blog/"] {
 }
 
 @layer utilities {
-  /* Секции ниже первого экрана: раскладка и отрисовка — только когда до них доскроллят */
-  .cv-auto {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 900px;
-  }
-
   .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
