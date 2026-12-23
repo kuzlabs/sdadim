@@ -10,7 +10,8 @@ import Crumbs from "@/components/words/Crumbs.astro";
 import Shell from "@/components/widgets/Shell.astro";
 import DualCourseCta from "@/components/landing/DualCourseCta.astro";
 import { ArrowRight, Check, CircleHelp, ClipboardCheck, Flag, Info, Lightbulb, Radar, Target, Volume2 } from "@lucide/astro";
-import { SKILY_EXAM, skilyUrl } from "@/lib/skily";
+import { COURSE, getPlans } from "@/lib/plans";
+import { ASK_LINK } from "@/lib/home-links";
 import { BASE, PAGE_WORDS, WORDS, cap, plural, qImg, qSrcset, rank, related, setUrl, showcase, wordImg, wordQuestions, wordSet, wordUrl, type Word } from "@/lib/words";
 import { findIn, similar } from "@/components/words/engine";
 import { wordSeo } from "@/lib/seo";
@@ -28,6 +29,9 @@ const next = PAGE_WORDS[at + 1];
 const hit = w.ex ? findIn(w.ex.es, w.es) : null;
 const qs = wordQuestions(w);
 const pics = showcase(w);
+/** Баннер после вопросов — в самый горячий момент ведёт на свой курс, а не в SkilyApp */
+const minPrice = Math.min(...getPlans().map((p) => p.price));
+const PROMO = [`${COURSE.lessons} живых уроков на русском + записи`, `Группа до ${COURSE.group} человек, ${COURSE.weeks} недель`, "Тест и домашка после каждого урока", "Skilyapp Premium и учебник — в подарок"];
 /** Вопрос по частям: слово подсвечено. */
 const parts = (es: string) => {
   const m = findIn(es, w.es);
@@ -164,26 +168,31 @@ const opts = quiz && wrong.length === 3 ? [quiz, ...wrong].sort((a, b) => a.ru.l
             })}
             <div class="xq-promo" data-promo>
               <div>
-                <a href={skilyUrl(SKILY_EXAM.path, "word-quiz")} target="_blank" rel="noopener" class="group mt-6 grid gap-6 rounded-2xl bg-[#070b16] p-6 text-white ring-1 ring-blue-500/30 sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
-                  <span class="block">
-                    <span class="block text-[11px] font-bold uppercase tracking-widest text-[#60a5fa]">Skilyapp · <span data-promo-score>вы прошли вопросы</span></span>
-                    <span class="mt-2 block text-2xl font-extrabold leading-tight text-white sm:text-[28px]">{SKILY_EXAM.title}</span>
-                    <span class="mt-2 block max-w-xl text-[15px] leading-relaxed text-[#fff]/70">{SKILY_EXAM.text}</span>
-                    <span class="mt-4 grid gap-1.5 text-sm text-[#fff]/85 sm:grid-cols-2">
-                      {SKILY_EXAM.points.map((t) => (
-                        <span class="flex items-start gap-2"><Check class="mt-0.5 h-4 w-4 flex-none text-[#34d399]" />{t}</span>
+                <div class="group mt-6 grid gap-6 rounded-2xl bg-[#070b16] p-6 text-white ring-1 ring-blue-500/30 sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+                  <div>
+                    <p class="text-[11px] font-bold uppercase tracking-widest text-[#60a5fa]">Курс «Сдадим» · <span data-promo-score>вы прошли вопросы</span></p>
+                    <p class="mt-2 text-2xl font-extrabold leading-tight text-white sm:text-[28px]">На экзамене таких вопросов 30 — и все на испанском</p>
+                    <p class="mt-2 max-w-xl text-[15px] leading-relaxed text-[#fff]/70">Ошибиться можно не больше трёх раз. На курсе преподаватель по-русски разбирает каждую тему DGT и ловушки формулировок — вы понимаете вопрос, а не угадываете.</p>
+                    <ul class="mt-4 grid gap-1.5 text-sm text-[#fff]/85 sm:grid-cols-2">
+                      {PROMO.map((t) => (
+                        <li class="flex items-start gap-2"><Check class="mt-0.5 h-4 w-4 flex-none text-[#34d399]" />{t}</li>
                       ))}
-                    </span>
-                    <span class="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#fff] px-5 py-3 font-bold text-[#1d4ed8] transition group-hover:gap-3">
-                      {SKILY_EXAM.cta} <ArrowRight class="h-4 w-4" />
-                    </span>
-                  </span>
+                    </ul>
+                    <div class="mt-6 flex flex-wrap items-center gap-2.5">
+                      <a href="/#pricing" class="inline-flex items-center gap-2 rounded-xl bg-[#fff] px-5 py-3 font-bold text-[#1d4ed8] transition hover:gap-3">
+                        Выбрать тариф — от €{minPrice} <ArrowRight class="h-4 w-4" />
+                      </a>
+                      <a href={ASK_LINK} target="_blank" rel="noreferrer" class="inline-flex items-center rounded-xl border border-[#fff]/20 px-4 py-3 font-semibold text-white transition hover:bg-[#fff]/10">
+                        Спросить куратора
+                      </a>
+                    </div>
+                  </div>
                   {pics.length === 3 && (
                     <span class="xq-stack" aria-hidden="true">
                       {pics.map((src) => <img src={qImg(src)} alt="" width="640" height="357" loading="lazy" decoding="async" />)}
                     </span>
                   )}
-                </a>
+                </div>
               </div>
             </div>
           </Shell>
@@ -356,7 +365,7 @@ const opts = quiz && wrong.length === 3 ? [quiz, ...wrong].sort((a, b) => a.ru.l
           // Баннер раскрывается после объяснения последнего вопроса, чтобы не перебить его
           setTimeout(() => {
             set.classList.add("is-finished");
-            replay(set.querySelector("[data-promo] a"), "wx-in");
+            replay(set.querySelector("[data-promo] .group"), "wx-in");
           }, 900);
         }
       });
@@ -419,7 +428,7 @@ const opts = quiz && wrong.length === 3 ? [quiz, ...wrong].sort((a, b) => a.ru.l
   @media (max-width: 639px) {
     .xq-more:not(.is-open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
   }
-  /* Баннер Skilyapp — после ответа на все вопросы */
+  /* Баннер курса — после ответа на все вопросы */
   .xq-promo { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s cubic-bezier(0.2, 0.9, 0.3, 1); }
   .xq-promo > * { overflow: hidden; min-height: 0; }
   .is-finished .xq-promo { grid-template-rows: 1fr; }
