@@ -9,16 +9,17 @@ import { DEFAULT_OG_IMAGE, SITE_NAME, type PageSeo } from "@/lib/seo";
 
 interface Props {
   seo: PageSeo;
+  lang?: string;
 }
 
-const { seo } = Astro.props;
+const { seo, lang = "ru" } = Astro.props;
 const ogImage = seo.ogImage ?? DEFAULT_OG_IMAGE;
 const ogTitle = seo.ogTitle ?? seo.title;
 const ogDescription = seo.ogDescription ?? seo.description;
 ---
 
 <!doctype html>
-<html lang="ru">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

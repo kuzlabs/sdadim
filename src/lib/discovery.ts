@@ -3,7 +3,7 @@
  * Всё строится из коллекции статей при сборке — ничего не нужно обновлять руками.
  */
 import { getPosts, cardTitle, modified, type Post } from "@/lib/blog";
-import { LEGAL_TABS } from "@/lib/seo";
+import { LEGAL_TABS, legalPath } from "@/lib/seo";
 import { BASE, PAGE_WORDS, WORD_SETS, setUrl, wordUrl } from "@/lib/words";
 import { LANDING_PAGES } from "@/data/landings";
 import synced from "@/data/words-sync.json";
@@ -52,15 +52,15 @@ export async function discoveryPages(): Promise<{ pages: DiscoveryPage[]; posts:
       lastmod: synced.date,
       kind: "words" as const,
     })),
-    ...LEGAL_TABS.map((t) => ({
-      route: `/legal/${t}`,
-      outputPath: `legal/${t}.html`,
-      canonical: `${SITE_URL}/legal/${t}`,
+    ...LEGAL_TABS.flatMap((t) => [legalPath(t), legalPath(t, "en")].map((route) => ({
+      route,
+      outputPath: `${route.slice(1)}.html`,
+      canonical: `${SITE_URL}${route}`,
       changefreq: "monthly" as const,
       priority: LEGAL_PRIORITY[t],
-      lastmod: "2025-04-01",
+      lastmod: "2026-12-23",
       kind: "legal" as const,
-    })),
+    }))),
     ...posts.map((p, i) => ({
       route: `/blog/${p.id}`,
       outputPath: `blog/${p.id}.html`,

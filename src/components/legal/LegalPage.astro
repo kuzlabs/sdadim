@@ -1,0 +1,94 @@
+---
+/** Правовые документы на русском и английском: статичный HTML, вкладки — обычные ссылки */
+import { ChevronLeft, Cookie, CreditCard, FileText, RefreshCw, Shield } from "@lucide/astro";
+import Base from "@/layouts/Base.astro";
+import { CONTENT } from "@/data/legal";
+import { CONTENT_EN } from "@/data/legal-en";
+import { LEGAL_TABS, legalPath, legalSeo, type LegalLang, type LegalTab } from "@/lib/seo";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  tab: LegalTab;
+  lang: LegalLang;
+}
+
+const { tab, lang } = Astro.props;
+const other: LegalLang = lang === "ru" ? "en" : "ru";
+const content = (lang === "ru" ? CONTENT : CONTENT_EN)[tab];
+const ICONS = { terms: FileText, privacy: Shield, cookies: Cookie, subscription: CreditCard, refund: RefreshCw };
+const ui = {
+  ru: {
+    back: "Назад",
+    heading: "Правовые документы",
+    place: "Испания, Таррагона",
+    switchTo: "English version",
+    questions: "Вопросы",
+    tabs: { terms: "Оферта", privacy: "Конфиденциальность", cookies: "Cookies", subscription: "Доступ", refund: "Возврат" },
+  },
+  en: {
+    back: "Back",
+    heading: "Legal documents",
+    place: "Tarragona, Spain",
+    switchTo: "По-русски",
+    questions: "Questions",
+    tabs: { terms: "Terms", privacy: "Privacy", cookies: "Cookies", subscription: "Access", refund: "Refunds" },
+  },
+}[lang];
+---
+
+<Base seo={legalSeo(tab, lang)} lang={lang}>
+  <main class="pt-10 md:pt-14 pb-20 px-4">
+    <div class="max-w-3xl mx-auto">
+      <a href="/" class="inline-flex items-center gap-2 text-slate-500 hover:text-slate-900 text-sm mb-8 transition-colors">
+        <ChevronLeft class="w-4 h-4" />
+        {ui.back}
+      </a>
+
+      <h1 class="text-2xl font-bold text-slate-900 mb-2">{ui.heading}</h1>
+      <p class="text-slate-500 text-sm mb-8">Sdadim.eu · {ui.place} · <a href={legalPath(tab, other)} hreflang={other} class="text-blue-600 hover:underline">{ui.switchTo}</a></p>
+
+      <nav class="flex gap-2 overflow-x-auto scrollbar-hide pb-2 mb-10 -mx-4 px-4" aria-label={ui.heading}>
+        {
+          LEGAL_TABS.map((id) => {
+            const Icon = ICONS[id];
+            return (
+            <a
+              href={legalPath(id, lang)}
+              aria-current={tab === id ? "page" : undefined}
+              class={cn(
+                "flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all",
+                tab === id ? "bg-blue-600 text-white shadow-lg shadow-blue-500/20" : "bg-slate-100 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+              )}
+            >
+              <Icon class="w-3.5 h-3.5" />
+              {ui.tabs[id]}
+            </a>
+            );
+          })
+        }
+      </nav>
+
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden">
+        <div class="px-6 py-5 border-b border-slate-200">
+          <h2 class="text-lg font-bold text-slate-900">{content.title}</h2>
+          <p class="text-xs text-slate-400 mt-1">{content.updated}</p>
+        </div>
+        <div class="px-6 py-6 space-y-8">
+          {
+            content.sections.map((section) => (
+              <section>
+                <h3 class="font-bold text-slate-900 mb-2">{section.title}</h3>
+                <p class="text-slate-600 text-sm leading-relaxed whitespace-pre-line">{section.body}</p>
+              </section>
+            ))
+          }
+        </div>
+        <div class="px-6 py-4 border-t border-slate-200 bg-slate-50">
+          <p class="text-xs text-slate-400">
+            {ui.questions}: <a href="mailto:support@skilyapp.com" class="text-blue-600 hover:underline">support@skilyapp.com</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+</Base>

@@ -201,7 +201,21 @@ const LEGAL_TEXT: Record<LegalTab, { title: string; description: string }> = {
   refund: { title: "Возврат средств", description: "Правила возврата средств и порядок подачи запроса на возврат в Sdadim.eu." },
 };
 
-export function legalSeo(tab: LegalTab): PageSeo {
+export type LegalLang = "ru" | "en";
+export const legalPath = (tab: LegalTab, lang: LegalLang = "ru") => (lang === "en" ? `/legal/en/${tab}` : `/legal/${tab}`);
+
+const LEGAL_TEXT_EN: typeof LEGAL_TEXT = {
+  terms: { title: "Terms and Conditions", description: "Terms for buying the Sdadim.eu digital textbook and online course: what is included, prices, payment and delivery." },
+  privacy: { title: "Privacy Policy", description: "What personal data Sdadim.eu collects, why, who processes it and how to have it deleted." },
+  cookies: { title: "Cookie Policy", description: "Which cookies and browser storage Sdadim.eu uses and how to turn them off." },
+  subscription: { title: "Access Terms", description: "How long you keep access to the Sdadim.eu digital textbook, course recordings and Skilyapp Premium." },
+  refund: { title: "Refund Policy", description: "Sdadim.eu refund policy: 14 days for the digital textbook, course refunds and how to request one." },
+};
+
+export function legalSeo(tab: LegalTab, lang: LegalLang = "ru"): PageSeo {
+  if (lang === "en") {
+    return { ...LEGAL_TEXT_EN[tab], title: `${LEGAL_TEXT_EN[tab].title} | Sdadim`, canonical: `${SITE_URL}${legalPath(tab, "en")}`, ogType: "website" };
+  }
   return {
     title: `${LEGAL_TEXT[tab].title} | Сдадим`,
     description: LEGAL_TEXT[tab].description,

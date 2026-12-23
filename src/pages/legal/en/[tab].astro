@@ -1,0 +1,8 @@
+---
+import LegalPage from "@/components/legal/LegalPage.astro";
+import { LEGAL_TABS, type LegalTab } from "@/lib/seo";
+
+export const getStaticPaths = () => LEGAL_TABS.map((tab) => ({ params: { tab } }));
+---
+
+<LegalPage tab={Astro.params.tab as LegalTab} lang="en" />
