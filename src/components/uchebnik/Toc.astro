@@ -13,7 +13,7 @@ const { topics } = Astro.props;
 const total = topics.reduce((n, t) => n + t.sections.length, 0);
 ---
 
-<section id="oglavlenie" class="cv-auto scroll-mt-16 py-20 md:py-28">
+<section id="oglavlenie" class="scroll-mt-16 py-20 md:py-28">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <SectionHead index="02" eyebrow="Оглавление" title={`Все ${topics.length} тем экзамена DGT`} desc={`${plural(total, "раздел", "раздела", "разделов")} по 12–15 минут. Первый раздел каждой темы можно прочитать бесплатно.`} />
 

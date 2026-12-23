@@ -35,23 +35,23 @@ const facts = [
         Вся теория на права B
       </p>
       <h1 class="text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] text-slate-900 sm:text-6xl lg:text-[3.5rem] text-balance">
-        Учебник теории DGT. <span class="text-slate-400">Объясняем по-русски, читаем по-испански.</span>
+        Учебник теории DGT. <span class="text-slate-400">Объясняем <span class="whitespace-nowrap">по-русски,</span> читаем <span class="whitespace-nowrap">по-испански.</span></span>
       </h1>
       <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 text-pretty">
         Полный текст всех тем экзамена: каждое правило — коротко и с картинкой, испанские формулировки с переводом по кнопке, ловушки и все вопросы банка DGT по разделу с разбором.
       </p>
       <div class="mt-9 flex flex-col gap-3 sm:flex-row">
         <a
-          href={buyUrl("hero")}
+          href={sectionUrl(first, "hero-free")}
           class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-base font-semibold text-white shadow-[0_1px_0_rgba(255,255,255,0.2)_inset,0_8px_20px_-8px_rgba(37,99,235,0.6)] transition-colors hover:bg-blue-700"
         >
-          Купить за {BOOK_PRICE} € <ArrowRight class="h-4 w-4" />
+          <BookOpen class="h-4 w-4" /> Читать раздел бесплатно
         </a>
         <a
-          href={sectionUrl(first, "hero-free")}
+          href={buyUrl("hero")}
           class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-base font-semibold text-slate-900 transition-colors hover:bg-slate-50"
         >
-          <BookOpen class="h-4 w-4 text-slate-500" /> Читать раздел бесплатно
+          Купить за {BOOK_PRICE} € <ArrowRight class="h-4 w-4 text-slate-500" />
         </a>
       </div>
       <dl class="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-slate-200 pt-7 sm:gap-6">

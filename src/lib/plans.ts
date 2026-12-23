@@ -33,6 +33,7 @@ const BASE_PLANS: Plan[] = [
     features: [
       { text: `${COURSE.lessons} живых уроков по 2 часа, 2 раза в неделю`, included: true },
       { text: "Тест и домашнее задание после каждого урока", included: true },
+      { text: "Учебник теории DGT (39 €) — в подарок", included: true },
       { text: "Платформа Skilyapp на 3 мес в подарок", included: true },
       { text: "Записи занятий (доступ 30 дней)", included: true },
       { text: "Общий Telegram-чат учеников", included: true },
@@ -55,6 +56,7 @@ const BASE_PLANS: Plan[] = [
     features: [
       { text: `${COURSE.lessons} живых уроков по 2 часа, 2 раза в неделю`, included: true },
       { text: "Тест и домашнее задание после каждого урока", included: true },
+      { text: "Учебник теории DGT (39 €) — в подарок", included: true },
       { text: "Платформа Skilyapp на 6 мес", included: true },
       { text: "Записи занятий (сохраняются на 6 месяцев)", included: true },
       { text: "Закрытый чат с кураторами и преподавателем", included: true },
@@ -78,6 +80,7 @@ const BASE_PLANS: Plan[] = [
     features: [
       { text: `${COURSE.lessons} живых уроков по 2 часа, 2 раза в неделю`, included: true },
       { text: "Тест и домашнее задание после каждого урока", included: true },
+      { text: "Учебник теории DGT (39 €) — в подарок", included: true },
       { text: "Платформа Skilyapp на 12 мес (Unlimited)", included: true },
       { text: "Записи занятий (сохраняются на 12 месяцев)", included: true },
       { text: "VIP-чат: личная поддержка 24/7", included: true },
