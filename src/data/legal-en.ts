@@ -82,7 +82,7 @@ export const CONTENT_EN: Record<LegalTab, LegalDoc> = {
       },
       {
         title: "What we use",
-        body: "Browser storage for site settings, such as the light or dark theme and your progress in the word trainer, and Yandex Metrica cookies for visit statistics. If you open the payment window, Paddle sets its own cookies to process the payment and prevent fraud.",
+        body: "Browser storage for site settings, such as the light or dark theme and your progress in the word trainer, and Yandex Metrica cookies for visit statistics.",
       },
       {
         title: "How to turn them off",

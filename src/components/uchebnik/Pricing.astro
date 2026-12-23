@@ -40,7 +40,7 @@ const fines = await Promise.all(
         <ul class="relative mb-8 mt-6 space-y-2.5 text-[15px] text-[rgba(255,255,255,0.85)]">
           {own.map((x) => <li class="flex gap-2.5"><Check class="mt-0.5 h-4 w-4 shrink-0 text-[#60a5fa]" />{x}</li>)}
         </ul>
-        <a href={buyUrl("price")} data-buy-book="price" class="relative mt-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#ffffff] px-5 py-3.5 text-[15px] font-semibold text-[#0f172a] transition-colors hover:bg-[#e2e8f0]">
+        <a href={buyUrl("price")} class="relative mt-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#ffffff] px-5 py-3.5 text-[15px] font-semibold text-[#0f172a] transition-colors hover:bg-[#e2e8f0]">
           Купить учебник <ArrowRight class="h-4 w-4" />
         </a>
       </div>
