@@ -6,6 +6,7 @@
  * Без сети — снимок src/data/uchebnik-toc.json. Новый раздел в базе → появится на лендинге со следующей сборкой.
  */
 import snapshot from "@/data/uchebnik-toc.json";
+import { BOOK_CHECKOUT } from "@/lib/book-checkout";
 import { skilyUrl } from "@/lib/skily";
 
 export interface TocSection {
@@ -111,7 +112,9 @@ export const UCHEBNIK_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Как купить и чем оплатить?",
-    a: "Покупка — в Skilyapp, там же будет ваш учебник: нужен аккаунт (вход через Telegram, Google или почту). Оплатить можно картой или криптовалютой.",
+    a: BOOK_CHECKOUT.enabled
+      ? "Картой — прямо на этой странице, аккаунт заранее не нужен. Учебник откроется в Skilyapp, когда вы войдёте с почтой, указанной при оплате. Криптовалютой можно оплатить в магазине Skilyapp."
+      : "Покупка — в Skilyapp, там же будет ваш учебник: нужен аккаунт (вход через Telegram, Google или почту). Оплатить можно картой или криптовалютой.",
   },
   {
     q: "Я учусь на онлайн-курсе «Сдадим». Мне нужно покупать?",

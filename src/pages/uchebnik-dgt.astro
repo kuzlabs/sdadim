@@ -10,6 +10,7 @@ import Hero from "@/components/uchebnik/Hero.astro";
 import Sample from "@/components/uchebnik/Sample.astro";
 import Toc from "@/components/uchebnik/Toc.astro";
 import Pricing from "@/components/uchebnik/Pricing.astro";
+import Checkout from "@/components/uchebnik/Checkout.astro";
 import { uchebnikSeo } from "@/lib/seo";
 import { BOOK_PRICE, UCHEBNIK_FAQ, buyUrl, getTopics, sectionUrl } from "@/lib/uchebnik";
 
@@ -53,12 +54,13 @@ const first = topics[0].sections[0];
             <a href={sectionUrl(first, "final-free")} class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#ffffff] px-5 py-3 text-[15px] font-semibold text-[#0f172a] transition-colors hover:bg-[#e2e8f0]">
               Читать бесплатно <ArrowRight class="h-4 w-4" />
             </a>
-            <a href={buyUrl("final")} class="inline-flex flex-1 items-center justify-center rounded-xl border border-[rgba(255,255,255,0.15)] px-5 py-3 text-[15px] font-semibold text-[#ffffff] transition-colors hover:bg-[rgba(255,255,255,0.1)]">
+            <a href={buyUrl("final")} data-buy-book="final" class="inline-flex flex-1 items-center justify-center rounded-xl border border-[rgba(255,255,255,0.15)] px-5 py-3 text-[15px] font-semibold text-[#ffffff] transition-colors hover:bg-[rgba(255,255,255,0.1)]">
               Купить за {BOOK_PRICE} €
             </a>
           </div>
         </div>
       </section>
     </main>
+    <Checkout />
   </div>
 </Base>
