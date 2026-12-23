@@ -3,7 +3,6 @@
 import { PROGRAM } from "@/data/home/content";
 import SectionHead from "./SectionHead.astro";
 
-const questions = Math.floor(PROGRAM.reduce((n, l) => n + l.test, 0) / 100) * 100;
 ---
 
 <section id="program" class="scroll-mt-16 border-t border-slate-100 py-20 md:py-28">
@@ -12,7 +11,7 @@ const questions = Math.floor(PROGRAM.reduce((n, l) => n + l.test, 0) / 100) * 10
       index="01"
       eyebrow="Программа"
       title={`${PROGRAM.length} уроков — весь экзамен`}
-      desc={`Каждый урок закрывает свою часть теории DGT и заканчивается тестом и домашкой. Только в тестах на уроках — ${questions}+ вопросов с разбором.`}
+      desc="Каждый урок закрывает свою часть теории DGT: разбираем тему, вместе решаем вопросы DGT и даём домашку."
     />
     <ol class="grid gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 md:grid-cols-2">
       {
@@ -23,7 +22,6 @@ const questions = Math.floor(PROGRAM.reduce((n, l) => n + l.test, 0) / 100) * 10
               <h3 class="text-[17px] font-semibold leading-snug text-slate-900">{l.title}</h3>
               <p lang="es" class="mt-0.5 text-sm text-slate-500">{l.es}</p>
               <p class="mt-2 text-[15px] leading-relaxed text-slate-600">{l.desc}</p>
-              <p class="mt-2.5 text-sm font-medium text-slate-500">Тест: {l.test} {l.test % 10 === 1 ? "вопрос" : l.test % 10 >= 2 && l.test % 10 <= 4 ? "вопроса" : "вопросов"} + домашка</p>
             </div>
           </li>
         ))

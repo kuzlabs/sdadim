@@ -103,7 +103,7 @@ export const breadcrumbs = (items: { name: string; url: string }[]) => ({
 export const HOME_SEO: PageSeo = {
   title: "Права в Испании: теория DGT за 10 уроков на русском | Сдадим",
   description:
-    `Интенсив к теоретическому экзамену DGT на русском языке: ${COURSE.lessons} живых уроков с тестами и домашкой, группа до ${COURSE.group} человек, помощь с Cita и Tasa.`,
+    `Интенсив к теоретическому экзамену DGT на русском языке: ${COURSE.lessons} живых уроков с домашкой и разбором вопросов DGT, группа до ${COURSE.group} человек, помощь с Cita и Tasa.`,
   canonical: `${SITE_URL}/`,
   ogTitle: "Теория на права в Испании за 10 уроков. На русском.",
   ogType: "website",

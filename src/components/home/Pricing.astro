@@ -22,7 +22,7 @@ const minPrice = Math.min(...plans.map((p) => p.price));
 
 <section id="pricing" class="scroll-mt-16 border-t border-slate-100 py-20 md:py-28">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <SectionHead index={index} eyebrow="Цены" title="Один курс — три уровня поддержки" desc={`Во всех тарифах одинаковые ${COURSE.lessons} уроков с тестами и домашкой. Занятия — ${COURSE.days}, ${COURSE.time} по Мадриду. Разница — в том, сколько мы делаем за вас.`} />
+    <SectionHead index={index} eyebrow="Цены" title="Один курс — три уровня поддержки" desc={`Во всех тарифах одинаковые ${COURSE.lessons} уроков с домашкой и разбором вопросов DGT. Занятия — ${COURSE.days}, ${COURSE.time} по Мадриду. Разница — в том, сколько мы делаем за вас.`} />
 
         <!-- Якорь цены: пакет теории в автошколе (MARKET, общий с квизом и статьёй о ценах) против нашего минимального тарифа -->
     <div class="mb-10 grid gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 sm:grid-cols-2">
@@ -34,7 +34,7 @@ const minPrice = Math.min(...plans.map((p) => p.price));
       <div class="bg-white p-5 sm:p-6">
         <p class="text-sm font-medium text-blue-600">Курс Сдадим</p>
         <p class="mt-1 text-3xl font-semibold tracking-tight text-slate-900 tabular-nums">от <span data-min-price>€{minPrice}</span></p>
-        <p class="mt-2 text-sm leading-relaxed text-slate-600">На русском, живые уроки онлайн, тренажёр и куратор по документам.</p>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">На русском, живые уроки онлайн, тренажёр, учебник и домашка с разбором ошибок.</p>
       </div>
     </div>
 
@@ -150,7 +150,7 @@ const minPrice = Math.min(...plans.map((p) => p.price));
                 <div class="mt-7">
                   <span data-ind-price class="text-5xl font-semibold tracking-tight tabular-nums">€{plan.price}</span>
                 </div>
-                <p class={cn("mt-1 text-sm", dark ? "text-white/60" : "text-slate-500")}>разовый платёж, за человека</p>
+                <p class={cn("mt-1 text-sm", dark ? "text-white/60" : "text-slate-500")}>разовый платёж{plan.id === "mini_group" && ", за человека"}</p>
 
                 <ul class={cn("mt-7 space-y-3 border-t pt-7", dark ? "border-white/10" : "border-slate-100")}>
                   {plan.features.map((f) => (
