@@ -81,12 +81,10 @@ export const INCLUDED = [
  * Источник — памятка студента Skilyapp (skilyapp/public/teach/student.html), текст свой.
  */
 export const LESSON_FLOW = [
-  { min: 8, title: "Повтор", desc: "Ошибки домашки" },
-  { min: 42, title: "Новая тема", desc: "Блок за блоком, после каждого — вопросы DGT" },
-  { min: 10, title: "Перерыв", desc: "", rest: true },
-  { min: 30, title: "Продолжение темы", desc: "Оставшиеся блоки и вопросы" },
-  { min: 25, title: "Тест 30 вопросов", desc: "Как на экзамене, на время", accent: true },
-  { min: 5, title: "Итог", desc: "Шпаргалка и задание" },
+  { min: 10, title: "Повтор", desc: "Ваши вопросы и ошибки домашки" },
+  { min: 75, title: "Новая тема", desc: "Блок за блоком: правило, испанские слова, вопросы DGT" },
+  { min: 30, title: "Тест 30 вопросов", desc: "Как на экзамене, на время", accent: true },
+  { min: 5, title: "Итог", desc: "Домашнее задание" },
 ];
 
 export const LESSON_HABITS = [

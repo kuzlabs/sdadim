@@ -24,20 +24,16 @@ const steps = LESSON_FLOW.map((s) => ({ ...s, start: (at += s.min) - s.min }));
         <div class="flex gap-1.5">
           {
             steps.map((s) => (
-              <div class={s.rest ? "min-w-10" : "min-w-[96px]"} style={`flex: ${s.min} 1 0%`}>
+              <div class="min-w-[96px]" style={`flex: ${s.min} 1 0%`}>
                 <div
                   class={cn(
                     "h-2.5 rounded-full",
-                    s.accent ? "bg-blue-600" : s.rest ? "bg-slate-200" : "bg-blue-600/30"
+                    s.accent ? "bg-blue-600" : "bg-blue-600/30"
                   )}
                 />
                 <p class="mt-3 text-xs tabular-nums text-slate-400">{clock(s.start)}</p>
-                {!s.rest && (
-                  <>
-                    <p class={cn("mt-1 truncate text-sm font-semibold", s.accent ? "text-blue-600" : "text-slate-900")}>{s.title}</p>
-                    <p class="mt-0.5 text-xs leading-snug text-slate-500">{s.desc}</p>
-                  </>
-                )}
+                <p class={cn("mt-1 truncate text-sm font-semibold", s.accent ? "text-blue-600" : "text-slate-900")}>{s.title}</p>
+                <p class="mt-0.5 text-xs leading-snug text-slate-500">{s.desc}</p>
               </div>
             ))
           }
@@ -52,12 +48,12 @@ const steps = LESSON_FLOW.map((s) => ({ ...s, start: (at += s.min) - s.min }));
       <ol class="space-y-3 md:hidden">
         {
           steps.map((s) => (
-            <li class={cn("flex gap-3", s.rest && "opacity-60")}>
+            <li class="flex gap-3">
               <span class="w-12 shrink-0 pt-0.5 text-xs tabular-nums text-slate-400">{s.min} мин</span>
-              <span class={cn("w-1 shrink-0 rounded-full", s.accent ? "bg-blue-600" : s.rest ? "bg-slate-200" : "bg-blue-600/30")} />
+              <span class={cn("w-1 shrink-0 rounded-full", s.accent ? "bg-blue-600" : "bg-blue-600/30")} />
               <span>
                 <span class={cn("block text-sm font-semibold", s.accent ? "text-blue-600" : "text-slate-900")}>{s.title}</span>
-                {s.desc && <span class="block text-xs text-slate-500">{s.desc}</span>}
+                <span class="block text-xs text-slate-500">{s.desc}</span>
               </span>
             </li>
           ))
