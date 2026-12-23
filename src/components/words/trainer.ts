@@ -335,7 +335,7 @@ function results(mode: ModeId, module: string | undefined, s: Summary, p: E.Prog
 
 /* ─── Упражнения ─────────────────────────────────────────── */
 
-type Kind = "new" | "pickRu" | "pickEs" | "img" | "listen" | "build" | "phrase" | "gap";
+type Kind = "new" | "pickRu" | "pickEs" | "listen" | "build" | "phrase" | "gap";
 type Step = { w: Word; k: Kind; retry?: boolean };
 
 const canBuild = (w: Word) => w.es.length <= 22 && /[a-zñáéíóúü]/i.test(w.es);
@@ -350,8 +350,8 @@ async function daily(ctx: Ctx) {
   const v = await voice();
   const lesson = E.pickLesson(ctx.pool.length >= 4 ? ctx.pool : ctx.all, ctx.p, 6);
   const box = (w: Word) => ctx.p.cards[w.id]?.b ?? -1;
-  const r1: Step[] = lesson.map((w) => ({ w, k: box(w) < 0 ? "new" : w.img ? "img" : "pickRu" }));
-  const r2: Step[] = lesson.map((w) => ({ w, k: box(w) < 0 ? (w.img ? "img" : "pickRu") : v && Math.random() < 0.5 ? "listen" : "pickEs" }));
+  const r1: Step[] = lesson.map((w) => ({ w, k: box(w) < 0 ? "new" : "pickRu" }));
+  const r2: Step[] = lesson.map((w) => ({ w, k: v && box(w) >= 0 && Math.random() < 0.5 ? "listen" : "pickEs" }));
   const r3: Step[] = lesson.map((w): Step => {
     const hard: Kind[] = [];
     if (canBuild(w)) hard.push("build");
@@ -415,7 +415,7 @@ function runSteps(ctx: Ctx, steps: Step[]) {
         mistakes.set(step.w.id, step.w);
         fx.sfx("bad");
         // Ошибку — ещё раз в конце урока, проще: выбор перевода.
-        if (!step.retry) steps.push({ w: step.w, k: step.w.img ? "img" : "pickRu", retry: true });
+        if (!step.retry) steps.push({ w: step.w, k: "pickRu", retry: true });
       }
       if (!step.retry) ctx.answer(step.w, ok);
       ctx.setStreak(combo);
@@ -511,11 +511,12 @@ function render(ctx: Ctx, step: Step, done: (ok: boolean) => void, next: () => v
     return;
   }
 
-  if (k === "pickRu" || k === "img" || k === "pickEs") {
+  // Картинка — подсказка, а не вопрос: «участок» или «полосу» по одной картинке не угадать, рядом всегда слово.
+  if (k === "pickRu" || k === "pickEs") {
     const field = k === "pickRu" ? "ru" : "es";
-    const prompt = k === "pickRu" ? h("div.wt-big", {}, w.es) : k === "pickEs" ? h("div.wt-big.is-ru", {}, w.ru) : null;
-    const label = k === "pickRu" ? "Как переводится?" : k === "img" ? "Что на картинке?" : "Как это по-испански?";
-    stage.append(head(label, k !== "pickEs" ? picture(w) : null, prompt), choices(E.distractors(w, ctx.all, field), field));
+    const prompt = k === "pickRu" ? h("div.wt-big", {}, w.es) : h("div.wt-big.is-ru", {}, w.ru);
+    const label = k === "pickRu" ? "Как переводится?" : "Как это по-испански?";
+    stage.append(head(label, picture(w), prompt), choices(E.distractors(w, ctx.all, field), field));
     if (k === "pickRu") fx.speak(w.es);
     return;
   }
