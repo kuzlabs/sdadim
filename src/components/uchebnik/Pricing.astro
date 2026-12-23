@@ -2,13 +2,13 @@
 /** Цена: отдельная покупка навсегда или в составе Premium от 3 месяцев. Касса — в Skilyapp, здесь только ссылки. */
 import { ArrowRight, Check } from "@lucide/astro";
 import SectionHead from "@/components/home/SectionHead.astro";
-import { BOOK_PREMIUM, BOOK_PRICE, buyUrl } from "@/lib/uchebnik";
+import { BOOK_FACTS, BOOK_PREMIUM, BOOK_PRICE, buyUrl } from "@/lib/uchebnik";
 
 const own = [
   "Все 10 тем — сразу и навсегда",
-  "Все вопросы банка DGT по темам с разбором",
+  `${BOOK_FACTS.questions} вопросов DGT с разбором и ${BOOK_FACTS.exercises} интерактивных заданий`,
   "Телефон, компьютер и печать A4",
-  "Правки по изменениям правил — бесплатно",
+  `Правила с ${BOOK_FACTS.rulesDate} и все будущие обновления`,
 ];
 const premium = ["Учебник — пока действует подписка", "Все вопросы DGT с переводом и пробный экзамен", "Курс по темам и ИИ-наставник", "Дуэли и банк ошибок"];
 ---

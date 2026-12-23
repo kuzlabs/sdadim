@@ -76,6 +76,12 @@ export async function getTopics(): Promise<Topic[]> {
 /** Бесплатный вопрос DGT для образца раздела (из src/data/word-questions.json — только is_premium = false). */
 export const SAMPLE_QUESTION_ID = "7f12fbfa-89a9-4bcd-b5a6-a238c2e2c4e2";
 
+/**
+ * Что внутри — для оффера, цены и SEO. Посчитано по исходникам учебника (skilyapp, book/ru) 23.12.2026:
+ * 2450 разных вопросов банка DGT, 126 заданий (верно/неверно, выбор по картинке, порядок), новые правила (RD 518/2026) — в 24 разделах.
+ */
+export const BOOK_FACTS = { pages: "1000", questions: "2400+", exercises: "120+", rulesDate: "1 октября 2026" };
+
 /** Бесплатный вопрос DGT в телефоне на первом экране; перевод и разбор — короче, чем в банке: экран маленький. */
 export const HERO_QUESTION = {
   word: "interseccion",

@@ -2,6 +2,7 @@
 import { cardTitle } from "@/lib/blog";
 import { discoveryPages, SITE_URL } from "@/lib/discovery";
 import { BASE, WORDS, WORD_SETS, setUrl } from "@/lib/words";
+import { BOOK_FACTS } from "@/lib/uchebnik";
 import { LANDING_PAGES } from "@/data/landings";
 
 export async function GET() {
@@ -12,7 +13,7 @@ export async function GET() {
 
 ## Core pages
 - [Главная](${SITE_URL}/): онлайн-курс подготовки к теории DGT на русском, тарифы и калькулятор стоимости прав
-- [Учебник теории DGT](${SITE_URL}/uchebnik-dgt): учебник к экзамену DGT на русском — все темы, испанский текст с переводом, термины и вопросы банка DGT с разбором (продаётся в Skilyapp, первый раздел каждой темы бесплатно)
+- [Учебник теории DGT](${SITE_URL}/uchebnik-dgt): интерактивный учебник к экзамену DGT на русском — все темы, ${BOOK_FACTS.questions} вопросов DGT с разбором, задания, испанский текст с переводом, правила с ${BOOK_FACTS.rulesDate} (продаётся в Skilyapp, первый раздел каждой темы бесплатно)
 - [Блог](${SITE_URL}/blog): статьи о получении водительских прав в Испании
 - [Испанский для DGT](${SITE_URL}${BASE}): бесплатный тренажёр — ${WORDS.length} испанских слов из вопросов экзамена DGT с переводом на русский, примерами и играми
 - [Карта сайта](${SITE_URL}/karta-sayta): полный список всех страниц, направлений, статей и терминов DGT

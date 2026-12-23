@@ -7,7 +7,7 @@ import { COURSE, getPlans } from "@/lib/plans";
 import { FAQ_DATA } from "@/lib/home-faq";
 import { BASE, cap, hasPage, plural, setUrl, setWords, wordQuestions, wordSet, wordUrl, type Word, type WordSet } from "@/lib/words";
 import type { LandingPageData } from "@/data/landings";
-import { BOOK_PRICE, KNIGA, UCHEBNIK_FAQ, type Topic } from "@/lib/uchebnik";
+import { BOOK_FACTS, BOOK_PRICE, KNIGA, UCHEBNIK_FAQ, type Topic } from "@/lib/uchebnik";
 
 export const SITE_URL = "https://sdadim.eu";
 export const SITE_NAME = "Сдадим";
@@ -325,10 +325,10 @@ export function uchebnikSeo(topics: Topic[]): PageSeo {
   const url = `${SITE_URL}/uchebnik-dgt`;
   const sections = topics.reduce((n, t) => n + t.sections.length, 0);
   return {
-    title: "Учебник теории DGT на русском — с испанскими терминами и вопросами | Сдадим",
-    description: clip(`Учебник к экзамену DGT для русскоязычных: все ${topics.length} тем, ${sections} разделов, испанский текст с переводом, термины и все вопросы банка DGT с разбором. Первый раздел каждой темы бесплатно.`),
+    title: "Интерактивный учебник теории DGT на русском — правила 2026 | Сдадим",
+    description: clip(`Вся теория DGT в одном интерактивном учебнике: ${topics.length} тем, ${BOOK_FACTS.questions} вопросов экзамена с разбором, правила с ${BOOK_FACTS.rulesDate}. Первый раздел каждой темы бесплатно.`),
     canonical: url,
-    ogTitle: "Учебник теории DGT на русском",
+    ogTitle: "Интерактивный учебник теории DGT на русском",
     ogType: "website",
     jsonLd: [
       {

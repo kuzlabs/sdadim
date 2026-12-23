@@ -2,9 +2,10 @@
 /**
  * Первый экран лендинга учебника: обещание, две кнопки (купить / читать бесплатно) и учебник на экране (Devices).
  */
-import { ArrowRight, BookOpen } from "@lucide/astro";
+import { ArrowRight, BookOpen, Check } from "@lucide/astro";
 import Devices from "./Devices.astro";
-import { BOOK_PRICE, buyUrl, sectionUrl, type Topic } from "@/lib/uchebnik";
+import { plural } from "@/lib/words";
+import { BOOK_FACTS, BOOK_PRICE, buyUrl, sectionUrl, type Topic } from "@/lib/uchebnik";
 
 interface Props {
   topics: Topic[];
@@ -12,13 +13,17 @@ interface Props {
 
 const { topics } = Astro.props;
 const sections = topics.reduce((n, t) => n + t.sections.length, 0);
-const hours = Math.round(topics.reduce((n, t) => n + t.minutes, 0) / 60);
 const first = topics[0].sections[0];
 
+const points = [
+  "Правило — и сразу вопросы экзамена по нему, с разбором",
+  "Задания с картинками и перевод испанского по кнопке",
+  "Закон изменился — учебник обновился. Бесплатно и навсегда",
+];
 const facts = [
-  { value: String(topics.length), label: "тем экзамена DGT" },
-  { value: String(sections), label: "разделов с вопросами" },
-  { value: `≈ ${hours} ч`, label: "чтения от начала до конца" },
+  { value: BOOK_FACTS.questions, label: "настоящих вопросов DGT" },
+  { value: BOOK_FACTS.exercises, label: "интерактивных заданий" },
+  { value: plural(sections, "раздел", "раздела", "разделов"), label: `все ${topics.length} тем экзамена` },
 ];
 ---
 
@@ -29,15 +34,18 @@ const facts = [
   <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 pt-10 sm:px-6 md:pt-16 lg:grid-cols-[1.2fr_1fr] lg:gap-10 lg:pb-28 lg:pt-20">
     <div>
       <p class="mb-7 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 py-1 pl-1 pr-3 text-[13px] font-medium text-slate-600 backdrop-blur">
-        <span class="rounded-full bg-blue-600 px-2 py-0.5 text-xs font-semibold text-white">Учебник</span>
-        Вся теория на права B
+        <span class="rounded-full bg-blue-600 px-2 py-0.5 text-xs font-semibold text-white">Новое</span>
+        Правила с {BOOK_FACTS.rulesDate} уже внутри
       </p>
-      <h1 class="text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] text-slate-900 sm:text-6xl lg:text-[3.5rem] text-balance">
-        Учебник теории DGT. <span class="text-slate-400">Объясняем <span class="whitespace-nowrap">по-русски,</span> читаем <span class="whitespace-nowrap">по-испански.</span></span>
+      <h1 class="text-[2.35rem] font-semibold leading-[1.05] tracking-[-0.03em] text-slate-900 sm:text-6xl lg:text-[3.1rem] text-balance">
+        <span class="block text-slate-400">{BOOK_FACTS.pages} страниц правил DGT.</span> Один интерактивный учебник на&nbsp;русском.
       </h1>
       <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 text-pretty">
-        Полный текст всех тем экзамена: каждое правило — коротко и с картинкой, испанские формулировки с переводом по кнопке, ловушки и все вопросы банка DGT по разделу с разбором.
+        Мы разобрали законы и вопросы экзамена и оставили то, что нужно, чтобы сдать теорию.
       </p>
+      <ul class="mt-5 max-w-xl space-y-2.5 text-[17px] leading-snug text-slate-800">
+        {points.map((x) => <li class="flex gap-3"><Check class="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />{x}</li>)}
+      </ul>
       <div class="mt-9 flex flex-col gap-3 sm:flex-row">
         <a
           href={sectionUrl(first, "hero-free")}
@@ -52,7 +60,7 @@ const facts = [
           Купить за {BOOK_PRICE} € <ArrowRight class="h-4 w-4 text-slate-500" />
         </a>
       </div>
-      <dl class="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-slate-200 pt-7 sm:gap-6">
+      <dl class="mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-slate-200 pt-7 sm:gap-6">
         {
           facts.map((f) => (
             <div>
