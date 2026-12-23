@@ -15,7 +15,7 @@ export interface Testimonial {
 
 export const HERO_FACTS = [
   { value: `${COURSE.lessons} уроков`, label: "вживую, по 2 часа" },
-  { value: `${COURSE.weeks} недель`, label: "2 урока в неделю" },
+  { value: `${COURSE.weeks} недель`, label: `${COURSE.days}, ${COURSE.time.replace("–", "\u2060–\u2060")}` },
   { value: `до ${COURSE.group}`, label: "человек в группе" },
 ];
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Постеры набора: Telegram (1280×720 → public/promo, нужен адрес для бота) и Instagram (пост 4:5, сторис 9:16 → marketing/instagram).
- * Язык — испанские дорожные знаки. Дата старта — аргументом:  npm run posters -- "12 января"
+ * Постеры для Instagram: пост 4:5 и сторис 9:16 → marketing/instagram.
+ * Стиль — фирменный баннер бота (skilyapp scripts/promo): синий фон, крупный заголовок, машинка между словами, наклейки.
+ * Дата старта — аргументом:  npm run posters -- "12 января"
  */
 import puppeteer from "puppeteer";
 import { mkdirSync, readFileSync } from "node:fs";
@@ -9,63 +10,52 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const START = process.argv[2] || "12 января";
-const b64 = (p) => readFileSync(join(ROOT, p)).toString("base64");
-const font = (s) => `url(data:font/woff2;base64,${b64(`node_modules/@fontsource-variable/inter/files/inter-${s}-wght-normal.woff2`)}) format("woff2")`;
-const logo = `<img src="data:image/svg+xml;base64,${b64("public/logo.svg")}">`;
+const OUT = join(ROOT, "marketing/instagram");
+const START = `Старт ${process.argv[2] || "12 января"}`;
+const logo = `data:image/svg+xml;base64,${readFileSync(join(ROOT, "public/logo.svg")).toString("base64")}`;
 
-const SIZES = {
-  tg: { w: 1280, h: 720, dir: "public/promo" },
-  post: { w: 1080, h: 1350, dir: "marketing/instagram" },
-  story: { w: 1080, h: 1920, dir: "marketing/instagram" },
-};
-
-// Уроки — короткие подписи к PROGRAM из src/data/home/content.ts
-const LESSONS = ["Кто и где", "Дороги и скорости", "Полосы и приоритет", "Светофоры и разметка", "Манёвры и обгон", "Освещение", "Права и документы", "Водитель и аварии", "Погода и машина", "Помощь и экзамен"];
+const SIZES = { post: 1350, story: 1920 };
 
 const POSTERS = {
-  // Знак «10» — ограничение скорости: число уроков
-  intensiv: { bg: "#f4c20d", fg: "#111", body: `<div class="sign">10</div><div class="txt"><h1>уроков.<br>Весь экзамен DGT.</h1><p>Живой интенсив на русском.<br>Старт ${START}</p></div>` },
-  // Слово-ловушка
-  turismo: { bg: "#1746a2", fg: "#fff", body: `<div class="txt wide"><p class="es">turismo</p><h1>Это не туризм.<br>Это легковая машина.</h1><p>Учим слова, на которых ошибаются на экзамене DGT</p></div>` },
-  // Синий указатель автомагистрали: программа
-  programma: { bg: "#1746a2", fg: "#fff", body: `<div class="txt wide"><h1>10 уроков до экзамена</h1><ol>${LESSONS.map((l, i) => `<li><b>${i + 1}</b>${l}</li>`).join("")}</ol></div>` },
+  kurs: { l1: "Теория DGT —", l2: "на русском", sub: "10 живых уроков. Вторник и четверг, 18:00–20:00", tags: ["Группа до 8 человек", START] },
+  turismo: { l1: "Turismo —", l2: "не туризм", sub: "На экзамене DGT это легковой автомобиль", tags: ["Слова-ловушки DGT"] },
+  programma: { l1: "Вся теория —", l2: "10 уроков", sub: "Правило, испанские слова, тест и домашка", tags: ["Программа курса", START] },
 };
 
-const html = ({ bg, fg, body }, size, name) => `<!doctype html><meta charset="utf-8"><style>
-@font-face{font-family:I;src:${font("cyrillic")};font-weight:100 900;unicode-range:U+0400-04FF}
-@font-face{font-family:I;src:${font("latin")};font-weight:100 900}
-*{margin:0;box-sizing:border-box}
-body{width:${SIZES[size].w}px;height:${SIZES[size].h}px;background:${bg};color:${fg};font-family:I;overflow:hidden;--u:${size === "tg" ? 1 : 1.25}px}
-.frame{position:absolute;inset:calc(24*var(--u));border:calc(6*var(--u)) solid ${fg};border-radius:calc(36*var(--u));display:flex;gap:calc(48*var(--u));padding:calc(48*var(--u));align-items:center;padding-bottom:calc(110*var(--u))}
-.post .frame,.story .frame{flex-direction:column;align-items:flex-start;justify-content:center}
-.story .frame{inset:250px 30px}
-.sign{flex:none;width:calc(400*var(--u));height:calc(400*var(--u));border-radius:50%;background:#fff;border:calc(52*var(--u)) solid #d3202a;color:#111;display:grid;place-items:center;font-size:calc(210*var(--u));font-weight:800;letter-spacing:-.06em;padding-right:.05em}
-h1{font-size:calc(76*var(--u));line-height:1.04;font-weight:800;letter-spacing:-.035em}
-p{font-size:calc(34*var(--u));line-height:1.35;font-weight:600;margin-top:calc(24*var(--u))}
-.es{font-size:calc(150*var(--u));line-height:1;font-weight:800;letter-spacing:-.045em;margin:0 0 calc(28*var(--u));color:#ffd84d}
-.tg.turismo h1{font-size:68px}
-ol{list-style:none;padding:0;margin-top:calc(34*var(--u));display:grid;grid-template-columns:1fr 1fr;gap:calc(14*var(--u)) calc(40*var(--u))}
-.post ol,.story ol{grid-template-columns:1fr;gap:16px}
-li{display:flex;align-items:center;gap:calc(16*var(--u));font-size:calc(32*var(--u));font-weight:650;white-space:nowrap}
-li b{flex:none;width:calc(54*var(--u));height:calc(46*var(--u));border-radius:calc(9*var(--u));background:#fff;color:#1746a2;display:grid;place-items:center;font-size:calc(28*var(--u))}
-.foot{position:absolute;left:calc(48*var(--u));bottom:calc(34*var(--u));display:flex;align-items:center;gap:calc(14*var(--u));font-size:calc(32*var(--u));font-weight:750}
-.foot img{width:calc(50*var(--u));border-radius:calc(12*var(--u));outline:calc(2*var(--u)) solid #fff}
-.date{position:absolute;right:calc(48*var(--u));bottom:calc(40*var(--u));font-size:calc(28*var(--u));font-weight:650}
-</style><body class="${size} ${name}"><div class="frame">${body}<div class="foot">${logo}sdadim.eu</div>${name === "intensiv" ? "" : `<div class="date">Старт ${START}</div>`}</div></body>`;
+const car = (color, width) => `<svg viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/></svg>`;
 
+const html = ({ l1, l2, sub, tags }, height) => `<!doctype html><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:${height}px;position:relative;overflow:hidden;color:#fff;font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
+  background:radial-gradient(1000px 800px at 10% 0%,#3b82f6 0%,transparent 62%),linear-gradient(150deg,#2563eb 0%,#1d4ed8 55%,#1e3a8a 100%)}
+.ghost{position:absolute;right:-150px;top:${height > 1500 ? 180 : -40}px;width:720px;opacity:.09;transform:rotate(-12deg)}
+.in{position:absolute;left:80px;right:80px;top:${height > 1500 ? 270 : 84}px;bottom:${height > 1500 ? 360 : 100}px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:20px;font-size:50px;font-weight:800;letter-spacing:-.03em}
+.brand img{width:76px;border-radius:22px;outline:4px solid #fff}
+.text{margin:auto 0}
+.l{font-size:128px;line-height:1;font-weight:900;letter-spacing:-.045em;white-space:nowrap}
+.l2{display:flex;align-items:center;gap:30px;margin-top:24px;color:#fde68a}
+.tile{flex:none;width:136px;height:126px;border-radius:36px;background:#fbbf24;display:grid;place-items:center;transform:rotate(-6deg);box-shadow:0 16px 40px rgba(15,23,42,.3)}
+.tile svg{width:86px}
+.sub{margin-top:44px;font-size:40px;line-height:1.3;font-weight:600;color:#dbeafe;max-width:860px;text-wrap:balance}
+.tags{display:flex;gap:28px}
+.tag{padding:22px 34px;border-radius:24px;background:#fff;color:#0f172a;font-size:38px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;transform:rotate(-2deg);box-shadow:0 18px 40px rgba(15,23,42,.28)}
+.tag:last-child{background:#fde68a;color:#1e3a8a;transform:rotate(2deg)}
+</style><div class="ghost">${car("#fff", 1.6)}</div>
+<div class="in"><div class="brand"><img src="${logo}">sdadim.eu</div>
+<div class="text"><div class="l">${l1}</div><div class="l l2"><span class="tile">${car("#1e3a8a", 2.4)}</span>${l2}</div><p class="sub">${sub}</p></div>
+<div class="tags">${tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div></div>`;
+
+mkdirSync(OUT, { recursive: true });
 const browser = await puppeteer.launch({ headless: "new", channel: "chrome" });
 const page = await browser.newPage();
-for (const [size, { w, h, dir }] of Object.entries(SIZES)) {
-  mkdirSync(join(ROOT, dir), { recursive: true });
-  await page.setViewport({ width: w, height: h });
+for (const [size, height] of Object.entries(SIZES)) {
+  await page.setViewport({ width: 1080, height });
   for (const [name, poster] of Object.entries(POSTERS)) {
-    await page.setContent(html(poster, size, name), { waitUntil: "load" });
-    await page.evaluate(() => document.fonts.ready);
-    const over = await page.evaluate(() => { const f = document.querySelector(".frame"); return f.scrollWidth > f.clientWidth || f.scrollHeight > f.clientHeight; });
-    const file = join(dir, size === "tg" ? `${name}.png` : `${name}-${size}.png`);
-    await page.screenshot({ path: join(ROOT, file) });
-    console.log(over ? "⚠️ не помещается" : "✓", file);
+    await page.setContent(html(poster, height), { waitUntil: "load" });
+    const over = await page.evaluate(() => [...document.querySelectorAll(".l,.tags")].some((e) => e.scrollWidth > e.clientWidth));
+    await page.screenshot({ path: join(OUT, `${name}-${size}.png`) });
+    console.log(over ? "⚠️ не помещается" : "✓", `${name}-${size}.png`);
   }
 }
 await browser.close();

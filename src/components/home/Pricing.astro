@@ -22,7 +22,7 @@ const minPrice = Math.min(...plans.map((p) => p.price));
 
 <section id="pricing" class="scroll-mt-16 border-t border-slate-100 py-20 md:py-28">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <SectionHead index={index} eyebrow="Цены" title="Один курс — три уровня поддержки" desc={`Во всех тарифах одинаковые ${COURSE.lessons} уроков с тестами и домашкой. Разница — в том, сколько мы делаем за вас.`} />
+    <SectionHead index={index} eyebrow="Цены" title="Один курс — три уровня поддержки" desc={`Во всех тарифах одинаковые ${COURSE.lessons} уроков с тестами и домашкой. Занятия — ${COURSE.days}, ${COURSE.time} по Мадриду. Разница — в том, сколько мы делаем за вас.`} />
 
         <!-- Якорь цены: пакет теории в автошколе (MARKET, общий с квизом и статьёй о ценах) против нашего минимального тарифа -->
     <div class="mb-10 grid gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 sm:grid-cols-2">
@@ -127,7 +127,7 @@ const minPrice = Math.min(...plans.map((p) => p.price));
     </div>
 
     <div role="tabpanel" id="panel-individual" aria-labelledby="tab-individual" data-panel="individual" hidden>
-      <p class="mx-auto mb-8 max-w-2xl text-center text-slate-500">Меньше людей — больше внимания преподавателя. Расписание подбираем под вас.</p>
+      <p class="mx-auto mb-8 max-w-2xl text-center text-slate-500">Та же программа, что в группе, но только для вас — одного или вдвоём. Расписание подбираем под вас.</p>
       <div class="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
         {
           INDIVIDUAL_PLANS.map((plan) => {
@@ -162,7 +162,7 @@ const minPrice = Math.min(...plans.map((p) => p.price));
                 </ul>
 
                 <div class={cn("mt-6 flex-1 border-t pt-2", dark ? "border-white/10" : "border-slate-100")}>
-                  {FALLBACK_ADDONS.map((a) => {
+                  {FALLBACK_ADDONS.filter((a) => plan.addons.includes(a.addon_key)).map((a) => {
                     const price = plan.id === "individual" ? a.price_individual : a.price_group;
                     return (
                       <label class="flex cursor-pointer items-center justify-between gap-3 py-2.5 text-sm">
@@ -194,7 +194,7 @@ const minPrice = Math.min(...plans.map((p) => p.price));
         }
       </div>
       <p class="mx-auto mt-6 max-w-4xl text-sm text-slate-500">
-        Расписание согласуем в течение 24 часов после записи. Мини-группы собираются по мере набора участников.{" "}
+        Расписание согласуем в течение 24 часов после записи.{" "}
         <a href="#pricing" data-show-tab="groups" class="font-medium text-blue-600 hover:text-blue-700">Групповые тарифы</a>
       </p>
     </div>
