@@ -32,8 +32,8 @@ export interface Topic {
 export const BOOK_PRICE = 39;
 
 const KNIGA = "https://skilyapp.com/kniga";
-/** Магазин Skilyapp поверх оглавления учебника: вкладка «Премиум» с карточкой «Учебник». */
-export const buyUrl = (place: string) => skilyUrl("/kniga?modal=boost-shop&initialTab=premium", `uchebnik-${place}`);
+/** Сразу оплата учебника: гостю — вход и та же оплата, владельцу — сам учебник. */
+export const buyUrl = (place: string) => skilyUrl("/kniga?buy=book", `uchebnik-${place}`);
 export const sectionUrl = (s: TocSection, place: string) => skilyUrl(`/kniga/${s.tema}/${s.slug}`, `uchebnik-${place}`);
 export const tocUrl = (place: string) => skilyUrl("/kniga", `uchebnik-${place}`);
 export { KNIGA };
