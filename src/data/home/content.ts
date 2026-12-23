@@ -73,7 +73,7 @@ export const INCLUDED = [
   { icon: Smartphone, title: "Тренажёр Skilyapp", desc: "Вопросы DGT с объяснениями и пробный экзамен в телефоне." },
   { icon: Languages, title: "Испанский для водителя", desc: "Разбираем слова и формулировки, на которых ловит экзамен." },
   { icon: FileText, title: "Помощь с документами", desc: "Cita Previa, Tasa DGT, Psicotécnico — по шагам. В тарифах «С сопровождением» и VIP." },
-  { icon: MessageCircle, title: "Закрытый чат в Telegram", desc: "С учениками курса, а в тарифах «С сопровождением» и VIP — с преподавателем и кураторами." },
+  { icon: MessageCircle, title: "Закрытый чат в Telegram", desc: "Преподаватель отвечает на вопросы между уроками. Во всех тарифах." },
 ];
 
 /**

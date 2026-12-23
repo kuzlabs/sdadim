@@ -6,6 +6,7 @@ export const COURSE = { lessons: 10, weeks: 5, group: 8, days: "вт и чт", t
 const LIVE = `${COURSE.lessons} живых уроков по 2 часа`;
 const HOMEWORK = "Тест и домашнее задание после каждого урока";
 const BOOK = "Учебник теории DGT (39 €) — в подарок";
+const CHAT = "Закрытый чат в Telegram с преподавателем";
 
 /** Доступ к Skilyapp и записям — одно правило для всех тарифов (то же в оферте, data/legal.ts) */
 const access = (afterMonths: number | "exam") =>
@@ -41,7 +42,7 @@ const BASE_PLANS: Plan[] = [
       { text: HOMEWORK, included: true },
       { text: BOOK, included: true },
       { text: access(2), included: true },
-      { text: "Закрытый чат учеников в Telegram", included: true },
+      { text: CHAT, included: true },
       { text: "Пошаговые инструкции по сбору документов", included: false },
       { text: "Полное ведение и запись на экзамен (помощь)", included: false },
     ],
@@ -62,7 +63,7 @@ const BASE_PLANS: Plan[] = [
       { text: HOMEWORK, included: true },
       { text: BOOK, included: true },
       { text: access(4), included: true },
-      { text: "Закрытый чат в Telegram с преподавателем и кураторами", included: true },
+      { text: `${CHAT} и кураторами`, included: true },
       { text: "Испанский для водителей (курс в приложении)", included: true },
       { text: "Пошаговые инструкции по сбору документов", included: true },
       { text: "Полное ведение и запись на экзамен (помощь)", included: false },
@@ -84,6 +85,7 @@ const BASE_PLANS: Plan[] = [
       { text: HOMEWORK, included: true },
       { text: BOOK, included: true },
       { text: access("exam"), included: true },
+      { text: CHAT, included: true },
       { text: "VIP-чат: личная поддержка", included: true },
       { text: "Испанский для водителей (курс в приложении)", included: true },
       { text: "Индивидуальный разбор ваших документов", included: true },
@@ -146,6 +148,7 @@ export const INDIVIDUAL_PLANS: IndividualPlan[] = [
       "Расписание под вас двоих",
       HOMEWORK,
       BOOK,
+      CHAT,
       access(4),
       "Испанский для водителей (курс в приложении)",
       "Пошаговые инструкции по сбору документов",
@@ -165,6 +168,7 @@ export const INDIVIDUAL_PLANS: IndividualPlan[] = [
       "Гибкое расписание в вашем темпе",
       HOMEWORK,
       BOOK,
+      CHAT,
       access("exam"),
       "Испанский для водителей (курс в приложении)",
       "Индивидуальный разбор ваших документов",
