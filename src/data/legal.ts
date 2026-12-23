@@ -1,4 +1,5 @@
 /** Тексты правовых документов: /legal/<tab> */
+import { COURSE } from "@/lib/plans";
 import type { LegalTab } from "@/lib/seo";
 
 export const CONTENT: Record<LegalTab, { title: string; updated: string; sections: { title: string; body: string }[] }> = {
@@ -16,7 +17,7 @@ export const CONTENT: Record<LegalTab, { title: string; updated: string; section
       },
       {
         title: "3. Порядок оказания услуг",
-        body: "После оплаты покупатель получает доступ к учебным материалам и ссылку на закрытый чат. Живые эфиры проводятся в Zoom 2 раза в неделю по 2 часа в течение 2 месяцев.",
+        body: `После оплаты покупатель получает доступ к учебным материалам и ссылку на закрытый чат. Живые эфиры проводятся в Zoom 2 раза в неделю по 2 часа, всего ${COURSE.lessons} занятий.`,
       },
       {
         title: "4. Права и обязанности сторон",

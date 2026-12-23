@@ -4,7 +4,7 @@
  * скрипт подмешивает цены и потоки из Supabase и подсвечивает тариф, который выбрал квиз.
  */
 import { ArrowRight, Check, User, Users } from "@lucide/astro";
-import { FALLBACK_ADDONS, getPlans, INDIVIDUAL_PLANS } from "@/lib/plans";
+import { COURSE, FALLBACK_ADDONS, getPlans, INDIVIDUAL_PLANS } from "@/lib/plans";
 import { MARKET } from "@/lib/license-costs";
 import { ASK_LINK, botLink } from "@/lib/home-links";
 import { cn } from "@/lib/utils";
@@ -14,7 +14,7 @@ interface Props {
   index?: string;
   showSelfLink?: boolean;
 }
-const { index = "06", showSelfLink = true } = Astro.props;
+const { index = "07", showSelfLink = true } = Astro.props;
 
 const plans = getPlans();
 const minPrice = Math.min(...plans.map((p) => p.price));
@@ -22,7 +22,7 @@ const minPrice = Math.min(...plans.map((p) => p.price));
 
 <section id="pricing" class="cv-auto scroll-mt-16 border-t border-slate-100 py-20 md:py-28">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <SectionHead index={index} eyebrow="Цены" title="Один курс — три уровня поддержки" desc="Во всех тарифах одинаковые 16 живых уроков. Разница — в том, сколько мы делаем за вас." />
+    <SectionHead index={index} eyebrow="Цены" title="Один курс — три уровня поддержки" desc={`Во всех тарифах одинаковые ${COURSE.lessons} уроков с тестами и домашкой. Разница — в том, сколько мы делаем за вас.`} />
 
         <!-- Якорь цены: пакет теории в автошколе (MARKET, общий с квизом и статьёй о ценах) против нашего минимального тарифа -->
     <div class="mb-10 grid gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 sm:grid-cols-2">

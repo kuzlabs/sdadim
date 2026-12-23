@@ -47,10 +47,10 @@ const total = QUESTIONS.length;
                     type="button"
                     data-choice={ci}
                     aria-pressed="false"
-                    class="inline-flex items-baseline gap-1.5 rounded-full border px-4 py-2.5 text-left text-[15px] font-medium text-slate-900 transition-all aria-pressed:border-blue-600 aria-pressed:bg-blue-50/60 aria-[pressed=false]:border-slate-200 aria-[pressed=false]:hover:border-slate-300 aria-[pressed=false]:hover:bg-slate-50 aria-[pressed=false]:active:scale-[0.97]"
+                    class="flex w-full flex-col rounded-2xl border px-4 py-2.5 text-left sm:inline-flex sm:w-auto sm:flex-row sm:items-baseline sm:gap-1.5 sm:rounded-full text-[15px] font-medium text-slate-900 transition-all aria-pressed:border-blue-600 aria-pressed:bg-blue-50/60 aria-[pressed=false]:border-slate-200 aria-[pressed=false]:hover:border-slate-300 aria-[pressed=false]:hover:bg-slate-50 aria-[pressed=false]:active:scale-[0.97]"
                   >
                     {c.label}
-                    {c.hint && <span class="text-sm font-normal text-slate-500">· {c.hint}</span>}
+                    {c.hint && <span class="text-sm font-normal text-slate-500"><span class="hidden sm:inline">· </span>{c.hint}</span>}
                   </button>
                 ))}
               </div>

@@ -1,3 +1,4 @@
+import { COURSE } from "@/lib/plans";
 import { BookOpen, Car, FileText, Languages, MessageCircle, PlayCircle, Smartphone, Stethoscope, Video } from "@lucide/astro";
 
 
@@ -13,17 +14,34 @@ export interface Testimonial {
 
 
 export const HERO_FACTS = [
-  { value: "2 месяца", label: "до экзамена" },
-  { value: "16 уроков", label: "вживую, на русском" },
-  { value: "до 8", label: "человек в группе" },
+  { value: `${COURSE.lessons} уроков`, label: "вживую, по 2 часа" },
+  { value: `${COURSE.weeks} недель`, label: "2 урока в неделю" },
+  { value: `до ${COURSE.group}`, label: "человек в группе" },
+];
+
+/**
+ * Программа интенсива. Источник — занятия 1–10 в skilyapp/public/teach (темы и число вопросов в тесте);
+ * меняется там — обновить здесь.
+ */
+export const PROGRAM = [
+  { title: "Кто и где", es: "Usuarios, vehículos y vías", desc: "Участники движения, виды транспорта, части дороги, пешеходы и животные", test: 34 },
+  { title: "Дороги и скорости", es: "Vías y velocidades", desc: "Autopista, autovía, обочина, выбор полосы и лимиты скорости", test: 31 },
+  { title: "Полосы, дистанции, приоритет", es: "Prioridad de paso", desc: "Кто едет первым: перекрёстки без знаков, сужения, спецтранспорт", test: 30 },
+  { title: "Регулировщик, светофоры, разметка", es: "Señales y agentes", desc: "Какой сигнал главнее, если они спорят, и что значат линии", test: 30 },
+  { title: "Манёвры, обгон, стоянка", es: "Maniobras", desc: "Когда обгонять нельзя, как разворачиваться и где не остановиться", test: 30 },
+  { title: "Освещение", es: "Alumbrado", desc: "Ближний, дальний и противотуманные: какой свет и когда включать", test: 30 },
+  { title: "Перевозка, права, документы", es: "Permisos y documentación", desc: "Дети, груз и прицепы, ITV, страховка, баллы и правила новичка", test: 30 },
+  { title: "Аварии и водитель", es: "Factor humano", desc: "Скорость и реакция, телефон, усталость, алкоголь: цифры, которые спрашивают", test: 30 },
+  { title: "Погода, машина, уязвимые", es: "Vía, entorno y vehículo", desc: "Дождь, лёд и туман, шины и тормоза, велосипедисты и мотоциклы", test: 30 },
+  { title: "Авария, машина, экзамен", es: "Accidentes y conducción", desc: "Первая помощь, поломка в дороге и тактика: как сдавать сам экзамен", test: 30 },
 ];
 
 export const STEPS = [
   {
     icon: BookOpen,
     title: "Учите теорию",
-    time: "≈ 2 месяца",
-    desc: "Живые уроки 2 раза в неделю и тренажёр с базой вопросов DGT. Всё объясняем на русском.",
+    time: `≈ ${COURSE.weeks} недель`,
+    desc: "10 живых уроков, 2 раза в неделю, домашка и тренажёр с базой вопросов DGT. Всё объясняем на русском.",
     ours: true,
   },
   {

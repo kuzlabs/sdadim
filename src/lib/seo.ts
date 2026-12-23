@@ -3,7 +3,7 @@
  * Тексты, даты и обложки статей — во frontmatter MDX (src/content/blog).
  */
 import { cardTitle, getPosts, modified, type Post } from "@/lib/blog";
-import { getPlans } from "@/lib/plans";
+import { COURSE, getPlans } from "@/lib/plans";
 import { FAQ_DATA } from "@/lib/home-faq";
 import { BASE, cap, hasPage, plural, setUrl, setWords, wordQuestions, wordSet, wordUrl, type Word, type WordSet } from "@/lib/words";
 import type { LandingPageData } from "@/data/landings";
@@ -59,7 +59,7 @@ function ldCourse() {
     "@type": "Course",
     name: "Подготовка к теоретическому экзамену DGT в Испании",
     description:
-      "Онлайн-курс на русском: 16 живых уроков, тренажёр с вопросами DGT, испанский для водителей и помощь с документами (Cita Previa, Tasa, Psicotécnico).",
+      `Онлайн-курс на русском: ${COURSE.lessons} живых уроков, тренажёр с вопросами DGT, испанский для водителей и помощь с документами (Cita Previa, Tasa, Psicotécnico).`,
     url: `${SITE_URL}/`,
     inLanguage: "ru",
     provider: { "@id": `${SITE_URL}/#org` },
@@ -75,7 +75,7 @@ function ldCourse() {
     hasCourseInstance: {
       "@type": "CourseInstance",
       courseMode: "online",
-      courseWorkload: "P2M",
+      courseWorkload: `PT${COURSE.lessons * 2}H`,
       inLanguage: "ru",
     },
   };
@@ -100,11 +100,11 @@ export const breadcrumbs = (items: { name: string; url: string }[]) => ({
 /* ─── Страницы ───────────────────────────────────────────── */
 
 export const HOME_SEO: PageSeo = {
-  title: "Водительские права в Испании — курс теории DGT на русском | Сдадим",
+  title: "Права в Испании: теория DGT за 10 уроков на русском | Сдадим",
   description:
-    "Онлайн-курс подготовки к теоретическому экзамену DGT на русском языке. 16 живых уроков, тренажёр с вопросами DGT, группа до 8 человек, помощь с Cita и Tasa.",
+    `Интенсив к теоретическому экзамену DGT на русском языке: ${COURSE.lessons} живых уроков с тестами и домашкой, группа до ${COURSE.group} человек, помощь с Cita и Tasa.`,
   canonical: `${SITE_URL}/`,
-  ogTitle: "Теория на права в Испании. На русском.",
+  ogTitle: "Теория на права в Испании за 10 уроков. На русском.",
   ogType: "website",
   jsonLd: [LD_ORGANIZATION, LD_WEBSITE, ldCourse(), ldFaq()],
 };

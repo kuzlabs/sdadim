@@ -1,5 +1,8 @@
 /** Тарифы курса. Цены по умолчанию; актуальные подмешиваются из Supabase (getPlans). */
 
+/** Объём группового курса — единственное место; программа по урокам — PROGRAM в data/home/content.ts */
+export const COURSE = { lessons: 10, weeks: 5, group: 8 };
+
 export interface Plan {
   id: string;
   badge?: string;
@@ -28,7 +31,8 @@ const BASE_PLANS: Plan[] = [
     cta: "Занять место",
     botParam: "buy_basic",
     features: [
-      { text: "16 живых эфиров (2 мес × 2/нед × 2ч)", included: true },
+      { text: `${COURSE.lessons} живых уроков по 2 часа, 2 раза в неделю`, included: true },
+      { text: "Тест и домашнее задание после каждого урока", included: true },
       { text: "Платформа Skilyapp на 3 мес в подарок", included: true },
       { text: "Записи занятий (доступ 30 дней)", included: true },
       { text: "Общий Telegram-чат учеников", included: true },
@@ -49,7 +53,8 @@ const BASE_PLANS: Plan[] = [
     cta: "Занять место",
     botParam: "buy_pro",
     features: [
-      { text: "16 живых эфиров (2 мес × 2/нед × 2ч)", included: true },
+      { text: `${COURSE.lessons} живых уроков по 2 часа, 2 раза в неделю`, included: true },
+      { text: "Тест и домашнее задание после каждого урока", included: true },
       { text: "Платформа Skilyapp на 6 мес", included: true },
       { text: "Записи занятий (сохраняются на 6 месяцев)", included: true },
       { text: "Закрытый чат с кураторами и преподавателем", included: true },
@@ -71,7 +76,8 @@ const BASE_PLANS: Plan[] = [
     cta: "Занять место VIP",
     botParam: "buy_vip",
     features: [
-      { text: "16 живых эфиров (2 мес × 2/нед × 2ч)", included: true },
+      { text: `${COURSE.lessons} живых уроков по 2 часа, 2 раза в неделю`, included: true },
+      { text: "Тест и домашнее задание после каждого урока", included: true },
       { text: "Платформа Skilyapp на 12 мес (Unlimited)", included: true },
       { text: "Записи занятий (сохраняются на 12 месяцев)", included: true },
       { text: "VIP-чат: личная поддержка 24/7", included: true },
