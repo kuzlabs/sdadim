@@ -72,7 +72,7 @@ export const INCLUDED = [
   { icon: PlayCircle, title: "Записи всех занятий", desc: "Пропустили урок — посмотрите в любое время." },
   { icon: Smartphone, title: "Тренажёр Skilyapp", desc: "Вопросы DGT с объяснениями и пробный экзамен в телефоне." },
   { icon: Languages, title: "Испанский для водителя", desc: "Разбираем слова и формулировки, на которых ловит экзамен." },
-  { icon: FileText, title: "Помощь с документами", desc: "Cita Previa, Tasa DGT, Psicotécnico — по шагам. В тарифах «С сопровождением» и VIP, а на VIP — ещё и зачёт стажа до переезда." },
+  { icon: FileText, title: "Помощь с документами", desc: "Cita Previa, Tasa DGT, Psicotécnico — по шагам. В тарифах «С сопровождением» и VIP, а на VIP — ещё и зачёт стажа до переезда: 12 баллов вместо 8." },
   { icon: MessageCircle, title: "Закрытый чат в Telegram", desc: "Преподаватель отвечает на вопросы между уроками. Во всех тарифах." },
 ];
 
