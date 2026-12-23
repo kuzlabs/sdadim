@@ -76,6 +76,14 @@ export async function getTopics(): Promise<Topic[]> {
 /** Бесплатный вопрос DGT для образца раздела (из src/data/word-questions.json — только is_premium = false). */
 export const SAMPLE_QUESTION_ID = "7f12fbfa-89a9-4bcd-b5a6-a238c2e2c4e2";
 
+/** Бесплатный вопрос DGT в телефоне на первом экране; перевод и разбор — короче, чем в банке: экран маленький. */
+export const HERO_QUESTION = {
+  word: "interseccion",
+  id: "de859345-0966-4cf1-94ed-45fc9e44696c",
+  ru: "Перекрёсток без знаков. Кто проедет первым?",
+  why: "Знаков нет — уступаем тому, кто справа. Справа от грузовика никого.",
+};
+
 export const UCHEBNIK_FAQ: { q: string; a: string }[] = [
   {
     q: "На какой срок покупается учебник?",

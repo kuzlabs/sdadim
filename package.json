@@ -10,6 +10,7 @@
     "seo:assert:dist": "node scripts/seo-assert-dist.mjs",
     "preview": "astro preview",
     "posters": "node scripts/render-posters.mjs",
+    "uchebnik:screens": "node scripts/render-uchebnik-screens.mjs",
     "covers": "node scripts/render-covers.mjs",
     "typecheck": "astro check",
     "check": "node scripts/seo-assert-dist.mjs && node scripts/check-links.mjs",

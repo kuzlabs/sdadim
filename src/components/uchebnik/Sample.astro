@@ -164,6 +164,8 @@ const mark = "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-f
 </style>
 
 <script>
+  import { wireQuiz } from "./quiz";
+
   const root = document.querySelector<HTMLElement>("[data-sample]");
   if (root) {
     const $$ = <T extends HTMLElement>(s: string) => [...root.querySelectorAll<T>(s)];
@@ -184,18 +186,6 @@ const mark = "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-f
       })
     );
 
-    const answers = $$<HTMLButtonElement>("[data-answer]");
-    answers.forEach((b) =>
-      b.addEventListener("click", () => {
-        const ok = b.dataset.answer === "ok";
-        answers.forEach((x) => {
-          x.disabled = true;
-          if (x.dataset.answer === "ok") x.dataset.state = "ok";
-        });
-        if (!ok) b.dataset.state = "no";
-        root.querySelector<HTMLElement>("[data-verdict]")!.textContent = ok ? "Верно!" : "Не совсем.";
-        root.querySelector<HTMLElement>("[data-explain]")!.hidden = false;
-      })
-    );
+    wireQuiz(root.querySelector<HTMLElement>("[data-quiz]")!);
   }
 </script>
