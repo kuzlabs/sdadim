@@ -104,5 +104,9 @@ const ogDescription = seo.ogDescription ?? seo.description;
     <Header currentPath={Astro.url.pathname} />
     <slot />
     <Footer />
+    <script>
+      import { trackBotClicks } from "@/lib/metrika";
+      trackBotClicks();
+    </script>
   </body>
 </html>

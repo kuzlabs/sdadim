@@ -5,6 +5,7 @@
  */
 import { ArrowRight, ChevronDown } from "@lucide/astro";
 import { FAQ_CATEGORIES, FAQ_DATA } from "@/lib/home-faq";
+import { afterReviews } from "@/data/home/content";
 import SectionHead from "./SectionHead.astro";
 
 const keys = Object.keys(FAQ_CATEGORIES) as (keyof typeof FAQ_CATEGORIES)[];
@@ -13,7 +14,7 @@ const keys = Object.keys(FAQ_CATEGORIES) as (keyof typeof FAQ_CATEGORIES)[];
 <section id="faq" data-faq class="cv-auto scroll-mt-16 py-20 md:py-28">
   <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:gap-16 [&>*]:min-w-0">
     <div>
-      <SectionHead index="08" eyebrow="Вопросы" title="Частые вопросы" />
+      <SectionHead index={afterReviews(8)} eyebrow="Вопросы" title="Частые вопросы" />
       <div class="-mx-4 -mt-4 flex gap-2 overflow-x-auto px-4 pb-2 scrollbar-hide lg:mx-0 lg:mt-0 lg:flex-col lg:items-start lg:overflow-visible lg:px-0" role="tablist">
         {
           keys.map((key, i) => (

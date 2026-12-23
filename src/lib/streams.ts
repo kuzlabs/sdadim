@@ -1,12 +1,8 @@
 /** Помощники по потокам — без React: используются и в островах, и в обычных <script> */
 import { spotsLeft, type StreamInfo } from "@/lib/course-data";
-import { plural } from "@/lib/widget-fx";
 
 export const formatDate = (iso: string) =>
   new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long" }).format(new Date(iso + "T00:00:00"));
 
 export const openStreams = (streams: StreamInfo[]) => streams.filter((s) => spotsLeft(s) > 0);
-export const startLine = (s: StreamInfo) => {
-  const n = spotsLeft(s);
-  return `Старт ${formatDate(s.start_date)} · осталось ${n} ${plural(n, "место", "места", "мест")}`;
-};
+export const startLine = (s: StreamInfo) => `Старт ${formatDate(s.start_date)} · до ${s.spots_total} человек`;

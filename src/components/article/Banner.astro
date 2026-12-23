@@ -1,6 +1,6 @@
 ---
 /**
- * Баннер курса в статьях. HTML — сразу, дата старта и свободные места подставляются
+ * Баннер курса в статьях. HTML — сразу, дата старта подставляется
  * скриптом из Supabase (та же база, что у бота). Нет данных — баннер остаётся без них.
  */
 import { ArrowRight, Calendar, Clock, Users, Zap } from "@lucide/astro";
@@ -23,9 +23,6 @@ const COURSE = "https://t.me/skilyapp_bot?start=course";
           <span data-start hidden class="text-[11px] text-slate-600 flex items-center gap-1">
             <Calendar class="w-3 h-3" /> Старт <span data-start-date />
           </span>
-          <span data-seats hidden class="text-[11px] text-amber-600 flex items-center gap-1">
-            <Users class="w-3 h-3" /> Осталось <span data-seats-n /> мест
-          </span>
         </div>
       </div>
       <a href={COURSE} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-colors shrink-0 no-underline">
@@ -42,7 +39,6 @@ const COURSE = "https://t.me/skilyapp_bot?start=course";
       <span class="text-slate-700">
         Курс теории DGT
         <span data-start hidden> · Старт <strong class="text-slate-900" data-start-date /></span>
-        <span data-seats hidden class="text-amber-600"> · осталось <span data-seats-n /> мест</span>
       </span>
       <a href={COURSE} target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-700 font-semibold no-underline whitespace-nowrap">
         Записаться →
@@ -66,9 +62,9 @@ const COURSE = "https://t.me/skilyapp_bot?start=course";
               Живые уроки с куратором, разбор всех вопросов DGT, документы под ключ и поддержка в чате 24/7.
             </p>
             <div class="flex flex-wrap items-center gap-4">
-              <div data-seats-pill class="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold border text-slate-600 border-slate-200">
+              <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold border text-slate-600 border-slate-200">
                 <Users class="w-3.5 h-3.5" />
-                <span data-seats-text>Узнать о местах</span>
+                Группа до 8 человек
               </div>
               <div data-start hidden class="flex items-center gap-2 text-xs text-slate-600">
                 <Calendar class="w-3.5 h-3.5 text-slate-400" />
@@ -91,7 +87,7 @@ const COURSE = "https://t.me/skilyapp_bot?start=course";
         </div>
         <div class="mt-6 pt-5 border-t border-slate-200 flex items-center gap-2">
           <Zap class="w-3.5 h-3.5 text-emerald-600" />
-          <span class="text-xs text-slate-500">9 из 10 наших студентов сдают теорию DGT с первого раза</span>
+          <span class="text-xs text-slate-500">Учим тому, что нужно на экзамене: словам из вопросов, логике правил и цифрам</span>
         </div>
       </div>
     </div>
@@ -99,31 +95,17 @@ const COURSE = "https://t.me/skilyapp_bot?start=course";
 }
 
 <script>
-  import { loadStreams, nextOpenStream, spotsLeft } from "@/lib/course-data";
+  import { loadStreams, nextOpenStream } from "@/lib/course-data";
 
   const banners = document.querySelectorAll<HTMLElement>("[data-stream-banner]");
   if (banners.length)
     loadStreams().then((list) => {
       const s = nextOpenStream(list);
       if (!s) return;
-      const seats = spotsLeft(s);
       const date = new Date(s.start_date + "T00:00:00").toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
       banners.forEach((b) => {
-        const v = b.dataset.streamBanner;
         b.querySelectorAll("[data-start-date]").forEach((el) => (el.textContent = date));
         b.querySelector<HTMLElement>("[data-start]")!.hidden = false;
-        const seatsEl = b.querySelector<HTMLElement>("[data-seats]");
-        if (seatsEl && seats <= (v === "inline" ? 8 : 5)) {
-          seatsEl.querySelector("[data-seats-n]")!.textContent = String(seats);
-          seatsEl.hidden = false;
-        }
-        const pill = b.querySelector<HTMLElement>("[data-seats-pill]");
-        if (pill) {
-          const tone =
-            seats <= 3 ? "text-red-700 bg-red-500/10 border-red-500/20" : seats <= 6 ? "text-amber-700 bg-amber-500/10 border-amber-500/20" : "text-emerald-700 bg-emerald-500/10 border-emerald-500/20";
-          pill.className = `flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold border ${tone}`;
-          pill.querySelector("[data-seats-text]")!.textContent = seats <= 3 ? `Последние ${seats} места!` : `Свободно ${seats} мест`;
-        }
       });
     });
 </script>

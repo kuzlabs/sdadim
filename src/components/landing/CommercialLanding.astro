@@ -15,8 +15,8 @@ import StickyBar from "@/components/home/StickyBar.astro";
 import Accordion from "@/components/article/Accordion.astro";
 import Crumbs from "@/components/words/Crumbs.astro";
 import { CITY_LANDINGS, SCENARIO_LANDINGS, type LandingPageData } from "@/data/landings";
-import { HERO_FACTS } from "@/data/home/content";
-import { botLink } from "@/lib/home-links";
+import { afterReviews, HERO_FACTS } from "@/data/home/content";
+import { ASK_LINK } from "@/lib/home-links";
 import { SKILY_PREMIUM_PLANS, skilyUrl } from "@/lib/skily";
 import { cardTitle, getPosts, postUrl } from "@/lib/blog";
 import { coverSrcSet } from "@/lib/covers";
@@ -87,7 +87,7 @@ const otherScenarios = SCENARIO_LANDINGS.filter((s) => s.slug !== page.slug);
                     Выбрать тариф <ArrowRight class="h-4 w-4" />
                   </a>
                   <a
-                    href={botLink(page.botParam, null)}
+                    href={ASK_LINK}
                     target="_blank"
                     rel="noreferrer"
                     class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3.5 text-base font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
@@ -289,14 +289,14 @@ const otherScenarios = SCENARIO_LANDINGS.filter((s) => s.slug !== page.slug);
     <!-- 05/06. Тарифы (живые цены из Supabase) -->
     <Pricing index={page.selfPace ? "06" : "05"} showSelfLink={!page.selfPace} />
 
-    <!-- 06/07. Отзывы с реальными Apto -->
+    <!-- Отзывы: появятся, когда в TESTIMONIALS будут настоящие -->
     <Testimonials index={page.selfPace ? "07" : "06"} />
 
     <!-- 07/08. FAQ по теме посадочной -->
     <section id="faq" class="cv-auto scroll-mt-16 border-t border-slate-100 py-20 md:py-24">
       <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <div>
-          <SectionHead index={page.selfPace ? "08" : "07"} eyebrow="Вопросы" title={page.faqTitle} />
+          <SectionHead index={afterReviews(page.selfPace ? 8 : 7)} eyebrow="Вопросы" title={page.faqTitle} />
         </div>
         <div>
           <Accordion items={page.faq.map((f) => ({ question: f.q, answer: f.a }))} />
@@ -307,7 +307,7 @@ const otherScenarios = SCENARIO_LANDINGS.filter((s) => s.slug !== page.slug);
     <!-- 08/09. Полезные статьи и другие направления -->
     <section class="cv-auto border-t border-slate-100 bg-slate-50/60 py-20 md:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHead index={page.selfPace ? "09" : "08"} eyebrow="Материалы и маршруты" title="Что почитать перед стартом" />
+        <SectionHead index={afterReviews(page.selfPace ? 9 : 8)} eyebrow="Материалы и маршруты" title="Что почитать перед стартом" />
 
         {
           relatedPosts.length > 0 && (

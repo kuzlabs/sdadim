@@ -38,7 +38,7 @@ const BASE_PLANS: Plan[] = [
   },
   {
     id: "pro",
-    badge: "Хит потока",
+    badge: "Советуем",
     name: "С сопровождением",
     subtitle: "Курс + помощь с документами",
     oldPrice: 324,

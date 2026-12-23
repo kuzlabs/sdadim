@@ -1,7 +1,7 @@
 ---
-/** Финальный призыв: УТП в одну строку и ближайший поток (дни до старта, места) — скрипт ниже; код квиза в ссылке — index.astro */
+/** Финальный призыв: УТП в одну строку и ближайший поток (дни до старта, размер группы) — скрипт ниже */
 import { ArrowRight } from "@lucide/astro";
-import { botLink } from "@/lib/home-links";
+import { ASK_LINK } from "@/lib/home-links";
 ---
 
 <section class="cv-auto px-4 pb-20 sm:px-6 md:pb-24">
@@ -17,10 +17,7 @@ import { botLink } from "@/lib/home-links";
       <div data-stream hidden class="mb-5">
         <div class="flex items-baseline justify-between gap-4 text-sm">
           <span class="text-white/60"><span data-stream-date class="font-medium text-white"></span> · <span data-stream-days></span></span>
-          <span data-stream-spots class="tabular-nums text-white/60"></span>
-        </div>
-        <div class="mt-2 h-1 overflow-hidden rounded-full bg-white/10">
-          <div data-stream-bar class="h-full w-0 rounded-full bg-[#60a5fa] transition-[width] duration-700"></div>
+          <span data-stream-size class="tabular-nums text-white/60"></span>
         </div>
       </div>
       <div class="flex flex-col gap-2.5 sm:flex-row">
@@ -28,8 +25,7 @@ import { botLink } from "@/lib/home-links";
           Выбрать тариф <ArrowRight class="h-4 w-4" />
         </a>
         <a
-          href={botLink("course_qualify", null)}
-          data-bot-param="course_qualify"
+          href={ASK_LINK}
           target="_blank"
           rel="noreferrer"
           class="inline-flex flex-1 items-center justify-center rounded-xl border border-white/15 px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-white/10"
@@ -42,7 +38,7 @@ import { botLink } from "@/lib/home-links";
 </section>
 
 <script>
-  import { loadStreams, spotsLeft } from "@/lib/course-data";
+  import { loadStreams } from "@/lib/course-data";
   import { formatDate, openStreams } from "@/lib/streams";
   import { plural } from "@/lib/widget-fx";
 
@@ -52,12 +48,10 @@ import { botLink } from "@/lib/home-links";
     if (!next || !box) return;
     const $ = (s: string) => box.querySelector<HTMLElement>(s)!;
     const days = Math.max(0, Math.ceil((new Date(`${next.start_date}T00:00:00`).getTime() - Date.now()) / 864e5));
-    const taken = next.spots_total - spotsLeft(next);
 
     $("[data-stream-date]").textContent = `Старт ${formatDate(next.start_date)}`;
     $("[data-stream-days]").textContent = days ? `через ${days} ${plural(days, "день", "дня", "дней")}` : "сегодня";
-    $("[data-stream-spots]").textContent = `занято ${taken} из ${next.spots_total}`;
+    $("[data-stream-size]").textContent = `группа до ${next.spots_total} человек`;
     box.hidden = false;
-    requestAnimationFrame(() => ($("[data-stream-bar]").style.width = `${(taken / next.spots_total) * 100}%`));
   });
 </script>
