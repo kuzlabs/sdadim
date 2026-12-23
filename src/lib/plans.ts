@@ -1,9 +1,9 @@
 /** Тарифы курса. Цены по умолчанию; актуальные подмешиваются из Supabase (getPlans). */
 
-/** Объём группового курса — единственное место; программа по урокам — PROGRAM в data/home/content.ts */
-export const COURSE = { lessons: 10, weeks: 5, group: 8, days: "вт и чт", time: "18:00–20:00" };
+/** Объём группового курса — единственное место; дни и время — у каждого потока свои (lib/streams.ts); программа по урокам — PROGRAM в data/home/content.ts */
+export const COURSE = { lessons: 10, hours: 2, weeks: 5, group: 8 };
 
-const LIVE = `${COURSE.lessons} живых уроков по 2 часа`;
+const LIVE = `${COURSE.lessons} живых уроков по ${COURSE.hours} часа`;
 const HOMEWORK = "Тест и домашнее задание после каждого урока";
 const BOOK = "Учебник теории DGT (39 €) — в подарок";
 const CHAT = "Закрытый чат в Telegram с преподавателем";
@@ -38,7 +38,7 @@ const BASE_PLANS: Plan[] = [
     cta: "Занять место",
     botParam: "buy_basic",
     features: [
-      { text: `${LIVE}, ${COURSE.days}, ${COURSE.time}`, included: true },
+      { text: `${LIVE}, 2 раза в неделю`, included: true },
       { text: HOMEWORK, included: true },
       { text: BOOK, included: true },
       { text: access(2), included: true },
@@ -59,7 +59,7 @@ const BASE_PLANS: Plan[] = [
     cta: "Занять место",
     botParam: "buy_pro",
     features: [
-      { text: `${LIVE}, ${COURSE.days}, ${COURSE.time}`, included: true },
+      { text: `${LIVE}, 2 раза в неделю`, included: true },
       { text: HOMEWORK, included: true },
       { text: BOOK, included: true },
       { text: access(4), included: true },
@@ -81,7 +81,7 @@ const BASE_PLANS: Plan[] = [
     cta: "Занять место VIP",
     botParam: "buy_vip",
     features: [
-      { text: `${LIVE}, ${COURSE.days}, ${COURSE.time}`, included: true },
+      { text: `${LIVE}, 2 раза в неделю`, included: true },
       { text: HOMEWORK, included: true },
       { text: BOOK, included: true },
       { text: access("exam"), included: true },

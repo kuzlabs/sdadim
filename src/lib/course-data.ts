@@ -13,6 +13,11 @@ export type StreamInfo = {
   start_date: string;
   spots_total: number;
   spots_enrolled: number;
+  /** Показывать ли, сколько мест осталось — включается у потока в админке SkilyApp */
+  show_spots: boolean;
+  /** Дни занятий, ISO: 1 — понедельник; начало урока по Мадриду, '18:00:00' */
+  weekdays: number[];
+  start_time: string;
   status?: string;
 };
 
@@ -45,7 +50,7 @@ export async function fetchStreams(limit = 3): Promise<StreamInfo[]> {
   const today = new Date().toISOString().split("T")[0];
   return (
     (await rest<StreamInfo[]>(
-      `course_streams?select=id,status,number,start_date,spots_total,spots_enrolled&start_date=gte.${today}&order=start_date.asc&limit=${limit}`
+      `course_streams?select=id,status,number,start_date,spots_total,spots_enrolled,show_spots,weekdays,start_time&start_date=gte.${today}&order=start_date.asc&limit=${limit}`
     )) ?? []
   );
 }

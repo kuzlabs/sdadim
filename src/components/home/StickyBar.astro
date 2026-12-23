@@ -22,7 +22,7 @@ const minPrice = Math.min(...getPlans().map((p) => p.price));
 <script>
   import { loadPlanPrices, loadStreams } from "@/lib/course-data";
   import { getPlans } from "@/lib/plans";
-  import { formatDate, openStreams } from "@/lib/streams";
+  import { formatDate, openStreams, schedule } from "@/lib/streams";
 
   const bar = document.querySelector<HTMLElement>("[data-sticky-bar]")!;
 
@@ -49,7 +49,7 @@ const minPrice = Math.min(...getPlans().map((p) => p.price));
     const next = openStreams(streams)[0];
     const el = bar.querySelector<HTMLElement>("[data-next-start]")!;
     if (!next) return;
-    el.textContent = `старт ${formatDate(next.start_date)}`;
+    el.textContent = `${formatDate(next.start_date)}, ${schedule(next)}`;
     el.hidden = false;
   });
 </script>

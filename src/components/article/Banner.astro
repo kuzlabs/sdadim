@@ -96,13 +96,14 @@ const COURSE = "https://t.me/skilyapp_bot?start=course";
 
 <script>
   import { loadStreams, nextOpenStream } from "@/lib/course-data";
+  import { formatDate, schedule } from "@/lib/streams";
 
   const banners = document.querySelectorAll<HTMLElement>("[data-stream-banner]");
   if (banners.length)
     loadStreams().then((list) => {
       const s = nextOpenStream(list);
       if (!s) return;
-      const date = new Date(s.start_date + "T00:00:00").toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+      const date = `${formatDate(s.start_date)}, ${schedule(s)}`;
       banners.forEach((b) => {
         b.querySelectorAll("[data-start-date]").forEach((el) => (el.textContent = date));
         b.querySelector<HTMLElement>("[data-start]")!.hidden = false;

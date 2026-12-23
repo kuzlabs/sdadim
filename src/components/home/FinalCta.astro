@@ -17,8 +17,9 @@ import { ASK_LINK } from "@/lib/home-links";
       <div data-stream hidden class="mb-5">
         <div class="flex items-baseline justify-between gap-4 text-sm">
           <span class="text-white/60"><span data-stream-date class="font-medium text-white"></span> · <span data-stream-days></span></span>
-          <span data-stream-size class="tabular-nums text-white/60"></span>
+          <span data-stream-size class="shrink-0 tabular-nums text-white/60"></span>
         </div>
+        <p data-stream-schedule class="mt-1 text-sm text-white/60"></p>
       </div>
       <div class="flex flex-col gap-2.5 sm:flex-row">
         <a href="#pricing" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#ffffff] px-5 py-3 text-[15px] font-semibold text-[#0f172a] transition-colors hover:bg-[#e2e8f0]">
@@ -39,7 +40,7 @@ import { ASK_LINK } from "@/lib/home-links";
 
 <script>
   import { loadStreams } from "@/lib/course-data";
-  import { formatDate, openStreams } from "@/lib/streams";
+  import { openStreams, schedule, seats, startLine } from "@/lib/streams";
   import { plural } from "@/lib/widget-fx";
 
   loadStreams().then((streams) => {
@@ -49,9 +50,10 @@ import { ASK_LINK } from "@/lib/home-links";
     const $ = (s: string) => box.querySelector<HTMLElement>(s)!;
     const days = Math.max(0, Math.ceil((new Date(`${next.start_date}T00:00:00`).getTime() - Date.now()) / 864e5));
 
-    $("[data-stream-date]").textContent = `Старт ${formatDate(next.start_date)}`;
+    $("[data-stream-date]").textContent = startLine(next);
     $("[data-stream-days]").textContent = days ? `через ${days} ${plural(days, "день", "дня", "дней")}` : "сегодня";
-    $("[data-stream-size]").textContent = `группа до ${next.spots_total} человек`;
+    $("[data-stream-schedule]").textContent = `${schedule(next)} по Мадриду`;
+    $("[data-stream-size]").textContent = seats(next);
     box.hidden = false;
   });
 </script>
