@@ -1,9 +1,10 @@
 ---
-/** Цена: отдельная покупка навсегда или в составе Premium от 3 месяцев. Касса — в Skilyapp, здесь только ссылки. */
+/** Цена: отдельная покупка навсегда (касса — в Skilyapp) или в подарок к онлайн-курсу. В Premium Skilyapp учебник не входит. */
 import { ArrowRight, Check } from "@lucide/astro";
 import SectionHead from "@/components/home/SectionHead.astro";
 import { fineEur, getFine, pointsWord } from "@/lib/fines";
-import { BOOK_FACTS, BOOK_PREMIUM, BOOK_PRICE, buyUrl } from "@/lib/uchebnik";
+import { getPlans } from "@/lib/plans";
+import { BOOK_FACTS, BOOK_PRICE, buyUrl } from "@/lib/uchebnik";
 
 const own = [
   "Все 10 тем — сразу и навсегда",
@@ -11,7 +12,8 @@ const own = [
   "Телефон, компьютер и печать A4",
   `Правила с ${BOOK_FACTS.rulesDate} и все будущие обновления`,
 ];
-const premium = ["Учебник — пока действует подписка", "Все вопросы DGT с переводом и пробный экзамен", "Курс по темам и ИИ-наставник", "Дуэли и банк ошибок"];
+// Самый доступный тариф курса: состав — из plans.ts, цена обновляется из Supabase, как на главной
+const course = getPlans().reduce((a, b) => (b.price < a.price ? b : a));
 // Цена незнания правил: суммы и баллы — из общей таблицы штрафов
 const fines = await Promise.all(
   [
@@ -35,25 +37,24 @@ const fines = await Promise.all(
         <p class="relative inline-flex w-fit rounded-full bg-[#2563eb] px-2.5 py-0.5 text-xs font-semibold">Навсегда</p>
         <p class="relative mt-4 text-lg font-semibold">Учебник теории DGT</p>
         <p class="relative mt-2 flex items-baseline gap-2"><span class="text-5xl font-semibold tracking-tight tabular-nums">{BOOK_PRICE} €</span><span class="text-sm text-[rgba(255,255,255,0.6)]">один раз</span></p>
-        <ul class="relative mt-6 space-y-2.5 text-[15px] text-[rgba(255,255,255,0.85)]">
+        <ul class="relative mb-8 mt-6 space-y-2.5 text-[15px] text-[rgba(255,255,255,0.85)]">
           {own.map((x) => <li class="flex gap-2.5"><Check class="mt-0.5 h-4 w-4 shrink-0 text-[#60a5fa]" />{x}</li>)}
         </ul>
-        <a href={buyUrl("price")} class="relative mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-[#ffffff] px-5 py-3.5 text-[15px] font-semibold text-[#0f172a] transition-colors hover:bg-[#e2e8f0]">
+        <a href={buyUrl("price")} class="relative mt-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#ffffff] px-5 py-3.5 text-[15px] font-semibold text-[#0f172a] transition-colors hover:bg-[#e2e8f0]">
           Купить учебник <ArrowRight class="h-4 w-4" />
         </a>
       </div>
 
       <div class="flex flex-col rounded-3xl border border-slate-200 bg-white p-7 sm:p-8">
-        <p class="inline-flex w-fit rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">Skilyapp Premium</p>
-        <p class="mt-4 text-lg font-semibold text-slate-900">Учебник + весь тренажёр</p>
-        <p class="mt-2 flex items-baseline gap-2"><span class="text-5xl font-semibold tracking-tight tabular-nums text-slate-900">{BOOK_PREMIUM.price}</span><span class="text-sm text-slate-500">за {BOOK_PREMIUM.period}</span></p>
-        <ul class="mt-6 space-y-2.5 text-[15px] text-slate-600">
-          {premium.map((x) => <li class="flex gap-2.5"><Check class="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />{x}</li>)}
+        <p class="inline-flex w-fit rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">Учебник в подарок</p>
+        <p class="mt-4 text-lg font-semibold text-slate-900">Онлайн-курс с преподавателем</p>
+        <p class="mt-2 flex items-baseline gap-2"><span class="text-5xl font-semibold tracking-tight tabular-nums text-slate-900">от <span data-course-price>{course.price}</span> €</span></p>
+        <ul class="mb-8 mt-6 space-y-2.5 text-[15px] text-slate-600">
+          {course.features.filter((f) => f.included).map((f) => <li class="flex gap-2.5"><Check class="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />{f.text}</li>)}
         </ul>
-        <a href={buyUrl("premium")} class="mt-8 inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-5 py-3.5 text-[15px] font-semibold text-slate-900 transition-colors hover:bg-slate-50">
-          Выбрать Premium <ArrowRight class="h-4 w-4" />
+        <a href="/#pricing" class="mt-auto inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-5 py-3.5 text-[15px] font-semibold text-slate-900 transition-colors hover:bg-slate-50">
+          Выбрать курс <ArrowRight class="h-4 w-4" />
         </a>
-        <p class="mt-3 text-center text-xs text-slate-500">Учебник входит в Premium от 3 месяцев</p>
       </div>
     </div>
 
@@ -76,7 +77,15 @@ const fines = await Promise.all(
         }
       </ul>
     </div>
-
-    <p class="mt-6 text-sm text-slate-600">Учитесь в группе «Сдадим»? Учебник для вас бесплатный. <a href="/#pricing" class="font-medium text-blue-600 hover:underline">Групповые курсы →</a></p>
   </div>
 </section>
+
+<script>
+  import { loadPlanPrices } from "@/lib/course-data";
+  import { getPlans } from "@/lib/plans";
+
+  loadPlanPrices().then((prices) => {
+    const el = document.querySelector("[data-course-price]");
+    if (prices && el) el.textContent = String(Math.min(...getPlans(prices).map((p) => p.price)));
+  });
+</script>

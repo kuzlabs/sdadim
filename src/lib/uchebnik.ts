@@ -6,7 +6,7 @@
  * Без сети — снимок src/data/uchebnik-toc.json. Новый раздел в базе → появится на лендинге со следующей сборкой.
  */
 import snapshot from "@/data/uchebnik-toc.json";
-import { SKILY_PREMIUM_PLANS, skilyUrl } from "@/lib/skily";
+import { skilyUrl } from "@/lib/skily";
 
 export interface TocSection {
   tema: number;
@@ -30,8 +30,6 @@ export interface Topic {
 
 /** Цена отдельной покупки — как в магазине Skilyapp (BOOK_PRICE_EUR в src/features/book/BookShopCard.tsx). */
 export const BOOK_PRICE = 39;
-/** Самый короткий Premium, в который входит учебник (has_book_access: премиум от 3 месяцев). */
-export const BOOK_PREMIUM = SKILY_PREMIUM_PLANS.find((p) => p.id === "3m")!;
 
 const KNIGA = "https://skilyapp.com/kniga";
 /** Магазин Skilyapp поверх оглавления учебника: вкладка «Премиум» с карточкой «Учебник». */
@@ -113,10 +111,10 @@ export const UCHEBNIK_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Как купить и чем оплатить?",
-    a: "Покупка — в Skilyapp, там же будет ваш учебник: нужен аккаунт (вход через Telegram, Google или почту). Сейчас доступна оплата криптовалютой, оплату картой подключаем.",
+    a: "Покупка — в Skilyapp, там же будет ваш учебник: нужен аккаунт (вход через Telegram, Google или почту). Оплатить можно картой или криптовалютой.",
   },
   {
-    q: "Я учусь в группе «Сдадим». Мне нужно покупать?",
-    a: "Нет. Ученикам групповых курсов учебник открываем бесплатно.",
+    q: "Я учусь на онлайн-курсе «Сдадим». Мне нужно покупать?",
+    a: "Нет. Учебник входит в любой наш онлайн-курс: и в группе, и индивидуально.",
   },
 ];
