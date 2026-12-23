@@ -87,6 +87,8 @@ Frontmatter — единственный источник: страница, к�
 Всё, что видит Google (темы и страницы слов), видит и скрапер — закрыть это нельзя, можно сделать дорогим и доказуемым.
 - **Край Vercel** (дашборд → sdadim → Firewall → Rules → Bot Protection: **Challenge**) — скрипты без браузера (curl/python, даже с UA Chrome)
   получают JS-проверку, проверенные боты (Google, Yandex, ChatGPT, Claude, Perplexity) проходят. Пропуск — превью Telegram/VK/WhatsApp по их ASN.
+  Правило «Пропуск: поисковики» — robots.txt, sitemap, rss, llms и Googlebot из AS15169: без него Google не получал robots.txt и sitemap
+  (декабрь 2026, «Проблемы с хостом» в GSC). На Hobby лимит 3 правила — новые пропуски дописывать в существующие (`vercel firewall rules`).
 - **Данные игр** — не чистый JSON, а `/ispanskij-dlya-dgt/slovar.bin`: gzip + XOR ключом, новым на каждую сборку
   (`__WORDS_KEY__` в `astro.config.mjs`, клиент — `src/components/words/data.ts`). Это обфускация, не шифр. `words.json` не возвращать.
 - **Водяной знак** — `src/lib/watermark.ts`: в русских полях слов неразрывные пробелы после коротких слов по секретному рисунку.

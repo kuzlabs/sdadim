@@ -12,16 +12,19 @@ import DualCourseCta from "@/components/landing/DualCourseCta.astro";
 import { ArrowRight, Check, CircleHelp, ClipboardCheck, Flag, Info, Lightbulb, Radar, Target, Volume2 } from "@lucide/astro";
 import { COURSE, getPlans } from "@/lib/plans";
 import { ASK_LINK } from "@/lib/home-links";
-import { BASE, PAGE_WORDS, WORDS, cap, plural, qImg, qSrcset, rank, related, setUrl, showcase, wordImg, wordQuestions, wordSet, wordUrl, type Word } from "@/lib/words";
+import { BASE, PAGE_WORDS, WORDS, cap, hasPage, plural, qImg, qSrcset, rank, related, setUrl, showcase, wordImg, wordQuestions, wordSet, wordUrl, type Word } from "@/lib/words";
 import { findIn, similar } from "@/components/words/engine";
 import { wordSeo } from "@/lib/seo";
 
+// Слово без своей страницы (после words:sync пропали вопросы и пример) — редирект на тему,
+// а не 404: страница могла попасть в индекс Google. Слова, которых нет совсем, отдают 404.
 export function getStaticPaths() {
-  return PAGE_WORDS.map((w) => ({ params: { id: w.id }, props: { w } }));
+  return WORDS.map((w) => ({ params: { id: w.id }, props: { w } }));
 }
 
 const { w } = Astro.props as { w: Word };
 const set = wordSet(w);
+if (!hasPage(w)) return Astro.redirect(setUrl(set), 301);
 const near = related(w);
 const at = PAGE_WORDS.indexOf(w);
 const prev = PAGE_WORDS[at - 1];
