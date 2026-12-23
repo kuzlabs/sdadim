@@ -5,12 +5,20 @@ export const COURSE = { lessons: 10, hours: 2, weeks: 5, group: 8 };
 
 const LIVE = `${COURSE.lessons} живых уроков по ${COURSE.hours} часа`;
 const HOMEWORK = "Тест и домашнее задание после каждого урока";
-const BOOK = "Учебник теории DGT (39 €) — в подарок";
+const BOOK = "Учебник теории DGT (39 €) — в подарок и навсегда";
 const CHAT = "Закрытый чат в Telegram с преподавателем";
 
-/** Доступ к Skilyapp и записям — одно правило для всех тарифов (то же в оферте, data/legal.ts) */
-const access = (afterMonths: number | "exam") =>
-  `Платформа Skilyapp и записи: ${afterMonths === "exam" ? "до сдачи экзамена (до 12 мес)" : `весь курс + ${afterMonths} мес после него`}`;
+/**
+ * Срок Skilyapp Premium и записей уроков по тарифам, месяцев с первого урока. Единственное место на сайте:
+ * отсюда тарифы, FAQ, лендинги и условия. Выдаёт доступ SkilyApp — сроки там должны совпадать.
+ */
+export const ACCESS_MONTHS = { theory: 3, pro: 6, vip: 12, mini_group: 12, individual: 12 };
+
+export const accessTerm = (id: keyof typeof ACCESS_MONTHS) => {
+  const n = ACCESS_MONTHS[id];
+  return n === 12 ? "1 год" : `${n} ${n < 5 ? "месяца" : "месяцев"}`;
+};
+const access = (id: keyof typeof ACCESS_MONTHS) => `Полный доступ к Skilyapp Premium и записям уроков — ${accessTerm(id)}`;
 
 export interface Plan {
   id: string;
@@ -41,7 +49,7 @@ const BASE_PLANS: Plan[] = [
       { text: `${LIVE}, 2 раза в неделю`, included: true },
       { text: HOMEWORK, included: true },
       { text: BOOK, included: true },
-      { text: access(2), included: true },
+      { text: access("theory"), included: true },
       { text: CHAT, included: true },
       { text: "Пошаговые инструкции по сбору документов", included: false },
       { text: "Полное ведение и запись на экзамен (помощь)", included: false },
@@ -62,7 +70,7 @@ const BASE_PLANS: Plan[] = [
       { text: `${LIVE}, 2 раза в неделю`, included: true },
       { text: HOMEWORK, included: true },
       { text: BOOK, included: true },
-      { text: access(4), included: true },
+      { text: access("pro"), included: true },
       { text: `${CHAT} и кураторами`, included: true },
       { text: "Испанский для водителей (курс в приложении)", included: true },
       { text: "Пошаговые инструкции по сбору документов", included: true },
@@ -84,7 +92,7 @@ const BASE_PLANS: Plan[] = [
       { text: `${LIVE}, 2 раза в неделю`, included: true },
       { text: HOMEWORK, included: true },
       { text: BOOK, included: true },
-      { text: access("exam"), included: true },
+      { text: access("vip"), included: true },
       { text: CHAT, included: true },
       { text: "VIP-чат: личная поддержка", included: true },
       { text: "Испанский для водителей (курс в приложении)", included: true },
@@ -149,7 +157,7 @@ export const INDIVIDUAL_PLANS: IndividualPlan[] = [
       HOMEWORK,
       BOOK,
       CHAT,
-      access(4),
+      access("mini_group"),
       "Испанский для водителей (курс в приложении)",
       "Пошаговые инструкции по сбору документов",
     ],
@@ -169,7 +177,7 @@ export const INDIVIDUAL_PLANS: IndividualPlan[] = [
       HOMEWORK,
       BOOK,
       CHAT,
-      access("exam"),
+      access("individual"),
       "Испанский для водителей (курс в приложении)",
       "Индивидуальный разбор ваших документов",
       "Полное ведение и запись на экзамен",

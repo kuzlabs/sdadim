@@ -1,5 +1,5 @@
 /** Тексты правовых документов: /legal/<tab> */
-import { COURSE } from "@/lib/plans";
+import { accessTerm, COURSE } from "@/lib/plans";
 import type { LegalTab } from "@/lib/seo";
 
 export const CONTENT: Record<LegalTab, { title: string; updated: string; sections: { title: string; body: string }[] }> = {
@@ -83,7 +83,7 @@ export const CONTENT: Record<LegalTab, { title: string; updated: string; section
     sections: [
       {
         title: "Доступ к материалам",
-        body: "После оплаты курса вы получаете доступ к материалам, записям занятий и платформе Skilyapp на срок, указанный в вашем тарифе: на время курса и ещё 2 или 4 месяца после него, в тарифе VIP и индивидуальном формате — до сдачи экзамена, но не дольше 12 месяцев. По истечении срока доступ к платформе и записям прекращается.",
+        body: `После оплаты курса вы получаете доступ к материалам, записям занятий и подписке Skilyapp Premium на срок вашего тарифа, считая с первого урока: «Теория» — ${accessTerm("theory")}, «С сопровождением» — ${accessTerm("pro")}, VIP и индивидуальные форматы — ${accessTerm("vip")}. По истечении срока доступ к подписке и записям прекращается, а учебник теории DGT остаётся у вас навсегда. Если курс оплачен до 24 декабря 2026 года и условия на день оплаты давали более долгий срок, действует он.`,
       },
       {
         title: "Продление доступа",

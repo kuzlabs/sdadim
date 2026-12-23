@@ -4,7 +4,7 @@
  */
 import { T, YEAR } from "@/lib/facts";
 import { MARKET, eur } from "@/lib/license-costs";
-import { COURSE, getPlans } from "@/lib/plans";
+import { accessTerm, COURSE, getPlans } from "@/lib/plans";
 
 export type LandingKind = "city" | "scenario";
 
@@ -653,7 +653,7 @@ export const LANDING_PAGES: LandingPageData[] = [
       },
       {
         q: "Что если я пропущу живой эфир из-за работы?",
-        a: "Запись урока появляется в личном кабинете в течение суток. Записи доступны весь курс и ещё 2 месяца в тарифе «Теория», 4 месяца — «С сопровождением», а в VIP — до сдачи экзамена (до 12 месяцев).",
+        a: `Запись урока появляется в личном кабинете в течение суток. Записи открыты с первого урока: ${accessTerm("theory")} в тарифе «Теория», ${accessTerm("pro")} — «С сопровождением», ${accessTerm("vip")} — VIP.`,
       },
       {
         q: "Действителен ли ваш курс в любой провинции Испании?",
@@ -960,7 +960,7 @@ export const LANDING_PAGES: LandingPageData[] = [
       },
       {
         q: "А если я начну сам, но пойму, что нужен преподаватель?",
-        a: "Вы в любой момент можете присоединиться к ближайшему живому потоку «Сдадим» — в каждый живой тариф подписка Skilyapp уже включена: на весь курс и минимум 2 месяца после него.",
+        a: "Вы в любой момент можете присоединиться к ближайшему живому потоку «Сдадим» — в каждый живой тариф подписка Skilyapp Premium уже включена: от 3 до 12 месяцев, смотря какой тариф.",
       },
     ],
     relatedSlugs: ["teoriya-dgt-bez-avtoshkoly", "teoreticheskiy-ekzamen-dgt", "slovar-dgt"],
