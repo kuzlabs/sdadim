@@ -12,7 +12,6 @@ interface Props {
 }
 
 const { topics } = Astro.props;
-const sections = topics.reduce((n, t) => n + t.sections.length, 0);
 const first = topics[0].sections[0];
 
 const points = [
@@ -23,7 +22,7 @@ const points = [
 const facts = [
   { value: BOOK_FACTS.questions, label: "настоящих вопросов DGT" },
   { value: BOOK_FACTS.exercises, label: "интерактивных заданий" },
-  { value: plural(sections, "раздел", "раздела", "разделов"), label: `все ${topics.length} тем экзамена` },
+  { value: plural(topics.length, "тема", "темы", "тем"), label: "весь экзамен DGT" },
 ];
 ---
 
@@ -38,10 +37,10 @@ const facts = [
         Правила с {BOOK_FACTS.rulesDate} уже внутри
       </p>
       <h1 class="text-[2.35rem] font-semibold leading-[1.05] tracking-[-0.03em] text-slate-900 sm:text-6xl lg:text-[3.1rem] text-balance">
-        <span class="block text-slate-400">{BOOK_FACTS.pages} страниц правил DGT.</span> Один интерактивный учебник на&nbsp;русском.
+        Вся теория DGT в&nbsp;одном интерактивном учебнике. <span class="block text-slate-400">Коротко и&nbsp;по-русски.</span>
       </h1>
       <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 text-pretty">
-        Мы разобрали законы и вопросы экзамена и оставили то, что нужно, чтобы сдать теорию.
+        Мы перечитали {BOOK_FACTS.pages} страниц правил за вас и оставили только то, что нужно на экзамене.
       </p>
       <ul class="mt-5 max-w-xl space-y-2.5 text-[17px] leading-snug text-slate-800">
         {points.map((x) => <li class="flex gap-3"><Check class="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />{x}</li>)}
