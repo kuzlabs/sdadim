@@ -1,5 +1,9 @@
 ---
-import { ArrowRight, MessageCircle } from "@lucide/astro";
+/**
+ * Первый экран в стиле карусели и постеров (scripts/render-carousel.mjs): синий градиент, жёлтый акцент,
+ * плитки-картинки в строке заголовка, дорога внизу. Цвета фирменные, одинаковые в обеих темах, — поэтому hex, а не палитра.
+ */
+import { ArrowRight, CarFront, MessageCircle } from "@lucide/astro";
 import { ASK_LINK } from "@/lib/home-links";
 import { HERO_FACTS } from "@/data/home/content";
 import { COURSE } from "@/lib/plans";
@@ -7,24 +11,45 @@ import HeroBadge from "./HeroBadge.astro";
 import CourseChecklist from "./CourseChecklist.astro";
 ---
 
-<section id="hero" class="relative overflow-hidden">
-  <div aria-hidden="true" class="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_70%_40%,#000_20%,transparent_75%)]"></div>
-  <div aria-hidden="true" class="pointer-events-none absolute -top-16 right-[-10%] h-[520px] w-[620px] rounded-full bg-blue-100/60 blur-3xl"></div>
-
-  <div class="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-4 pb-20 pt-10 sm:px-6 md:pt-16 lg:grid-cols-[1.3fr_1fr] lg:gap-16 lg:pb-28 lg:pt-20">
+<section
+  id="hero"
+  class="relative overflow-hidden bg-[radial-gradient(900px_700px_at_8%_0%,#3b82f6_0%,transparent_62%),linear-gradient(150deg,#2563eb_0%,#1d4ed8_55%,#1e3a8a_100%)] text-[#fff]"
+>
+  <div class="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 pb-28 pt-10 sm:px-6 md:pt-14 lg:grid-cols-[1.4fr_1fr] lg:gap-14 lg:pb-32 lg:pt-16">
     <div>
       <!-- Место под плашку потока занято заранее — без сдвига вёрстки, когда придут данные -->
       <div class="mb-7 min-h-[32px]"><HeroBadge /></div>
-      <h1 class="text-[2.1rem] font-semibold leading-[1.05] tracking-[-0.03em] text-slate-900 sm:text-5xl lg:text-[2.5rem] xl:text-[3.25rem] text-balance">
-        Не зубрите ПДД Испании.<br class="hidden sm:block" /> <span class="whitespace-nowrap text-slate-400">Понимайте дорогу.</span>
+      <h1 class="text-[2.35rem] font-extrabold leading-[1.12] tracking-[-0.035em] sm:text-[2.9rem] lg:text-[2.4rem] xl:text-[3rem]">
+        <span class="sm:whitespace-nowrap">
+          <span class="whitespace-nowrap">В Испании <span aria-hidden="true" class="hero-tile -rotate-6 bg-[#fbbf24] text-[#1e3a8a]"><CarFront class="h-[.72em] w-[.72em]" stroke-width={2.4} /></span></span>{" "}
+          <span class="whitespace-nowrap">свои правила.</span>
+        </span>
+        <span class="block text-[#fde68a] sm:whitespace-nowrap">
+          <span class="whitespace-nowrap">Разберём их <span aria-hidden="true" class="hero-tile hero-licence rotate-[5deg]">
+            <!-- Испанские права: розовая карточка, флаг ЕС с буквой E, фото, строки -->
+            <svg viewBox="0 0 86 56">
+              <rect width="86" height="56" rx="8" fill="#fbcfe0"></rect>
+              <rect x="6" y="6" width="16" height="12" rx="2.5" fill="#1d4ed8"></rect>
+              <path d="M16.6 9h-5v6.2h5M11.6 12h4" fill="none" stroke="#fde68a" stroke-width="1.6"></path>
+              <rect x="28" y="8.5" width="46" height="6" rx="3" fill="#9d2458"></rect>
+              <rect x="6" y="23" width="24" height="27" rx="4" fill="#fff"></rect>
+              <circle cx="18" cy="33" r="5" fill="#1e3a8a"></circle>
+              <path d="M8.5 50a9.5 8.5 0 0 1 19 0z" fill="#1e3a8a"></path>
+              <rect x="37" y="25" width="40" height="4.5" rx="2.25" fill="#c65b87"></rect>
+              <rect x="37" y="34" width="32" height="4.5" rx="2.25" fill="#c65b87"></rect>
+              <rect x="37" y="43" width="22" height="4.5" rx="2.25" fill="#c65b87"></rect>
+            </svg>
+          </span></span>{" "}
+          <span class="whitespace-nowrap">на русском.</span>
+        </span>
       </h1>
-      <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 text-pretty">
-        Авторский курс теории DGT на русском: {COURSE.lessons} уроков с преподавателем. Объясняем логику каждого правила и каждый испанский термин из вопросов экзамена.
+      <p class="mt-6 max-w-xl text-lg font-medium leading-relaxed text-[#dbeafe] text-pretty">
+        Авторский курс теории DGT: {COURSE.lessons} уроков с преподавателем. Объясняем испанские термины, логику правил и ловушки экзамена — и тем, кто давно водит, и тем, кто начинает с нуля.
       </p>
-      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
         <a
           href="#pricing"
-          class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-base font-semibold text-white shadow-[0_1px_0_rgba(255,255,255,0.2)_inset,0_8px_20px_-8px_rgba(37,99,235,0.6)] transition-colors hover:bg-blue-700"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#fde68a] px-6 py-3.5 text-base font-bold text-[#1e3a8a] shadow-[0_12px_28px_-10px_rgba(15,23,42,0.6)] transition-colors hover:bg-[#fcd34d]"
         >
           Выбрать тариф <ArrowRight class="h-4 w-4" />
         </a>
@@ -32,17 +57,17 @@ import CourseChecklist from "./CourseChecklist.astro";
           href={ASK_LINK}
           target="_blank"
           rel="noreferrer"
-          class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-base font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
+          class="inline-flex items-center justify-center gap-2 rounded-xl border border-[#fff]/40 px-6 py-3.5 text-base font-semibold transition-colors hover:bg-[#fff]/10"
         >
-          <MessageCircle class="h-4 w-4 text-blue-600" /> Задать вопрос
+          <MessageCircle class="h-4 w-4" /> Задать вопрос
         </a>
       </div>
-      <dl class="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-slate-200 pt-7 sm:gap-6">
+      <dl class="mt-10 grid max-w-lg grid-cols-3 gap-4 sm:gap-6">
         {
           HERO_FACTS.map((f) => (
             <div>
-              <dt class="whitespace-nowrap text-lg font-semibold tracking-tight text-slate-900 tabular-nums sm:text-2xl">{f.value}</dt>
-              <dd class="mt-1 text-[13px] leading-snug text-slate-500 sm:text-sm">{f.label}</dd>
+              <dt class="whitespace-nowrap text-lg font-semibold tracking-tight tabular-nums sm:text-2xl">{f.value}</dt>
+              <dd class="mt-1 text-[13px] leading-snug text-[#dbeafe] sm:text-sm">{f.label}</dd>
             </div>
           ))
         }
@@ -51,4 +76,42 @@ import CourseChecklist from "./CourseChecklist.astro";
     <!-- Квиз по центру левой колонки: даже с результатом (расчёт свёрнут) он ниже неё, вёрстка не прыгает -->
     <CourseChecklist />
   </div>
+
+  <!-- Дорога, как внизу слайдов карусели -->
+  <div aria-hidden="true" class="absolute inset-x-0 bottom-9 border-t-4 border-dashed border-[#fff]/35">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <span class="hero-car -mt-6 grid h-11 w-12 place-items-center rounded-2xl bg-[#fbbf24] text-[#1e3a8a] shadow-lg"><CarFront class="h-7 w-7" stroke-width={2.4} /></span>
+    </div>
+  </div>
 </section>
+
+<style>
+  .hero-tile {
+    display: inline-grid;
+    place-items: center;
+    width: 1.12em;
+    height: 1.02em;
+    vertical-align: -0.17em;
+    border-radius: 0.28em;
+    box-shadow: 0 0.12em 0.35em rgb(15 23 42 / 0.32);
+  }
+  .hero-licence {
+    width: 1.5em;
+    height: auto;
+    border-radius: 0.14em;
+  }
+  .hero-licence svg {
+    display: block;
+    width: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-car {
+      animation: hero-drive 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    @keyframes hero-drive {
+      from {
+        transform: translateX(-140px);
+      }
+    }
+  }
+</style>
