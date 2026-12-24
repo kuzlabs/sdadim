@@ -15,7 +15,7 @@ interface Props {
   index?: string;
   showSelfLink?: boolean;
 }
-const { index = "07", showSelfLink = true } = Astro.props;
+const { index = "06", showSelfLink = true } = Astro.props;
 
 const plans = getPlans();
 const minPrice = Math.min(...plans.map((p) => p.price));

@@ -1,7 +1,10 @@
 ---
-/** Программа интенсива: 10 уроков по порядку. Данные — PROGRAM в content.ts */
+/** Программа интенсива по порядку: первые VISIBLE уроков, остальные — по кнопке. Данные — PROGRAM в content.ts */
+import { ChevronDown } from "@lucide/astro";
 import { PROGRAM } from "@/data/home/content";
 import SectionHead from "./SectionHead.astro";
+
+const VISIBLE = 4;
 
 ---
 
@@ -16,7 +19,7 @@ import SectionHead from "./SectionHead.astro";
     <ol class="grid gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 md:grid-cols-2">
       {
         PROGRAM.map((l, i) => (
-          <li class="flex gap-4 bg-white p-5 sm:gap-5 sm:p-6">
+          <li hidden={i >= VISIBLE} tabindex="-1" class="flex gap-4 outline-none [&[hidden]]:hidden bg-white p-5 sm:gap-5 sm:p-6">
             <span class="w-9 shrink-0 text-2xl font-semibold tabular-nums tracking-tight text-blue-600">{i + 1}</span>
             <div class="min-w-0">
               <h3 class="text-[17px] font-semibold leading-snug text-slate-900">{l.title}</h3>
@@ -27,5 +30,22 @@ import SectionHead from "./SectionHead.astro";
         ))
       }
     </ol>
+    <button
+      type="button"
+      data-program-more
+      class="mx-auto mt-6 flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-[15px] font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
+    >
+      Все {PROGRAM.length} уроков <ChevronDown class="h-4 w-4 text-blue-600" />
+    </button>
   </div>
 </section>
+
+<script>
+  const more = document.querySelector<HTMLButtonElement>("[data-program-more]");
+  more?.addEventListener("click", () => {
+    const rest = document.querySelectorAll<HTMLElement>("#program li[hidden]");
+    rest.forEach((li) => (li.hidden = false));
+    more.remove();
+    rest[0]?.focus({ preventScroll: true });
+  });
+</script>
