@@ -1,0 +1,12 @@
+---
+/** Пункт тарифа. Название учебника — ссылка на образец раздела: что за подарок, видно сразу, а тарифы остаются в своей вкладке. */
+import { BOOK_NAME } from "@/lib/plans";
+
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+const isBook = text.startsWith(BOOK_NAME);
+---
+
+<span>{isBook ? <><a href="/uchebnik-dgt#obrazec" target="_blank" class="underline decoration-dotted decoration-1 underline-offset-4 hover:decoration-solid">{BOOK_NAME}</a>{text.slice(BOOK_NAME.length)}</> : text}</span>

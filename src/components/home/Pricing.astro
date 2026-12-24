@@ -9,6 +9,7 @@ import { MARKET } from "@/lib/license-costs";
 import { ASK_LINK, botLink } from "@/lib/home-links";
 import { cn } from "@/lib/utils";
 import PayMethods from "./PayMethods.astro";
+import PlanFeature from "./PlanFeature.astro";
 import SectionHead from "./SectionHead.astro";
 
 interface Props {
@@ -83,7 +84,7 @@ const minPrice = Math.min(...plans.map((p) => p.price));
                   .map((f) => (
                     <li class={cn("flex gap-3 text-[15px] leading-snug", dark ? "text-white/85" : "text-slate-700")}>
                       <Check class={cn("mt-0.5 h-4 w-4 shrink-0", dark ? "text-[#60a5fa]" : "text-blue-600")} stroke-width={2.5} />
-                      {f.text}
+                      <PlanFeature text={f.text} />
                     </li>
                   ))}
               </ul>
@@ -157,7 +158,7 @@ const minPrice = Math.min(...plans.map((p) => p.price));
                   {plan.features.map((f) => (
                     <li class={cn("flex gap-3 text-[15px] leading-snug", dark ? "text-white/85" : "text-slate-700")}>
                       <Check class={cn("mt-0.5 h-4 w-4 shrink-0", dark ? "text-[#60a5fa]" : "text-blue-600")} stroke-width={2.5} />
-                      {f}
+                      <PlanFeature text={f} />
                     </li>
                   ))}
                 </ul>

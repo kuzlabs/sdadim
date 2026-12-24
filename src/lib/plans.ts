@@ -5,7 +5,8 @@ export const COURSE = { lessons: 10, hours: 2, weeks: 5, group: 8 };
 
 const LIVE = `${COURSE.lessons} живых уроков по ${COURSE.hours} часа`;
 const HOMEWORK = "Тест и домашнее задание после каждого урока";
-const BOOK = "Учебник теории DGT (39 €) — в подарок и навсегда";
+export const BOOK_NAME = "Учебник теории DGT";
+const BOOK = `${BOOK_NAME} (39 €) — в подарок и навсегда`;
 const CHAT = "Закрытый чат в Telegram с преподавателем";
 /** VIP и оба персональных формата */
 const RECORD = "Зачёт стажа до переезда — 12 баллов вместо 8 сразу: запись в консульство, справка, документы для Tráfico";
