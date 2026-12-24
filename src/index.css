@@ -149,3 +149,30 @@ html.dark img[src^="/assets/blog/"] {
   }
   .smooth-details[open]::details-content { block-size: auto; opacity: 1; }
 }
+
+/* Фирменная сцена карусели и постеров (scripts/render-carousel.mjs): первый экран и финальный баннер.
+   Цвета одинаковые в обеих темах. Плитка .brand-tile стоит в строке заголовка, размеры — от кегля. */
+.brand-scene {
+  color: #fff;
+  background:
+    radial-gradient(900px 700px at 8% 0%, #3b82f6 0%, transparent 62%),
+    linear-gradient(150deg, #2563eb 0%, #1d4ed8 55%, #1e3a8a 100%);
+}
+.brand-tile {
+  display: inline-grid;
+  place-items: center;
+  width: 1.12em;
+  height: 1.02em;
+  vertical-align: -0.17em;
+  border-radius: 0.28em;
+  box-shadow: 0 0.12em 0.35em rgb(15 23 42 / 0.32);
+}
+.brand-tile-licence {
+  width: 1.5em;
+  height: auto;
+  border-radius: 0.14em;
+}
+.brand-tile-licence svg {
+  display: block;
+  width: 100%;
+}

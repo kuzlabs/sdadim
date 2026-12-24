@@ -1,40 +1,44 @@
 ---
-/** Финальный призыв: УТП в одну строку и ближайший поток (дни до старта, размер группы) — скрипт ниже */
+/** Финальный баннер — конец истории первого экрана: машинка доехала. Ближайший поток (дни до старта, размер группы) — скрипт ниже */
 import { ArrowRight } from "@lucide/astro";
 import { ASK_LINK } from "@/lib/home-links";
+import { COURSE } from "@/lib/plans";
+import LicenceTile from "./LicenceTile.astro";
+import Road from "./Road.astro";
 ---
 
 <section class="px-4 pb-20 sm:px-6 md:pb-24">
-  <div class="relative mx-auto grid max-w-6xl items-center gap-8 overflow-hidden rounded-[2rem] bg-night p-7 sm:p-10 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
-    <div aria-hidden="true" class="pointer-events-none absolute -left-20 -top-32 h-[280px] w-[480px] rounded-full bg-blue-600/30 blur-3xl"></div>
-
-    <div class="relative">
-      <h2 class="text-2xl font-semibold tracking-tight text-white sm:text-[2rem] sm:leading-tight text-balance">Испанская теория — понятным русским языком</h2>
-      <p class="mt-3 text-white/60">Живые уроки и разбор каждого термина из вопросов DGT.</p>
-    </div>
-
-    <div class="relative">
-      <div data-stream hidden class="mb-5">
-        <div class="flex items-baseline justify-between gap-4 text-sm">
-          <span class="text-white/60"><span data-stream-date class="font-medium text-white"></span> · <span data-stream-days></span></span>
-          <span data-stream-size class="shrink-0 tabular-nums text-white/60"></span>
+  <div class="brand-scene relative mx-auto max-w-6xl overflow-clip rounded-[2rem]">
+    <div class="grid items-center gap-8 px-7 pb-28 pt-9 sm:px-10 sm:pt-11 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
+      <div>
+        <h2 class="text-[2rem] font-extrabold leading-[1.12] tracking-[-0.035em] sm:text-[2.6rem]">
+          <span class="whitespace-nowrap">До экзамена <LicenceTile /></span>
+          <span class="block text-[#fde68a]">{COURSE.lessons} уроков на русском</span>
+        </h2>
+        <div data-stream hidden class="mt-6">
+          <p class="flex flex-wrap gap-3 text-sm font-bold sm:text-[15px]">
+            <span class="-rotate-2 rounded-xl bg-[#fff] px-4 py-2 text-[#0f172a] shadow-lg"><span data-stream-date></span> · <span data-stream-days></span></span>
+            <span data-stream-size class="rotate-2 rounded-xl bg-[#fde68a] px-4 py-2 text-[#1e3a8a] shadow-lg"></span>
+          </p>
+          <p data-stream-schedule class="mt-4 text-[15px] font-medium text-[#dbeafe]"></p>
         </div>
-        <p data-stream-schedule class="mt-1 text-sm text-white/60"></p>
       </div>
-      <div class="flex flex-col gap-2.5 sm:flex-row">
-        <a href="#pricing" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#ffffff] px-5 py-3 text-[15px] font-semibold text-[#0f172a] transition-colors hover:bg-[#e2e8f0]">
+
+      <div class="flex flex-col gap-3 sm:flex-row lg:flex-col">
+        <a href="#pricing" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#fde68a] px-6 py-3.5 text-base font-bold text-[#1e3a8a] shadow-[0_12px_28px_-10px_rgba(15,23,42,0.6)] transition-colors hover:bg-[#fcd34d]">
           Выбрать тариф <ArrowRight class="h-4 w-4" />
         </a>
         <a
           href={ASK_LINK}
           target="_blank"
           rel="noreferrer"
-          class="inline-flex flex-1 items-center justify-center rounded-xl border border-white/15 px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-white/10"
+          class="inline-flex items-center justify-center rounded-xl border border-[#fff]/40 px-6 py-3.5 text-base font-semibold transition-colors hover:bg-[#fff]/10"
         >
           Задать вопрос
         </a>
       </div>
     </div>
+    <Road arrive />
   </div>
 </section>
 

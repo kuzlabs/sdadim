@@ -9,11 +9,13 @@ import { HERO_FACTS } from "@/data/home/content";
 import { COURSE } from "@/lib/plans";
 import HeroBadge from "./HeroBadge.astro";
 import CourseChecklist from "./CourseChecklist.astro";
+import LicenceTile from "./LicenceTile.astro";
+import Road from "./Road.astro";
 ---
 
 <section
   id="hero"
-  class="relative overflow-hidden bg-[radial-gradient(900px_700px_at_8%_0%,#3b82f6_0%,transparent_62%),linear-gradient(150deg,#2563eb_0%,#1d4ed8_55%,#1e3a8a_100%)] text-[#fff]"
+  class="brand-scene relative overflow-hidden"
 >
   <div class="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 pb-28 pt-10 sm:px-6 md:pt-14 lg:grid-cols-[1.4fr_1fr] lg:gap-14 lg:pb-32 lg:pt-16">
     <div>
@@ -21,25 +23,11 @@ import CourseChecklist from "./CourseChecklist.astro";
       <div class="mb-7 min-h-[32px]"><HeroBadge /></div>
       <h1 class="text-[2.35rem] font-extrabold leading-[1.12] tracking-[-0.035em] sm:text-[2.9rem] lg:text-[2.4rem] xl:text-[3rem]">
         <span class="sm:whitespace-nowrap">
-          <span class="whitespace-nowrap">В Испании <span aria-hidden="true" class="hero-tile -rotate-6 bg-[#fbbf24] text-[#1e3a8a]"><CarFront class="h-[.72em] w-[.72em]" stroke-width={2.4} /></span></span>{" "}
+          <span class="whitespace-nowrap">В Испании <span aria-hidden="true" class="brand-tile -rotate-6 bg-[#fbbf24] text-[#1e3a8a]"><CarFront class="h-[.72em] w-[.72em]" stroke-width={2.4} /></span></span>{" "}
           <span class="whitespace-nowrap">свои правила.</span>
         </span>
         <span class="block text-[#fde68a] sm:whitespace-nowrap">
-          <span class="whitespace-nowrap">Разберём их <span aria-hidden="true" class="hero-tile hero-licence rotate-[5deg]">
-            <!-- Испанские права: розовая карточка, флаг ЕС с буквой E, фото, строки -->
-            <svg viewBox="0 0 86 56">
-              <rect width="86" height="56" rx="8" fill="#fbcfe0"></rect>
-              <rect x="6" y="6" width="16" height="12" rx="2.5" fill="#1d4ed8"></rect>
-              <path d="M16.6 9h-5v6.2h5M11.6 12h4" fill="none" stroke="#fde68a" stroke-width="1.6"></path>
-              <rect x="28" y="8.5" width="46" height="6" rx="3" fill="#9d2458"></rect>
-              <rect x="6" y="23" width="24" height="27" rx="4" fill="#fff"></rect>
-              <circle cx="18" cy="33" r="5" fill="#1e3a8a"></circle>
-              <path d="M8.5 50a9.5 8.5 0 0 1 19 0z" fill="#1e3a8a"></path>
-              <rect x="37" y="25" width="40" height="4.5" rx="2.25" fill="#c65b87"></rect>
-              <rect x="37" y="34" width="32" height="4.5" rx="2.25" fill="#c65b87"></rect>
-              <rect x="37" y="43" width="22" height="4.5" rx="2.25" fill="#c65b87"></rect>
-            </svg>
-          </span></span>{" "}
+          <span class="whitespace-nowrap">Разберём их <LicenceTile /></span>{" "}
           <span class="whitespace-nowrap">на русском.</span>
         </span>
       </h1>
@@ -77,41 +65,5 @@ import CourseChecklist from "./CourseChecklist.astro";
     <CourseChecklist />
   </div>
 
-  <!-- Дорога, как внизу слайдов карусели -->
-  <div aria-hidden="true" class="absolute inset-x-0 bottom-9 border-t-4 border-dashed border-[#fff]/35">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <span class="hero-car -mt-6 grid h-11 w-12 place-items-center rounded-2xl bg-[#fbbf24] text-[#1e3a8a] shadow-lg"><CarFront class="h-7 w-7" stroke-width={2.4} /></span>
-    </div>
-  </div>
+  <Road />
 </section>
-
-<style>
-  .hero-tile {
-    display: inline-grid;
-    place-items: center;
-    width: 1.12em;
-    height: 1.02em;
-    vertical-align: -0.17em;
-    border-radius: 0.28em;
-    box-shadow: 0 0.12em 0.35em rgb(15 23 42 / 0.32);
-  }
-  .hero-licence {
-    width: 1.5em;
-    height: auto;
-    border-radius: 0.14em;
-  }
-  .hero-licence svg {
-    display: block;
-    width: 100%;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-car {
-      animation: hero-drive 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    }
-    @keyframes hero-drive {
-      from {
-        transform: translateX(-140px);
-      }
-    }
-  }
-</style>

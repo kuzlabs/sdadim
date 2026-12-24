@@ -1,0 +1,51 @@
+---
+/**
+ * Дорога с машинкой, как внизу слайдов карусели. На первом экране машинка выезжает слева;
+ * с arrive — доезжает до правого края по мере прокрутки (где браузер не умеет view() — сразу стоит в конце).
+ * Родителю с arrive нужен overflow-clip, не hidden: hidden сам становится областью прокрутки для view().
+ */
+import { CarFront } from "@lucide/astro";
+
+interface Props {
+  arrive?: boolean;
+}
+const { arrive = false } = Astro.props;
+---
+
+<div aria-hidden="true" class="absolute inset-x-0 bottom-9 border-t-4 border-dashed border-[#fff]/35">
+  <div class:list={["mx-auto max-w-6xl", arrive ? "px-7 sm:px-10" : "px-4 sm:px-6"]}>
+    <div class="track">
+      <span class:list={["-mt-6 grid h-11 w-12 place-items-center rounded-2xl bg-[#fbbf24] text-[#1e3a8a] shadow-lg", arrive ? "arrive ml-auto" : "start"]}>
+        <CarFront class="h-7 w-7" stroke-width={2.4} />
+      </span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .track {
+    container-type: inline-size;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .start {
+      animation: road-start 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    @supports (animation-timeline: view()) {
+      .arrive {
+        animation: road-arrive linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 35%;
+      }
+    }
+  }
+  @keyframes road-start {
+    from {
+      transform: translateX(-140px);
+    }
+  }
+  @keyframes road-arrive {
+    from {
+      transform: translateX(calc(3rem - 100cqw));
+    }
+  }
+</style>
