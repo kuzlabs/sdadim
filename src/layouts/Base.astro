@@ -14,8 +14,8 @@ interface Props {
 
 const { seo, lang = "ru" } = Astro.props;
 const ogImage = seo.ogImage ?? DEFAULT_OG_IMAGE;
-// Обложки статей — 1600×1000, картинка по умолчанию — 1200×630
-const [ogWidth, ogHeight] = ogImage === DEFAULT_OG_IMAGE ? [1200, 630] : [1600, 1000];
+// Обложки статей — 1600×1000, картинки ссылок og-*.jpg — 1200×630
+const [ogWidth, ogHeight] = ogImage.includes("/assets/og-") ? [1200, 630] : [1600, 1000];
 const ogTitle = seo.ogTitle ?? seo.title;
 const ogDescription = seo.ogDescription ?? seo.description;
 ---

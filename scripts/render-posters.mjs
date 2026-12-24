@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * Постеры для Instagram: пост 4:5 и сторис 9:16 → marketing/instagram.
- * И картинка ссылки на сайт (og:image) → public/assets/og-kurs.jpg: повторяет первый экран (Hero.astro), без дат — её кэшируют мессенджеры.
- * Только она:  npm run posters -- og
+ * И картинки ссылок (og:image) → public/assets/og-*.jpg: курс — повторяет первый экран (Hero.astro), учебник — планшет с его лендинга.
+ * Дат на них нет: мессенджеры кэшируют их надолго. Только они:  npm run posters -- og
  * Стиль — фирменный баннер бота (skilyapp scripts/promo): синий фон, крупный заголовок, машинка между словами, наклейки.
  * Дата старта — аргументом:  npm run posters -- "12 января"
  */
@@ -51,7 +51,23 @@ body{width:1080px;height:${height}px;position:relative;overflow:hidden;color:#ff
 
 const licence = readFileSync(join(ROOT, "src/components/home/LicenceTile.astro"), "utf8").match(/<svg[\s\S]*<\/svg>/)[0];
 
-const ogHtml = `<!doctype html><meta charset="utf-8"><style>
+const book = `<svg viewBox="0 0 24 24" fill="none" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>`;
+// uchebnik.ts тянет «@/…», Node его не импортирует — цену и вопрос из телефона берём из текста файла
+const uchebnik = readFileSync(join(ROOT, "src/lib/uchebnik.ts"), "utf8");
+const bookPrice = uchebnik.match(/BOOK_PRICE = (\d+)/)[1];
+const [, heroWord, heroId, heroRu] = uchebnik.match(/HERO_QUESTION = {\s*word: "([^"]+)",\s*id: "([^"]+)",\s*ru: "([^"]+)"/);
+const question = JSON.parse(readFileSync(join(ROOT, "src/data/word-questions.json"), "utf8"))[heroWord].find((q) => q.id === heroId);
+const razdel = `data:image/webp;base64,${readFileSync(join(ROOT, "public/assets/uchebnik/razdel-light-1040.webp")).toString("base64")}`;
+const tags = (...items) => `<div class="tags">${items.map((t) => `<span class="tag">${t}</span>`).join("")}</div>`;
+
+const OG = {
+  kurs: `<div class="text"><div class="l">В Испании <span class="tile">${car("#1e3a8a", 2.4)}</span> свои правила.</div><div class="l y">Разберём их <span class="lic">${licence}</span> на русском.</div></div>
+${tags(`Курс теории DGT: ${COURSE.lessons} уроков`, `С преподавателем, до ${COURSE.group} человек`)}`,
+  uchebnik: `<img class="tablet" src="${razdel}"><div class="phone"><p class="ql">Вопрос DGT</p><img src="${question.img.src}"><p class="qe">${question.es}</p><p class="qr">${heroRu}</p>${question.a.map((a) => `<p class="qa">${a.es}</p>`).join("")}</div><div class="text"><div class="l">Вся теория DGT</div><div class="l y"><span class="tile">${book}</span> в учебнике</div></div>
+${tags("На русском", `${bookPrice} € навсегда`)}`,
+};
+
+const ogHtml = (body) => `<!doctype html><meta charset="utf-8"><style>
 *{margin:0;box-sizing:border-box}
 body{width:1200px;height:630px;position:relative;overflow:hidden;color:#fff;font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
   background:radial-gradient(900px 700px at 8% 0%,#3b82f6 0%,transparent 62%),linear-gradient(150deg,#2563eb 0%,#1d4ed8 55%,#1e3a8a 100%)}
@@ -64,22 +80,31 @@ body{width:1200px;height:630px;position:relative;overflow:hidden;color:#fff;font
 .tags{position:absolute;left:64px;top:392px;display:flex;gap:22px}
 .tag{padding:16px 26px;border-radius:20px;background:#fff;color:#0f172a;font-size:32px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;transform:rotate(-1.5deg);box-shadow:0 14px 32px rgba(15,23,42,.28)}
 .tag:last-child{background:#fde68a;color:#1e3a8a;transform:rotate(1.5deg)}
+.tablet{position:absolute;left:756px;top:60px;width:380px;border:14px solid #0f172a;border-radius:40px;transform:rotate(-3deg);box-shadow:0 30px 70px rgba(15,23,42,.45)}
+.phone{position:absolute;left:930px;top:150px;width:232px;height:460px;background:#fff;color:#0f172a;border:9px solid #0f172a;border-radius:36px;overflow:hidden;box-shadow:0 26px 60px rgba(15,23,42,.5)}
+.phone img{display:block;width:100%}.phone p{margin:0 14px}
+.phone .ql{margin:16px 14px 10px;font-size:13px;font-weight:700;color:#2563eb}.phone .qe{margin-top:12px;font-size:15.5px;line-height:1.22;font-weight:800;letter-spacing:-.015em}
+.phone .qr{margin-top:6px;font-size:12.5px;line-height:1.3;color:#64748b}.phone .qa{margin-top:8px;padding:9px 12px;border-radius:10px;background:#f1f5f9;font-size:14px;font-weight:600}.phone .qr+.qa{margin-top:12px}
 .road{position:absolute;left:0;right:0;bottom:64px;border-top:6px dashed rgba(255,255,255,.4)}
 .me{position:absolute;left:64px;bottom:30px;width:84px;height:74px;border-radius:22px;background:#fbbf24;display:grid;place-items:center;box-shadow:0 10px 24px rgba(15,23,42,.3)}.me svg{width:54px}
 </style><div class="brand"><img src="${logo}">sdadim.eu</div>
-<div class="text"><div class="l">В Испании <span class="tile">${car("#1e3a8a", 2.4)}</span> свои правила.</div><div class="l y">Разберём их <span class="lic">${licence}</span> на русском.</div></div>
-<div class="tags"><span class="tag">Курс теории DGT: ${COURSE.lessons} уроков</span><span class="tag">С преподавателем, до ${COURSE.group} человек</span></div>
-<div class="road"></div><div class="me">${car("#1e3a8a", 2.4)}</div>`;
+<div class="road"></div>${body}<div class="me">${car("#1e3a8a", 2.4)}</div>`;
 
 mkdirSync(OUT, { recursive: true });
 const browser = await puppeteer.launch({ headless: "new", channel: "chrome" });
 const page = await browser.newPage();
 
 await page.setViewport({ width: 1200, height: 630 });
-await page.setContent(ogHtml, { waitUntil: "load" });
-const ogOver = await page.evaluate(() => [...document.querySelectorAll(".text,.tags")].some((e) => e.getBoundingClientRect().right > 1160));
-await page.screenshot({ path: join(ROOT, "public/assets/og-kurs.jpg"), type: "jpeg", quality: 90 });
-console.log(ogOver ? "⚠️ не помещается" : "✓", "og-kurs.jpg");
+for (const [name, body] of Object.entries(OG)) {
+  await page.setContent(ogHtml(body), { waitUntil: "load" });
+  if (await page.evaluate(() => [...document.images].some((i) => !i.naturalWidth))) throw new Error(`og-${name}: картинка не загрузилась`);
+  const over = await page.evaluate(() => {
+    const limit = document.querySelector(".tablet") ? 720 : 1160;
+    return [...document.querySelectorAll(".text,.tags")].some((e) => e.getBoundingClientRect().right > limit);
+  });
+  await page.screenshot({ path: join(ROOT, `public/assets/og-${name}.jpg`), type: "jpeg", quality: 90 });
+  console.log(over ? "⚠️ не помещается" : "✓", `og-${name}.jpg`);
+}
 
 for (const [size, height] of process.argv[2] === "og" ? [] : Object.entries(SIZES)) {
   await page.setViewport({ width: 1080, height });
