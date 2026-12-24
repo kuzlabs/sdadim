@@ -32,13 +32,8 @@ const W = 640;
 export const termId = (es) =>
   es.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ñ/g, "n").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-// Локально — .env, в GitHub Actions (ежемесячный words-sync.yml) — секреты в process.env
-const env = Object.fromEntries(
-  (existsSync(r("../.env")) ? readFileSync(r("../.env"), "utf8") : "").split("\n").map((l) => l.match(/^([A-Z_][A-Z0-9_]*)=(.*)$/)).filter(Boolean).map((m) => [m[1], m[2].trim()])
-);
-const URL_ = process.env.VITE_SUPABASE_URL || env.VITE_SUPABASE_URL;
-const KEY = process.env.VITE_SUPABASE_ANON_KEY || env.VITE_SUPABASE_ANON_KEY;
-const headers = { apikey: KEY, Authorization: `Bearer ${KEY}` };
+const { url: URL_, key: KEY } = JSON.parse(readFileSync(r("../src/data/skily-api.json"), "utf8"));
+const headers = { apikey: KEY };
 
 /**
  * Знак sdadim.eu — полупрозрачный, по центру нижней трети: угол на ровном фоне затирается в один клик
