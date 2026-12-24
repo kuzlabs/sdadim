@@ -11,7 +11,8 @@ import { BOOK_FACTS, BOOK_PRICE, KNIGA, UCHEBNIK_FAQ, type Topic } from "@/lib/u
 
 export const SITE_URL = "https://sdadim.eu";
 export const SITE_NAME = "Сдадим";
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/blog/oshibki-ekzamen-vozhdeniya.jpg`;
+/** Картинка ссылки по умолчанию, 1200×630: `npm run posters -- og` */
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/og-kurs.jpg`;
 
 export const abs = (path: string) => (path.startsWith("http") ? path : `${SITE_URL}${path}`);
 
