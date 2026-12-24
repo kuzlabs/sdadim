@@ -8,6 +8,7 @@ import { COURSE, FALLBACK_ADDONS, getPlans, INDIVIDUAL_PLANS } from "@/lib/plans
 import { MARKET } from "@/lib/license-costs";
 import { ASK_LINK, botLink } from "@/lib/home-links";
 import { cn } from "@/lib/utils";
+import PayMethods from "./PayMethods.astro";
 import SectionHead from "./SectionHead.astro";
 
 interface Props {
@@ -198,6 +199,8 @@ const minPrice = Math.min(...plans.map((p) => p.price));
         <a href="#pricing" data-show-tab="groups" class="font-medium text-blue-600 hover:text-blue-700">Групповые тарифы</a>
       </p>
     </div>
+
+    <PayMethods />
 
     {
       showSelfLink && (

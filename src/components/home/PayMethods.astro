@@ -1,0 +1,59 @@
+---
+/**
+ * Способы оплаты курса. Только то, что реально принимает окно оплаты бота
+ * (skilyapp/src/pages/CoursePayment.tsx): меняется там — обновить здесь и в FAQ «Как оплатить курс?».
+ */
+const name = "text-[15px] font-semibold leading-none tracking-tight";
+---
+
+<div class="mt-6 flex flex-col gap-4 rounded-3xl border border-slate-200 px-6 py-5 lg:flex-row lg:items-center lg:justify-between">
+  <p class="text-sm text-slate-500">
+    Вернём всю сумму в течение 14 дней, если занятия вашего потока ещё не начались.{" "}
+    <a href="/legal/refund" class="whitespace-nowrap font-medium text-blue-600 hover:text-blue-700">Условия возврата</a>
+  </p>
+  <ul aria-label="Способы оплаты" class="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-3 text-slate-900">
+    <li class="text-lg font-black italic leading-none tracking-tight text-blue-700">VISA</li>
+    <li>
+      <svg role="img" aria-label="Mastercard" class="h-5 w-auto" viewBox="5 3 26 18">
+        <circle cx="14" cy="12" r="9" fill="#EB001B"></circle>
+        <circle cx="22" cy="12" r="9" fill="#F79E1B"></circle>
+        <path d="M18 3.94a8.98 8.98 0 0 1 0 16.12 8.98 8.98 0 0 1 0-16.12z" fill="#FF5F00"></path>
+      </svg>
+    </li>
+    <li class="flex items-center gap-1" aria-label="Apple Pay">
+      <svg aria-hidden="true" class="h-[18px] w-auto" viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"></path></svg>
+      <span class={name}>Pay</span>
+    </li>
+    <li class="flex items-center gap-1" aria-label="Google Pay">
+      <svg aria-hidden="true" class="h-[18px] w-auto" viewBox="0 0 24 24">
+        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"></path>
+        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"></path>
+        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"></path>
+        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"></path>
+      </svg>
+      <span class={name}>Pay</span>
+    </li>
+    <li class="flex items-center gap-1" aria-label="PayPal">
+      <svg aria-hidden="true" class="h-[18px] w-auto text-blue-700" viewBox="0 0 24 24" fill="currentColor"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.59 3.025-2.566 6.082-7.027 6.082h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z"></path></svg>
+      <span class={name}>PayPal</span>
+    </li>
+    <li class={name}>Bizum</li>
+    <li class="flex items-center gap-1" aria-label="СБП">
+      <svg aria-hidden="true" class="h-[18px] w-auto" viewBox="0 0 26 24">
+        <path d="M1 8.6 4.2 6.4v11.2L1 15.4z" fill="#5B57A2"></path>
+        <path d="M6.2 5.6 9.4 3.4v17.2l-3.2-2.2z" fill="#0F87CB"></path>
+        <path d="M11.4 3.4 14.6 1.2v21.6l-3.2-2.2z" fill="#20B04B"></path>
+        <path d="M16.6 5.6 19.8 3.4v17.2l-3.2-2.2z" fill="#FBB615"></path>
+        <path d="M21.8 8.6 25 6.4v11.2l-3.2-2.2z" fill="#E1252C"></path>
+      </svg>
+      <span class={name}>СБП</span>
+    </li>
+    <li class="flex items-center gap-1" aria-label="USDT">
+      <svg aria-hidden="true" class="h-5 w-auto" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="11" fill="#26A17B"></circle>
+        <path fill="#fff" d="M13.35 11.6v-1.4h3.2V8.06H7.46V10.2h3.2v1.4c-2.6.12-4.56.64-4.56 1.26 0 .62 1.95 1.14 4.56 1.26v4.03h2.69v-4.03c2.6-.12 4.55-.64 4.55-1.26 0-.62-1.95-1.14-4.55-1.26zm0 2.13v-.01c-.07 0-.42.03-1.2.03-.62 0-1.06-.02-1.21-.03v.01c-2.42-.11-4.22-.53-4.22-1.03s1.8-.92 4.22-1.03v1.63c.16.01.61.04 1.22.04.75 0 1.13-.03 1.2-.04v-1.63c2.41.11 4.2.53 4.2 1.03s-1.79.92-4.2 1.03z"></path>
+      </svg>
+      <span class={name}>USDT</span>
+    </li>
+  </ul>
+</div>
