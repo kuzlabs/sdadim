@@ -106,6 +106,7 @@ Frontmatter — единственный источник: страница, к�
 | Квиз подбора тарифа | `src/lib/course-quiz.ts` (порядок ответов синхронно с ботом) |
 | Цены прав, пошлина DGT | `src/lib/license-costs.ts` (синхронно с pasoplan.com) |
 | SEO, JSON-LD | `src/lib/seo.ts`; sitemap/RSS/llms — `src/pages/*.ts` |
+| Картинки ссылок (og:image) главной, учебника, посадочных | `OG` в `scripts/render-posters.mjs` → `npm run posters -- og` → `public/assets/og-<slug>.jpg`; цена и число уроков впечатаны — изменились, перерисовать |
 | Логотип и фавиконы | `public/logo.svg` → `npm run icons` (favicon.png, apple-touch-icon.png, logo.png) |
 
 Классы Tailwind из `.mdx` тоже сканируются (`tailwind.config.ts`). Тёмная тема — через CSS-переменные,

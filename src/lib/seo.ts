@@ -321,7 +321,7 @@ export function landingSeo(page: LandingPageData): PageSeo {
     description: clip(page.seoDescription),
     canonical: url,
     ogTitle: page.ogTitle,
-    ogImage: abs(page.ogImage),
+    ogImage: abs(`/assets/og-${page.slug}.jpg`),
     ogType: "website",
     jsonLd: [
       ldCourse(),

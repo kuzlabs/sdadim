@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Постеры для Instagram: пост 4:5 и сторис 9:16 → marketing/instagram.
- * И картинки ссылок (og:image) → public/assets/og-*.jpg: курс — повторяет первый экран (Hero.astro), учебник — планшет с его лендинга.
+ * И картинки ссылок (og:image) → public/assets/og-*.jpg: курс — повторяет первый экран (Hero.astro), учебник — планшет с его лендинга, посадочные — по slug.
  * Дат на них нет: мессенджеры кэшируют их надолго. Только они:  npm run posters -- og
  * Стиль — фирменный баннер бота (skilyapp scripts/promo): синий фон, крупный заголовок, машинка между словами, наклейки.
  * Дата старта — аргументом:  npm run posters -- "12 января"
@@ -59,11 +59,28 @@ const [, heroWord, heroId, heroRu] = uchebnik.match(/HERO_QUESTION = {\s*word: "
 const question = JSON.parse(readFileSync(join(ROOT, "src/data/word-questions.json"), "utf8"))[heroWord].find((q) => q.id === heroId);
 const razdel = `data:image/webp;base64,${readFileSync(join(ROOT, "public/assets/uchebnik/razdel-light-1040.webp")).toString("base64")}`;
 const tags = (...items) => `<div class="tags">${items.map((t) => `<span class="tag">${t}</span>`).join("")}</div>`;
+const phone = `<div class="phone"><p class="ql">Вопрос DGT</p><img src="${question.img.src}"><p class="qe">${question.es}</p><p class="qr">${heroRu}</p>${question.a.map((a) => `<p class="qa">${a.es}</p>`).join("")}</div>`;
+const headline = (l1, l2) => `<div class="text"><div class="l">${l1}</div><div class="l y">${l2}</div></div>`;
+const tile = (icon) => `<span class="tile">${icon}</span>`;
+const lic = `<span class="lic">${licence}</span>`;
+const lessons = `Курс теории DGT: ${COURSE.lessons} уроков`;
+/** Города: у дороги — испанский знак въезда в населённый пункт (S-500) */
+const city = (where, es) => `<div class="sign">${es}</div>${headline(`Права в ${where}`, `${lic} теория на русском`)}${tags(lessons, "Онлайн")}`;
 
+/** Ключ — имя файла og-<ключ>.jpg; у посадочных это slug из src/data/landings.ts */
 const OG = {
+  "avtoshkola-v-barselone": city("Барселоне", "Barcelona"),
+  "avtoshkola-v-madride": city("Мадриде", "Madrid"),
+  "avtoshkola-v-valensii": city("Валенсии", "Valencia"),
+  "avtoshkola-v-alikante": city("Аликанте", "Alicante"),
+  "avtoshkola-v-malage": city("Малаге", "Málaga"),
+  "kurs-teorii-dgt-na-russkom": headline("Онлайн-курс", `${tile(book)} теории DGT на русском`) + tags(`${COURSE.lessons} уроков с преподавателем`, `Группа до ${COURSE.group} человек`),
+  "sdacha-dgt-por-libre": headline("Экзамен DGT", `${tile(car("#1e3a8a", 2.4))} без автошколы`) + tags("Запись самому, por libre", "Теория на русском"),
+  "prava-v-ispanii-bez-obmena": headline("Обмена прав нет?", `Сдайте ${lic} в Испании`) + tags(lessons, "На русском"),
+  "samostoyatelnyy-kurs-dgt": phone + headline("Теория DGT", `${tile(book)} в телефоне`) + tags("На русском", "В своём темпе"),
   kurs: `<div class="text"><div class="l">В Испании <span class="tile">${car("#1e3a8a", 2.4)}</span> свои правила.</div><div class="l y">Разберём их <span class="lic">${licence}</span> на русском.</div></div>
 ${tags(`Курс теории DGT: ${COURSE.lessons} уроков`, `С преподавателем, до ${COURSE.group} человек`)}`,
-  uchebnik: `<img class="tablet" src="${razdel}"><div class="phone"><p class="ql">Вопрос DGT</p><img src="${question.img.src}"><p class="qe">${question.es}</p><p class="qr">${heroRu}</p>${question.a.map((a) => `<p class="qa">${a.es}</p>`).join("")}</div><div class="text"><div class="l">Вся теория DGT</div><div class="l y"><span class="tile">${book}</span> в учебнике</div></div>
+  uchebnik: `<img class="tablet" src="${razdel}">${phone}<div class="text"><div class="l">Вся теория DGT</div><div class="l y"><span class="tile">${book}</span> в учебнике</div></div>
 ${tags("На русском", `${bookPrice} € навсегда`)}`,
 };
 
@@ -85,6 +102,8 @@ body{width:1200px;height:630px;position:relative;overflow:hidden;color:#fff;font
 .phone img{display:block;width:100%}.phone p{margin:0 14px}
 .phone .ql{margin:16px 14px 10px;font-size:13px;font-weight:700;color:#2563eb}.phone .qe{margin-top:12px;font-size:15.5px;line-height:1.22;font-weight:800;letter-spacing:-.015em}
 .phone .qr{margin-top:6px;font-size:12.5px;line-height:1.3;color:#64748b}.phone .qa{margin-top:8px;padding:9px 12px;border-radius:10px;background:#f1f5f9;font-size:14px;font-weight:600}.phone .qr+.qa{margin-top:12px}
+.sign{position:absolute;right:64px;bottom:150px;padding:16px 34px 18px;border:9px solid #dc2626;border-radius:16px;background:#fff;color:#0f172a;font-size:52px;font-weight:800;letter-spacing:-.02em;box-shadow:0 18px 40px rgba(15,23,42,.35)}
+.sign:after{content:"";position:absolute;left:calc(50% - 7px);top:calc(100% + 9px);width:14px;height:86px;background:#cbd5e1}
 .road{position:absolute;left:0;right:0;bottom:64px;border-top:6px dashed rgba(255,255,255,.4)}
 .me{position:absolute;left:64px;bottom:30px;width:84px;height:74px;border-radius:22px;background:#fbbf24;display:grid;place-items:center;box-shadow:0 10px 24px rgba(15,23,42,.3)}.me svg{width:54px}
 </style><div class="brand"><img src="${logo}">sdadim.eu</div>
@@ -99,8 +118,9 @@ for (const [name, body] of Object.entries(OG)) {
   await page.setContent(ogHtml(body), { waitUntil: "load" });
   if (await page.evaluate(() => [...document.images].some((i) => !i.naturalWidth))) throw new Error(`og-${name}: картинка не загрузилась`);
   const over = await page.evaluate(() => {
-    const limit = document.querySelector(".tablet") ? 720 : 1160;
-    return [...document.querySelectorAll(".text,.tags")].some((e) => e.getBoundingClientRect().right > limit);
+    const box = (sel) => [...document.querySelectorAll(sel)].map((e) => e.getBoundingClientRect());
+    const things = box(".tablet,.phone,.sign");
+    return box(".text,.tag").some((t) => t.right > 1160 || things.some((o) => t.right > o.left && t.bottom > o.top && t.top < o.bottom));
   });
   await page.screenshot({ path: join(ROOT, `public/assets/og-${name}.jpg`), type: "jpeg", quality: 90 });
   console.log(over ? "⚠️ не помещается" : "✓", `og-${name}.jpg`);

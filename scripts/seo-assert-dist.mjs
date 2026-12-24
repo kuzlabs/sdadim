@@ -68,6 +68,11 @@ for (const page of requiredPages) {
     fail(`dist/${relPath} is missing a canonical URL.`);
   }
 
+  const ogImage = html.match(/<meta property="og:image" content="https:\/\/sdadim\.eu\/([^"]+)"/i)?.[1];
+  if (!ogImage || !existsSync(resolve(distDir, ogImage))) {
+    fail(`dist/${relPath}: нет картинки ссылки ${ogImage ?? "(og:image)"}. Для посадочных — OG в scripts/render-posters.mjs и npm run posters -- og.`);
+  }
+
   const title = titleMatch[1].trim();
   const canonical = canonicalMatch[1].trim();
 

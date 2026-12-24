@@ -39,7 +39,6 @@ export interface LandingPageData {
   seoTitle: string;
   seoDescription: string;
   ogTitle: string;
-  ogImage: string;
   eyebrow: string;
   h1Main: string;
   h1Accent: string;
@@ -119,7 +118,6 @@ export const LANDING_PAGES: LandingPageData[] = [
     seoTitle: `Права и теория DGT в Барселоне на русском ${YEAR} — без местной автошколы | Сдадим`,
     seoDescription: `Подготовка к теоретическому экзамену DGT в Барселоне на русском языке: ${COURSE.lessons} живых уроков онлайн, запись в Jefatura de Tráfico (Gran Via 184) и экономия до ${schoolTheoryPrice} на теории автошколы.`,
     ogTitle: "Права в Барселоне: теория DGT на русском онлайн",
-    ogImage: "/assets/blog/kak-poluchit-prava-v-ispanii.jpg",
     eyebrow: "Барселона и Каталония",
     h1Main: "Права в Барселоне.",
     h1Accent: "Теория DGT на русском.",
@@ -214,7 +212,6 @@ export const LANDING_PAGES: LandingPageData[] = [
     seoTitle: `Права и теория DGT в Мадриде на русском ${YEAR} — подготовка онлайн | Сдадим`,
     seoDescription: `Онлайн-курс теории DGT в Мадриде на русском языке: ${COURSE.lessons} живых уроков, помощь с записью в Jefatura de Tráfico (Arturo Soria, 143) и подготовка к сдаче без языкового барьера.`,
     ogTitle: "Права в Мадриде: теория DGT на русском онлайн",
-    ogImage: "/assets/blog/teoreticheskiy-ekzamen-dgt.jpg",
     eyebrow: "Мадрид и Комунидад",
     h1Main: "Права в Мадриде.",
     h1Accent: "Теория DGT на русском.",
@@ -305,7 +302,6 @@ export const LANDING_PAGES: LandingPageData[] = [
     seoTitle: `Права и теория DGT в Валенсии на русском ${YEAR} — онлайн-курс | Сдадим`,
     seoDescription: `Теория на водительские права в Валенсии на русском языке: живые уроки, тренажёр Skilyapp, помощь с документами в DGT Валенсии (Móra de Rubiols, 2) и экономия бюджета.`,
     ogTitle: "Права в Валенсии: теория DGT на русском онлайн",
-    ogImage: "/assets/blog/pervyy-god-za-rulem-v-ispanii.jpg",
     eyebrow: "Валенсия и Комунидад",
     h1Main: "Права в Валенсии.",
     h1Accent: "Теория DGT на русском.",
@@ -396,7 +392,6 @@ export const LANDING_PAGES: LandingPageData[] = [
     seoTitle: `Права и теория DGT в Аликанте и Торревьехе на русском ${YEAR} | Сдадим`,
     seoDescription: `Подготовка к теории DGT на русском в Аликанте, Торревьехе, Бенидорме и Эльче. ${COURSE.lessons} живых уроков онлайн, помощь с записью в Tráfico (Ferré Vidiella, 4) и тренажёр Skilyapp.`,
     ogTitle: "Права в Аликанте и на Коста-Бланке: теория DGT на русском",
-    ogImage: "/assets/blog/teoriya-dgt-bez-avtoshkoly.jpg",
     eyebrow: "Аликанте и Коста-Бланка",
     h1Main: "Права в Аликанте и Торревьехе.",
     h1Accent: "Теория на русском.",
@@ -487,7 +482,6 @@ export const LANDING_PAGES: LandingPageData[] = [
     seoTitle: `Права и теория DGT в Малаге и Марбелье на русском ${YEAR} | Сдадим`,
     seoDescription: `Онлайн-подготовка к экзамену DGT на русском в Малаге, Марбелье, Фуэнхироле и Бенальмадене. ${COURSE.lessons} живых уроков, разбор ловушек и помощь с записью в Tráfico (Max Estrella, 12).`,
     ogTitle: "Права в Малаге и на Коста-дель-Соль: теория на русском",
-    ogImage: "/assets/blog/istoriya-sdachi-prav-malaga.jpg",
     eyebrow: "Малага и Коста-дель-Соль",
     h1Main: "Права в Малаге и Марбелье.",
     h1Accent: "Теория DGT на русском.",
@@ -579,7 +573,6 @@ export const LANDING_PAGES: LandingPageData[] = [
     seoTitle: `Курс теории DGT на русском языке онлайн ${YEAR} — сдать экзамен в Испании | Сдадим`,
     seoDescription: `Онлайн-курс подготовки к теоретическому экзамену DGT на русском: ${COURSE.lessons} живых уроков с преподавателем, база вопросов в Skilyapp, испанские термины и помощь с документами.`,
     ogTitle: "Онлайн-курс теории DGT на русском языке",
-    ogImage: "/assets/blog/teoreticheskiy-ekzamen-dgt.jpg",
     eyebrow: "Онлайн-курс · вся Испания",
     h1Main: "Курс теории DGT",
     h1Accent: "на русском языке.",
@@ -670,7 +663,6 @@ export const LANDING_PAGES: LandingPageData[] = [
     seoTitle: `Сдать теорию DGT por libre (без автошколы) ${YEAR} — курс и помощь с записью | Сдадим`,
     seoDescription: `Как сдать теоретический экзамен DGT в Испании por libre без записи в автошколу: закон RD 818/2009, пошлина ${T.exam}, экономия на матрикуле и подготовка на русском с куратором.`,
     ogTitle: "Теория DGT por libre: сдать без автошколы и переплат",
-    ogImage: "/assets/blog/teoriya-dgt-bez-avtoshkoly.jpg",
     eyebrow: "Самостоятельная запись · Por libre",
     h1Main: "Теория DGT por libre.",
     h1Accent: "Без автошколы и лишних трат.",
@@ -761,7 +753,6 @@ export const LANDING_PAGES: LandingPageData[] = [
     seoTitle: `Права в Испании для граждан РФ, Беларуси и стран без обмена ${YEAR} | Сдадим`,
     seoDescription: `Если ваши права нельзя обменять (Россия, Беларусь, Казахстан и др.): правило 6 месяцев, как быстро сдать теорию на русском с нуля и зачесть стаж после экзамена.`,
     ogTitle: "Права в Испании, если обмен (canje) невозможен",
-    ogImage: "/assets/blog/obmen-prav-v-ispanii.jpg",
     eyebrow: "Без соглашения об обмене · Canje",
     h1Main: "Обмен прав невозможен?",
     h1Accent: "Сдайте в Испании без стресса.",
@@ -853,7 +844,6 @@ export const LANDING_PAGES: LandingPageData[] = [
     seoTitle: `Самостоятельный курс DGT на русском ${YEAR} — уроки как Duolingo, тесты и ИИ | Сдадим`,
     seoDescription: "Интерактивный курс теории DGT в Испании для самостоятельной подготовки: уроки по темам как в Duolingo, курс испанского под экзамен, 3000+ вопросов и ИИ-наставник. Первые 3 дня бесплатно.",
     ogTitle: "Самостоятельный курс DGT на русском: формат Duolingo в телефоне",
-    ogImage: "/assets/blog/slovar-dgt.jpg",
     eyebrow: "Самоподготовка · Skilyapp",
     h1Main: "Самостоятельный курс DGT.",
     h1Accent: "Как Duolingo, с телефона.",
