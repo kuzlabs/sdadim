@@ -1,6 +1,5 @@
 ---
 import { ArrowRight, MessageCircle } from "@lucide/astro";
-import { COURSE } from "@/lib/plans";
 import { ASK_LINK } from "@/lib/home-links";
 import { HERO_FACTS } from "@/data/home/content";
 import HeroBadge from "./HeroBadge.astro";
@@ -11,15 +10,15 @@ import CourseChecklist from "./CourseChecklist.astro";
   <div aria-hidden="true" class="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_70%_40%,#000_20%,transparent_75%)]"></div>
   <div aria-hidden="true" class="pointer-events-none absolute -top-16 right-[-10%] h-[520px] w-[620px] rounded-full bg-blue-100/60 blur-3xl"></div>
 
-  <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-4 pb-20 pt-10 sm:px-6 md:pt-16 lg:grid-cols-[1.3fr_1fr] lg:gap-16 lg:pb-28 lg:pt-20">
+  <div class="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-4 pb-20 pt-10 sm:px-6 md:pt-16 lg:grid-cols-[1.3fr_1fr] lg:gap-16 lg:pb-28 lg:pt-20">
     <div>
       <!-- Место под плашку потока занято заранее — без сдвига вёрстки, когда придут данные -->
       <div class="mb-7 min-h-[32px]"><HeroBadge /></div>
       <h1 class="text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] text-slate-900 sm:text-6xl lg:text-[3.5rem] text-balance">
-        Теория на права в Испании за {COURSE.lessons} уроков. <span class="whitespace-nowrap text-slate-400">На русском.</span>
+        Теория на права<br class="hidden sm:block" /> в Испании. <span class="whitespace-nowrap text-slate-400">На русском.</span>
       </h1>
       <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 text-pretty">
-        Живой интенсив к экзамену DGT. Каждый урок — часть экзамена: логика правил, слова-ловушки из вопросов, решение вопросов и домашка.
+        Живой интенсив, сделанный для русскоязычных: разбираем каждый испанский термин и формулировку из вопросов DGT, объясняем логику правил и готовим к экзамену.
       </p>
       <div class="mt-9 flex flex-col gap-3 sm:flex-row">
         <a
