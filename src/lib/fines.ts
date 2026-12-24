@@ -4,6 +4,7 @@
  * Сборка берёт живые данные; без сети — снимок src/data/traffic-fines.json
  * (обновить: npm run fines:snapshot). В статьях — компонент <Fine id="a76.g" />.
  */
+import skilyApi from "@/data/skily-api.json";
 import snapshot from "@/data/traffic-fines.json";
 
 export interface FineRow {
@@ -36,11 +37,9 @@ let cache: Promise<FinesData> | null = null;
 export function loadFines(): Promise<FinesData> {
   return (cache ??= (async () => {
     const fallback = { ...(snapshot as Omit<FinesData, "live">), live: false };
-    const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-    const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
-    if (!url || !key) return fallback;
     try {
-      const headers = { apikey: key, Authorization: `Bearer ${key}` };
+      const { url, key } = skilyApi;
+      const headers = { apikey: key };
       const [rows, latest] = await Promise.all([
         fetch(`${url}/rest/v1/traffic_fines?select=${COLUMNS}&active=eq.true&order=id`, { headers }).then((r) => r.json()),
         fetch(`${url}/rest/v1/traffic_fines?select=updated_at&active=eq.true&order=updated_at.desc&limit=1`, { headers }).then((r) => r.json()),

@@ -2,10 +2,8 @@
  * Данные курса (цены, потоки) из Supabase — единый источник правды с ботом.
  * Без supabase-js: два простых SELECT через REST (PostgREST), −50 КБ JS на главной.
  */
+import skilyApi from "@/data/skily-api.json";
 import type { Addon, DbPlanPrices } from "@/lib/plans";
-
-const URL = import.meta.env.VITE_SUPABASE_URL as string;
-const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
 
 export type StreamInfo = {
   id?: string;
@@ -22,9 +20,8 @@ export type StreamInfo = {
 };
 
 async function rest<T>(path: string): Promise<T | null> {
-  if (!URL || !KEY) return null;
   try {
-    const res = await fetch(`${URL}/rest/v1/${path}`, { headers: { apikey: KEY, Authorization: `Bearer ${KEY}` } });
+    const res = await fetch(`${skilyApi.url}/rest/v1/${path}`, { headers: { apikey: skilyApi.key } });
     return res.ok ? ((await res.json()) as T) : null;
   } catch {
     return null;

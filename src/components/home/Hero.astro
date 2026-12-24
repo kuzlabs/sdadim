@@ -15,11 +15,11 @@ import CourseChecklist from "./CourseChecklist.astro";
     <div>
       <!-- Место под плашку потока занято заранее — без сдвига вёрстки, когда придут данные -->
       <div class="mb-7 min-h-[32px]"><HeroBadge /></div>
-      <h1 class="text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.03em] text-slate-900 sm:text-5xl lg:text-[2.5rem] xl:text-[3.25rem] text-balance">
-        Все ПДД Испании<br class="hidden sm:block" /> за {COURSE.lessons} уроков. <span class="whitespace-nowrap text-slate-400">На русском.</span>
+      <h1 class="text-[2.1rem] font-semibold leading-[1.05] tracking-[-0.03em] text-slate-900 sm:text-5xl lg:text-[2.5rem] xl:text-[3.25rem] text-balance">
+        Не зубрите ПДД Испании.<br class="hidden sm:block" /> <span class="whitespace-nowrap text-slate-400">Понимайте дорогу.</span>
       </h1>
       <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 text-pretty">
-        Авторский интенсив с преподавателем для теории на права в DGT. Разбираем каждый испанский термин из вопросов и объясняем логику правил, чтобы не зубрить ответы.
+        Авторский курс теории DGT на русском: {COURSE.lessons} уроков с преподавателем. Объясняем логику каждого правила и каждый испанский термин из вопросов экзамена.
       </p>
       <div class="mt-9 flex flex-col gap-3 sm:flex-row">
         <a

@@ -5,6 +5,7 @@
  * Оглавление — живое: RPC get_book_toc (тот же, что у читалки Skilyapp; открыт anon) при сборке.
  * Без сети — снимок src/data/uchebnik-toc.json. Новый раздел в базе → появится на лендинге со следующей сборкой.
  */
+import skilyApi from "@/data/skily-api.json";
 import snapshot from "@/data/uchebnik-toc.json";
 import { skilyUrl } from "@/lib/skily";
 
@@ -44,13 +45,10 @@ let cache: Promise<{ sections: TocSection[]; live: boolean }> | null = null;
 function loadToc() {
   return (cache ??= (async () => {
     const fallback = { sections: snapshot.sections as TocSection[], live: false };
-    const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-    const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
-    if (!url || !key) return fallback;
     try {
-      const res = await fetch(`${url}/rest/v1/rpc/get_book_toc`, {
+      const res = await fetch(`${skilyApi.url}/rest/v1/rpc/get_book_toc`, {
         method: "POST",
-        headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        headers: { apikey: skilyApi.key, "Content-Type": "application/json" },
         body: JSON.stringify({ p_edition: "ru" }),
       });
       const sections = (await res.json())?.sections;
