@@ -1,5 +1,5 @@
 ---
-/** Мобильная CTA-панель: видна после hero и прячется, пока на экране тарифы. Без React. */
+/** Мобильная CTA-панель: видна после hero, прячется на тарифах и у футера. */
 import { getPlans } from "@/lib/plans";
 
 const minPrice = Math.min(...getPlans().map((p) => p.price));
@@ -26,20 +26,14 @@ const minPrice = Math.min(...getPlans().map((p) => p.price));
 
   const bar = document.querySelector<HTMLElement>("[data-sticky-bar]")!;
 
-  const vis = { hero: true, pricing: false };
-  const hero = document.getElementById("hero");
-  const pricing = document.getElementById("pricing");
+  // Пока на экране хоть один из этих блоков, панель спрятана: футер она бы закрыла, в остальных есть своя кнопка
+  const visible = new Set<Element>();
   const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.target === hero) vis.hero = e.isIntersecting;
-      if (e.target === pricing) vis.pricing = e.isIntersecting;
-    });
-    const show = !vis.hero && !vis.pricing;
-    bar.classList.toggle("translate-y-0", show);
-    bar.classList.toggle("translate-y-full", !show);
+    entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+    bar.classList.toggle("translate-y-0", !visible.size);
+    bar.classList.toggle("translate-y-full", !!visible.size);
   });
-  if (hero) io.observe(hero);
-  if (pricing) io.observe(pricing);
+  document.querySelectorAll("#hero, #pricing, body > footer").forEach((el) => io.observe(el));
 
   // Актуальная цена и дата старта — из той же БД, что у бота
   loadPlanPrices().then((prices) => {
