@@ -2,6 +2,7 @@
 import { ArrowRight, MessageCircle } from "@lucide/astro";
 import { ASK_LINK } from "@/lib/home-links";
 import { HERO_FACTS } from "@/data/home/content";
+import { COURSE } from "@/lib/plans";
 import HeroBadge from "./HeroBadge.astro";
 import CourseChecklist from "./CourseChecklist.astro";
 ---
@@ -14,11 +15,11 @@ import CourseChecklist from "./CourseChecklist.astro";
     <div>
       <!-- Место под плашку потока занято заранее — без сдвига вёрстки, когда придут данные -->
       <div class="mb-7 min-h-[32px]"><HeroBadge /></div>
-      <h1 class="text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] text-slate-900 sm:text-6xl lg:text-[3.5rem] text-balance">
-        Теория на права<br class="hidden sm:block" /> в Испании. <span class="whitespace-nowrap text-slate-400">На русском.</span>
+      <h1 class="text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.03em] text-slate-900 sm:text-5xl lg:text-[2.5rem] xl:text-[3.25rem] text-balance">
+        Все ПДД Испании<br class="hidden sm:block" /> за {COURSE.lessons} уроков. <span class="whitespace-nowrap text-slate-400">На русском.</span>
       </h1>
       <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 text-pretty">
-        Живой интенсив, сделанный для русскоязычных: разбираем каждый испанский термин и формулировку из вопросов DGT, объясняем логику правил и готовим к экзамену.
+        Авторский интенсив с преподавателем для теории на права в DGT. Разбираем каждый испанский термин из вопросов и объясняем логику правил, чтобы не зубрить ответы.
       </p>
       <div class="mt-9 flex flex-col gap-3 sm:flex-row">
         <a

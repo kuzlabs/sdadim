@@ -105,7 +105,7 @@ export const HOME_SEO: PageSeo = {
   description:
     `Интенсив к теоретическому экзамену DGT на русском языке: ${COURSE.lessons} живых уроков с домашкой и разбором вопросов DGT, группа до ${COURSE.group} человек, помощь с Cita и Tasa.`,
   canonical: `${SITE_URL}/`,
-  ogTitle: "Теория на права в Испании за 10 уроков. На русском.",
+  ogTitle: `Все ПДД Испании за ${COURSE.lessons} уроков. На русском.`,
   ogType: "website",
   jsonLd: [LD_ORGANIZATION, LD_WEBSITE, ldCourse(), ldFaq()],
 };
