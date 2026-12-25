@@ -80,3 +80,20 @@ export function fine(id: string, show: "both" | "fine" | "points" = "both"): str
   if (show === "points") return pts;
   return f.points ? `${money} и −${pts}` : `${money}, без потери баллов`;
 }
+
+/** Скорость: строка — знак, колонка — ступень штрафа (Anexo IV). Пропсы для <Table> */
+export function speedTable(): { headers: string[]; rows: string[][] } {
+  const speed = FINES.rows.filter((r) => r.kind === "speed");
+  const steps = [...new Map(speed.map((r) => [r.fine_eur, r.points])).entries()].sort((a, b) => a[0] - b[0]);
+  const limits = [...new Set(speed.map((r) => r.speed_limit!))].sort((a, b) => a - b);
+  return {
+    headers: ["Знак", ...steps.map(([eur, pts]) => `${fineEur(eur)}${pts ? `, −${pts}` : ""}`.replaceAll(" ", "\u00a0"))],
+    rows: limits.map((l) => [
+      String(l),
+      ...steps.map(([eur]) => {
+        const r = speed.find((x) => x.speed_limit === l && x.fine_eur === eur);
+        return !r ? "—" : `<span class="whitespace-nowrap">${r.speed_to ? `${r.speed_from}–${r.speed_to}` : `от ${r.speed_from}`}</span>`;
+      }),
+    ]),
+  };
+}

@@ -1,0 +1,113 @@
+---
+/**
+ * Все частые штрафы одной таблицей: поиск по-русски и по-испански, фильтр по темам, цена со скидкой 50 %.
+ * Строки — src/data/fine-names.ts, суммы и баллы — traffic_fines (BOE). Без JS видна вся таблица.
+ */
+import { ReceiptText, Search } from "@lucide/astro";
+import { FINE_GROUPS } from "@/data/fine-names";
+import { FINES, fineEur, pointsWord } from "@/lib/fines";
+import Shell from "./Shell.astro";
+
+/** Ст. 93.2: сокращённой процедуры, а значит и скидки, нет */
+const NO_DISCOUNT = new Set(["a77.h"]);
+
+const groups = FINE_GROUPS.map((g) => ({
+  ...g,
+  items: g.items.map((i) => {
+    const row = FINES.rows.find((r) => r.id === i.id);
+    if (!row) throw new Error(`Нет штрафа «${i.id}» в traffic_fines — проверьте src/data/fine-names.ts`);
+    return { ...i, row };
+  }),
+}));
+const count = groups.reduce((n, g) => n + g.items.length, 0);
+const boe = new Date(FINES.boeUpdated).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" }).replace(/\s*г\.$/, "");
+---
+
+<Shell icon={ReceiptText} title="Таблица штрафов" sub={`${count} нарушений, суммы из закона о движении (BOE), сверено ${boe}`} flush bleed data-fines>
+  <div data-controls hidden class="space-y-3 border-b border-slate-100 px-4 py-4 md:px-6">
+    <label class="relative block">
+      <span class="sr-only">Найти нарушение</span>
+      <Search class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+      <input type="search" data-search class="wx-field ft-search" placeholder="Например: красный или móvil" autocomplete="off" />
+    </label>
+    <div class="flex flex-wrap gap-1.5" role="group" aria-label="Тема">
+      <button type="button" data-group="" aria-pressed="true" class="ft-chip">Все</button>
+      {groups.map((g) => <button type="button" data-group={g.key} aria-pressed="false" class="ft-chip">{g.title}</button>)}
+    </div>
+  </div>
+
+  <table class="w-full text-left text-sm">
+    <thead class="text-xs text-slate-500">
+      <tr class="border-b border-slate-200">
+        <th scope="col" class="py-2.5 pl-4 pr-2 font-semibold md:pl-6">Нарушение</th>
+        <th scope="col" class="px-2 py-2.5 text-right font-semibold">Штраф</th>
+        <th scope="col" class="px-2 py-2.5 text-right font-semibold max-sm:hidden">За 20 дней</th>
+        <th scope="col" class="py-2.5 pl-2 pr-4 text-right font-semibold md:pr-6">Баллы</th>
+      </tr>
+    </thead>
+    {
+      groups.map((g) => (
+        <tbody data-body={g.key}>
+          <tr><th colspan="4" scope="colgroup" class="bg-slate-50 px-4 py-2 text-[13px] font-semibold text-slate-900 md:px-6">{g.title}</th></tr>
+          {g.items.map(({ id, name, es, note, find, row }) => {
+            const half = NO_DISCOUNT.has(id) ? null : fineEur(row.fine_eur / 2);
+            return (
+              <tr data-row={`${name} ${es} ${note ?? ""} ${find ?? ""} ${row.description_es}`} class="border-t border-slate-100 align-top">
+                <th scope="row" class="py-3 pl-4 pr-2 font-medium leading-snug text-slate-900 md:pl-6">
+                  {name}
+                  <span class="mt-0.5 block text-xs font-normal text-slate-500"><span lang="es">{es}</span>{note && <Fragment>. {note}</Fragment>}</span>
+                </th>
+                <td class="whitespace-nowrap px-2 py-3 text-right font-semibold tabular-nums text-slate-900">
+                  {fineEur(row.fine_eur)}
+                  <span class="block text-xs font-normal text-slate-500 sm:hidden">{half ? `${half} за 20 дней` : "без скидки"}</span>
+                </td>
+                <td class="whitespace-nowrap px-2 py-3 text-right tabular-nums text-slate-600 max-sm:hidden">{half ?? "нет"}</td>
+                <td class="whitespace-nowrap py-3 pl-2 pr-4 text-right tabular-nums md:pr-6">
+                  {row.points ? <span class="font-semibold text-red-600">−{row.points}<span class="sr-only"> {pointsWord(row.points)}</span></span> : <span class="text-slate-400">0</span>}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      ))
+    }
+  </table>
+  <p data-empty hidden class="px-4 py-8 text-center text-sm text-slate-500 md:px-6">Здесь такого нет. Попробуйте другое слово, а превышение скорости смотрите в <a href="#skorost" class="font-medium text-blue-600 underline">отдельной таблице</a>.</p>
+</Shell>
+
+<style>
+  .ft-search { padding-left: 2.5rem; }
+  .ft-chip { @apply rounded-full border border-slate-200 px-3 py-1.5 text-[13px] font-medium text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-900; }
+  .ft-chip[aria-pressed="true"] { @apply border-blue-600 bg-blue-600 text-white; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-fines]").forEach((root) => {
+    const input = root.querySelector<HTMLInputElement>("[data-search]")!;
+    const chips = [...root.querySelectorAll<HTMLButtonElement>("[data-group]")];
+    const bodies = [...root.querySelectorAll<HTMLElement>("[data-body]")];
+    /** «móvil» находится по «movil», «ё» — по «е» */
+    const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const rows = [...root.querySelectorAll<HTMLElement>("[data-row]")].map((el) => ({ el, text: norm(el.dataset.row!) }));
+    let group = "";
+
+    const apply = () => {
+      // «дистанция» и «дистанцию»: у длинных слов последняя буква не важна
+      const words = norm(input.value).split(/\s+/).filter(Boolean).map((w) => (w.length > 4 ? w.slice(0, -1) : w));
+      rows.forEach(({ el, text }) => (el.hidden = !words.every((w) => text.includes(w))));
+      bodies.forEach((b) => (b.hidden = (!!group && b.dataset.body !== group) || !b.querySelector("[data-row]:not([hidden])")));
+      root.querySelector<HTMLElement>("[data-empty]")!.hidden = bodies.some((b) => !b.hidden);
+    };
+    const pick = (key: string) => {
+      group = key;
+      chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.group === key)));
+    };
+    chips.forEach((c) => c.addEventListener("click", () => (pick(c.dataset.group!), apply())));
+    // Поиск идёт по всей таблице: иначе «ремень» в теме «Телефон» выглядит как «нет такого штрафа»
+    input.addEventListener("input", () => {
+      if (input.value) pick("");
+      apply();
+    });
+    root.querySelector<HTMLElement>("[data-controls]")!.hidden = false;
+  });
+</script>

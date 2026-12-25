@@ -22,7 +22,7 @@ const names = readdirSync(SRC)
   .map((f) => f.replace(/\.html$/, ""))
   .filter((n) => !only.length || only.includes(n));
 
-const browser = await puppeteer.launch({ headless: "new" });
+const browser = await puppeteer.launch({ headless: "new", channel: "chrome" });
 const page = await browser.newPage();
 await page.setViewport({ width: 1600, height: 1000, deviceScaleFactor: 1 });
 

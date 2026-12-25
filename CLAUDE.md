@@ -31,7 +31,7 @@ Frontmatter — единственный источник: страница, к�
 |---|---|---|---|---|
 | Текущий год | `<Year />` | `` `${YEAR}` `` | `{YEAR}` | `src/lib/facts.ts` (год сборки) |
 | Пошлины DGT | `<Tasa k="exam" />` | `` `${T.exam}` `` | `{TASA.exam}` | `src/lib/license-costs.ts` |
-| Штрафы и баллы | `<Fine id="a76.g" />` | `` `${fine("a76.g")}` `` | — | таблица `traffic_fines` (BOE, общая со SkilyApp) |
+| Штрафы и баллы | `<Fine id="a76.g" />` | `` `${fine("a76.g")}` `` | `{FINE.a76.g}` (только `faq`) | таблица `traffic_fines` (BOE, общая со SkilyApp) |
 
 - Импорт для пропсов: `import { T, YEAR } from "@/lib/facts";`, `import { fine } from "@/lib/fines";`.
 - Штрафы: сборка берёт живую таблицу из Supabase (её раз в неделю сверяет с BOE функция `traffic-fines-sync` в репо skilyapp);

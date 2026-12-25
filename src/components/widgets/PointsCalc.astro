@@ -6,26 +6,11 @@
  * опасное вождение, встречка, превышение верхних ступеней (штраф от 500 €).
  */
 import { Calculator, Gauge, RotateCcw } from "@lucide/astro";
+import { fineName } from "@/data/fine-names";
 import { FINES, fineEur } from "@/lib/fines";
 import Shell from "./Shell.astro";
 
 const PICK = ["a76.g", "a76.g.2", "a76.f", "a76.h", "a76.k", "a76.l", "a76.ñ", "a76.c.3", "a76.c.5", "a77.c", "a77.c.2", "a77.c.3", "a77.e", "a77.f"];
-const SHORT: Record<string, string> = {
-  "a76.g": "Телефон в руке",
-  "a76.g.2": "Телефон или навигатор руками",
-  "a76.f": "Наушники",
-  "a76.h": "Без ремня или детского кресла",
-  "a76.k": "Проезд на красный",
-  "a76.l": "Не остановился на STOP",
-  "a76.ñ": "Не соблюдал дистанцию",
-  "a76.c.3": "Опасный обгон велосипедиста",
-  "a76.c.5": "Запрещённый разворот",
-  "a77.c": "Алкоголь выше нормы",
-  "a77.c.2": "Алкоголь вдвое выше нормы",
-  "a77.c.3": "Наркотики в организме",
-  "a77.e": "Опасное вождение",
-  "a77.f": "Езда по встречной",
-};
 const rows = PICK.map((id) => FINES.rows.find((r) => r.id === id)!).filter(Boolean);
 const speed = FINES.rows.filter((r) => r.kind === "speed").map((r) => ({ l: r.speed_limit, f: r.speed_from, t: r.speed_to, e: r.fine_eur, p: r.points }));
 const limits = [...new Set(speed.map((s) => s.l))].sort((a, b) => a! - b!) as number[];
@@ -83,7 +68,7 @@ const boe = new Date(FINES.boeUpdated).toLocaleDateString("ru-RU", { day: "numer
             rows.map((r) => (
               <button type="button" aria-pressed="false" data-fine={r.fine_eur} data-pts={r.points} data-severe={r.id.startsWith("a77") ? "" : undefined} class="pc-v group flex items-center gap-2.5 rounded-xl border border-slate-200 px-3 py-2.5 text-left">
                 <span class="pc-check" aria-hidden="true" />
-                <span class="min-w-0 flex-1 text-[13px] font-medium leading-snug text-slate-700">{SHORT[r.id]}</span>
+                <span class="min-w-0 flex-1 text-[13px] font-medium leading-snug text-slate-700">{fineName(r.id)}</span>
                 <span class="flex flex-none flex-col items-end leading-tight">
                   <span class:list={["text-xs font-bold tabular-nums", r.points >= 6 ? "text-red-600" : "text-amber-600"]}>−{r.points}</span>
                   <span class="text-[11px] tabular-nums text-slate-500">{fineEur(r.fine_eur)}</span>

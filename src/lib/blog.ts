@@ -1,6 +1,7 @@
 /** Статьи блога из коллекции: сортировка, даты, похожие статьи */
 import { getCollection, type CollectionEntry } from "astro:content";
 import { withFacts } from "@/lib/facts";
+import { fine } from "@/lib/fines";
 
 export type Post = CollectionEntry<"blog">;
 
@@ -17,12 +18,14 @@ export const modified = (p: Post) => p.data.updatedAt ?? p.data.publishedAt;
 export const ruDate = (d: Date) => d.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" }).replace(/\s*г\.$/, "");
 
 /** {YEAR} и {TASA.x} во frontmatter → год и пошлины: заголовки и описания не устаревают сами */
+/** {FINE.a76.g} в ответах FAQ → «200 € и −6 баллов» */
+const withFines = (s: string) => s.replace(/\{FINE\.([^}]+)\}/g, (_, id: string) => fine(id));
 const YEAR_FIELDS = ["title", "cardTitle", "seoTitle", "description", "ogTitle", "ogDescription", "excerpt", "lead"] as const;
 function applyFacts(p: Post): Post {
   const data = { ...p.data };
   for (const k of YEAR_FIELDS) if (typeof data[k] === "string") (data as Record<string, unknown>)[k] = withFacts(data[k] as string);
   data.meta = data.meta?.map((m) => ({ ...m, text: withFacts(m.text) }));
-  data.faq = data.faq.map((f) => ({ q: withFacts(f.q), a: withFacts(f.a) }));
+  data.faq = data.faq.map((f) => ({ q: withFacts(f.q), a: withFines(withFacts(f.a)) }));
   data.sidebar = data.sidebar.map((b) =>
     "html" in b ? { ...b, html: withFacts(b.html), title: "title" in b ? withFacts(b.title) : undefined } : b
   ) as typeof data.sidebar;
