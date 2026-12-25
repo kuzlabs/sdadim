@@ -4,7 +4,7 @@
  * скрипт подмешивает цены и потоки из Supabase и подсвечивает тариф, который выбрал квиз.
  */
 import { ArrowRight, Check, User, Users } from "@lucide/astro";
-import { COURSE, FALLBACK_ADDONS, getPlans, INDIVIDUAL_PLANS } from "@/lib/plans";
+import { COMPARE, COURSE, FALLBACK_ADDONS, getPlans, INDIVIDUAL_PLANS, planExtras } from "@/lib/plans";
 import { MARKET } from "@/lib/license-costs";
 import { ASK_LINK, botLink } from "@/lib/home-links";
 import { cn } from "@/lib/utils";
@@ -52,7 +52,7 @@ const minPrice = Math.min(...plans.map((p) => p.price));
     <div role="tabpanel" id="panel-groups" aria-labelledby="tab-groups" data-panel="groups">
     <div class="grid gap-4 lg:grid-cols-3">
       {
-        plans.map((plan) => {
+        plans.map((plan, idx) => {
           const dark = plan.highlight;
           return (
             <div
@@ -79,12 +79,11 @@ const minPrice = Math.min(...plans.map((p) => p.price));
               <p class={cn("mt-1 text-sm", dark ? "text-white/60" : "text-slate-500")}>разовый платёж</p>
 
               <ul class={cn("mt-7 flex-1 space-y-3 border-t pt-7", dark ? "border-white/10" : "border-slate-100")}>
-                {plan.features
-                  .filter((f) => f.included)
-                  .map((f) => (
+                {idx > 0 && <li class={cn("text-[15px] font-semibold", dark ? "text-white" : "text-slate-900")}>Всё из «{plans[idx - 1].name}», плюс:</li>}
+                {planExtras(idx).map((text) => (
                     <li class={cn("flex gap-3 text-[15px] leading-snug", dark ? "text-white/85" : "text-slate-700")}>
                       <Check class={cn("mt-0.5 h-4 w-4 shrink-0", dark ? "text-[#60a5fa]" : "text-blue-600")} stroke-width={2.5} />
-                      <PlanFeature text={f.text} />
+                      <PlanFeature text={text} />
                     </li>
                   ))}
               </ul>
@@ -108,6 +107,37 @@ const minPrice = Math.min(...plans.map((p) => p.price));
         })
       }
     </div>
+
+    <!-- Сравнение построчно: на телефоне название строки — над значениями -->
+    <table class="compare mt-6 w-full overflow-hidden rounded-3xl border border-slate-200 text-sm sm:text-[15px]">
+      <caption class="sr-only">Сравнение тарифов</caption>
+      <thead>
+        <tr>
+          <th scope="col" class="text-left font-semibold text-slate-900"><span class="max-sm:sr-only">Что входит</span></th>
+          {plans.map((p) => <th scope="col" class={cn("font-semibold text-slate-900", p.highlight && "compare-hl")}>{p.name}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          COMPARE.map((row) => (
+            <tr>
+              <th scope="row" class="text-left font-medium text-slate-700">{row.label}</th>
+              {row.cells.map((c, i) => (
+                <td class={cn("text-center", plans[i].highlight && "compare-hl")}>
+                  {c === true ? (
+                    <><Check class="mx-auto h-[18px] w-[18px] text-blue-600" stroke-width={2.5} aria-hidden="true" /><span class="sr-only">есть</span></>
+                  ) : c === false ? (
+                    <><span aria-hidden="true" class="text-slate-300">—</span><span class="sr-only">нет</span></>
+                  ) : (
+                    <span class="font-medium text-slate-900">{c}</span>
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
 
     <!-- Ближайшие старты: информативно, дата выбирается при оформлении в боте -->
     <div data-streams hidden class="mt-6 rounded-3xl border border-slate-200 p-6 sm:p-8">
@@ -317,6 +347,20 @@ const minPrice = Math.min(...plans.map((p) => p.price));
 </script>
 
 <style>
+  .compare { border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+  .compare :is(th, td) { @apply px-3 py-3.5 sm:px-6; }
+  .compare tbody > tr > * { @apply border-t border-slate-100; }
+  .compare .compare-hl { @apply bg-blue-600/[0.06]; }
+  .compare thead th:first-child { width: 37%; }
+  @media (max-width: 639px) {
+    .compare, .compare :is(thead, tbody) { display: block; }
+    .compare tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .compare tr > th:first-child { grid-column: 1 / -1; @apply pb-0.5 text-center; }
+    .compare thead tr > th:first-child { display: none; }
+    .compare tbody > tr > td { @apply border-t-0 pt-1.5; }
+    .compare tr > :is(th, td) { @apply px-1; }
+    .compare thead tr > th { @apply flex items-center justify-center text-xs; }
+  }
   .pricing-tab {
     @apply flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-semibold text-slate-500 transition-colors hover:text-slate-900;
   }

@@ -1,0 +1,110 @@
+---
+/** Гайд «Кто проезжает первым» с пробным уроком: страница, которой делятся. Данные — src/data/lesson-demo.ts */
+import { ArrowRight } from "@lucide/astro";
+import Base from "@/layouts/Base.astro";
+import Accordion from "@/components/article/Accordion.astro";
+import FinalCta from "@/components/home/FinalCta.astro";
+import LessonDemo from "@/components/home/LessonDemo.astro";
+import Crumbs from "@/components/words/Crumbs.astro";
+import { PASS_RATE } from "@/data/home/content";
+import { CYCLIST_RULES, EXCEPTIONS, LESSON_FAQ, RIGHT_RULES } from "@/data/lesson-demo";
+import { COURSE } from "@/lib/plans";
+import { lessonSeo } from "@/lib/seo";
+
+const HOW = [
+  { t: "Найдите, у кого справа свободно", d: "Он и едет первым. На картинке смотрите от лица каждого водителя, а не со своей стороны." },
+  { t: "Мысленно уберите эту машину", d: "Посмотрите снова, у кого теперь справа никого. Он второй." },
+  { t: "Проверьте исключения", d: "Кольцо, грунтовка, выезд из двора, полоса разгона, рельсы. Если есть хоть одно, помеха справа не работает." },
+];
+const MORE = [
+  { href: "/blog/tema-1-dgt-opredeleniya-i-dorogi", t: "Тема 1 DGT: определения и дороги", d: "Ловушки, цифры и мини-тест" },
+  { href: "/blog/teoreticheskiy-ekzamen-dgt", t: "Теоретический экзамен DGT", d: "Формат, язык и слова, на которых валят" },
+  { href: "/ispanskij-dlya-dgt", t: "Испанский для DGT", d: "Бесплатный тренажёр слов из вопросов" },
+];
+---
+
+<Base seo={lessonSeo()}>
+  <div class="bg-white text-slate-900">
+    <main>
+      <div class="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-6 md:pb-20 md:pt-10">
+        <Crumbs items={[{ name: "Главная", href: "/" }, { name: "Пробный урок" }]} />
+        <h1 class="mt-4 max-w-3xl text-[2rem] font-semibold leading-[1.1] tracking-[-0.025em] sm:text-5xl">Кто проезжает первым в Испании: пробный урок DGT</h1>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">Помеха справа, пять исключений и обгон велосипедистов. Пройдите три настоящих вопроса экзамена, а ниже — всё то же текстом, чтобы сохранить и вернуться.</p>
+        <div class="mt-8"><LessonDemo /></div>
+      </div>
+
+      <article class="mx-auto max-w-3xl space-y-14 px-4 pb-20 sm:px-6">
+        <section id="sprava" class="scroll-mt-20">
+          <h2 class="h2">Помеха справа: главное правило</h2>
+          <p class="p">На перекрёстке без знаков и без работающего светофора вы уступаете всем, кто справа. Неважно, машина это, велосипед или повозка.</p>
+          <ul class="mt-5 space-y-3">
+            {RIGHT_RULES.map((r) => <li class="rounded-2xl bg-slate-50 p-4"><b lang="es" class="block font-semibold">{r.es}</b><span class="text-slate-600">{r.ru}</span></li>)}
+          </ul>
+          <p class="p">Поворачиваете налево — уступите тому, кто едет навстречу прямо: в повороте он окажется у вас справа.</p>
+        </section>
+
+        <section id="kak-reshat" class="scroll-mt-20">
+          <h2 class="h2">Как решать такую картинку на экзамене</h2>
+          <ol class="mt-5 space-y-5">
+            {HOW.map((s, i) => (
+              <li class="flex gap-4">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-600 text-sm font-semibold text-white">{i + 1}</span>
+                <div><h3 class="font-semibold leading-8">{s.t}</h3><p class="leading-relaxed text-slate-600">{s.d}</p></div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="isklyucheniya" class="scroll-mt-20">
+          <h2 class="h2">Пять исключений, когда правый не первый</h2>
+          <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+            {EXCEPTIONS.map((e) => (
+              <li class="overflow-hidden rounded-3xl border border-slate-200">
+                <img src={`/assets/urok/${e.img}.webp`} alt="" width="800" height="600" loading="lazy" class="aspect-[16/9] w-full object-cover" />
+                <div class="p-5">
+                  <p lang="es" class="text-sm font-medium text-blue-600">{e.es}</p>
+                  <h3 class="mt-0.5 font-semibold">{e.title}: {e.ru}</h3>
+                  <p class="mt-1.5 text-[15px] leading-relaxed text-slate-600">{e.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p class="p">Чтобы не учить списком: первым едет тот, кто на более важной дороге.</p>
+        </section>
+
+        <section id="velosipedisty" class="scroll-mt-20">
+          <h2 class="h2">Обгон велосипедистов</h2>
+          <ul class="mt-5 space-y-3">
+            {CYCLIST_RULES.map((r) => <li class="rounded-2xl bg-slate-50 p-4"><b lang="es" class="block font-semibold">{r.es}</b><span class="text-slate-600">{r.ru}</span></li>)}
+          </ul>
+          <p class="p">Ради велосипедиста можно пересечь сплошную линию, если дорога хорошо видна и навстречу никого нет. Не видно, что за поворотом, — едете сзади и ждёте.</p>
+        </section>
+
+        <aside class="rounded-3xl bg-blue-600/[0.07] p-6 sm:p-8">
+          <h2 class="text-xl font-semibold tracking-tight">Это один фрагмент из {COURSE.lessons} занятий</h2>
+          <p class="mt-2 leading-relaxed text-slate-600">На курсе так разбираем всю теорию DGT: живьём, на русском, в группе до {COURSE.group} человек. {PASS_RATE} учеников сдают с первого раза.</p>
+          <a href="/#pricing" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-blue-700">Программа и тарифы <ArrowRight class="h-4 w-4" /></a>
+        </aside>
+
+        <section id="faq" class="scroll-mt-20">
+          <h2 class="h2 mb-5">Частые вопросы</h2>
+          <Accordion items={LESSON_FAQ.map((f) => ({ question: f.q, answer: f.a }))} />
+        </section>
+
+        <nav aria-label="Читайте также" class="grid gap-3 sm:grid-cols-3">
+          {MORE.map((m) => (
+            <a href={m.href} class="rounded-2xl border border-slate-200 p-4 transition-colors hover:border-blue-300">
+              <span class="block font-semibold leading-snug">{m.t}</span><span class="mt-1 block text-sm text-slate-500">{m.d}</span>
+            </a>
+          ))}
+        </nav>
+      </article>
+      <FinalCta pricing="/#pricing" />
+    </main>
+  </div>
+</Base>
+
+<style>
+  .h2 { @apply text-2xl font-semibold tracking-tight sm:text-3xl; }
+  .p { @apply mt-4 text-[17px] leading-relaxed text-slate-700; }
+</style>

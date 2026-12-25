@@ -1,0 +1,301 @@
+---
+/**
+ * Пробный урок: восемь слайдов из настоящей презентации занятия 3 — ролик, правило, вопросы DGT с переводом
+ * слов по нажатию, итог. Данные — src/data/lesson-demo.ts. Фон слайдов — цвет презентаций, один в обеих темах.
+ * Без JS видны все слайды подряд. На ПК слайды лежат в одной ячейке сетки, чтобы высота не прыгала;
+ * на телефоне высота своя у каждого: иначе короткие слайды тянутся за длинными.
+ */
+import { ArrowLeft, ArrowRight, Check, Languages, RotateCcw, Share2, X } from "@lucide/astro";
+import { CYCLIST_RULES, DEMO_QUESTIONS, EXCEPTIONS, LESSON_URL, RIGHT_RULES } from "@/data/lesson-demo";
+import { PASS_RATE } from "@/data/home/content";
+import { COURSE } from "@/lib/plans";
+import { qImg, qSrcset } from "@/lib/words";
+
+const IMG = "/assets/urok";
+
+/** Режем текст на куски: обычный и слова с переводом */
+const split = (text: string, terms: [string, string][]) => {
+  const out: { text: string; tr?: string }[] = [];
+  let rest = text;
+  while (rest) {
+    const hit = terms.map(([es, tr]) => ({ es, tr, at: rest.indexOf(es) })).filter((t) => t.at >= 0).sort((a, b) => a.at - b.at)[0];
+    if (!hit) break;
+    out.push({ text: rest.slice(0, hit.at) }, { text: hit.es, tr: hit.tr });
+    rest = rest.slice(hit.at + hit.es.length);
+  }
+  return [...out, { text: rest }].filter((p) => p.text);
+};
+
+type Q = (typeof DEMO_QUESTIONS)["derecha"];
+const SLIDES: ({ kind: "cover" | "video" | "rule" | "cards" | "result" } | { kind: "quiz"; q: Q })[] = [
+  { kind: "cover" },
+  { kind: "video" },
+  { kind: "quiz", q: DEMO_QUESTIONS.ciclistas },
+  { kind: "rule" },
+  { kind: "quiz", q: DEMO_QUESTIONS.derecha },
+  { kind: "cards" },
+  { kind: "quiz", q: DEMO_QUESTIONS.glorieta },
+  { kind: "result" },
+];
+const total = SLIDES.filter((s) => s.kind === "quiz").length;
+---
+
+<div data-lesson data-total={total} data-url={LESSON_URL} class="lesson overflow-hidden rounded-3xl" role="region" aria-label="Пробный урок">
+  <div class="flex gap-1.5 px-5 pt-5 sm:px-9 sm:pt-7" aria-hidden="true">
+    {SLIDES.map((_, i) => <span data-seg data-on={i === 0 ? "" : undefined} class="seg h-1 flex-1 rounded-full" />)}
+  </div>
+
+  <div class="grid">
+    {
+      SLIDES.map((s, i) => (
+        <section data-slide={i} data-active={i === 0 ? "" : undefined} class="slide min-w-0 px-5 py-6 sm:px-9 sm:py-8" aria-label={`Слайд ${i + 1} из ${SLIDES.length}`}>
+          {s.kind === "cover" && (
+            <div class="grid h-full content-center items-center gap-6 md:grid-cols-[1fr_1.15fr] md:gap-8">
+              <div>
+                <p class="kicker">Фрагмент занятия 3 из {COURSE.lessons}</p>
+                <h3 class="mt-3 text-[2.1rem] font-extrabold leading-[1.05] tracking-[-0.035em] sm:text-[3.1rem]">Кто проезжает первым?</h3>
+                <p class="mt-4 text-base leading-relaxed text-[#475569] sm:text-lg">Обгон велосипедистов, помеха справа и ловушка про кольцо. {total} настоящих вопроса DGT, около трёх минут.</p>
+                <button type="button" data-next class="btn-main mt-6">Начать урок <ArrowRight class="h-4 w-4" /></button>
+              </div>
+              <img src={`${IMG}/cover.webp`} alt="Перекрёсток в испанском городе" width="800" height="600" loading="lazy" class="melt w-full" />
+            </div>
+          )}
+
+          {s.kind === "video" && (
+            <div class="grid h-full content-center items-center gap-6 md:grid-cols-[1.25fr_1fr] md:gap-8">
+              <video data-video muted loop playsinline preload="none" poster={`${IMG}/ciclistas.webp`} width="880" height="660" class="w-full rounded-2xl" aria-label="Машина ждёт встречных, обгоняет группу велосипедистов с интервалом 1,5 метра и возвращается в полосу">
+                <source src={`${IMG}/ciclistas.mp4`} type="video/mp4" />
+              </video>
+              <div>
+                <p class="kicker">Adelantar a ciclistas</p>
+                <h3 class="slide-title">Обгон велосипедистов</h3>
+                <ul class="mt-5 space-y-4">
+                  {CYCLIST_RULES.map((r) => <li class="rule"><b lang="es">{r.es}</b><span>{r.ru}</span></li>)}
+                </ul>
+              </div>
+            </div>
+          )}
+
+          {s.kind === "rule" && (
+            <div class="grid h-full content-center items-center gap-6 md:grid-cols-[1fr_1.1fr] md:gap-8">
+              <div>
+                <p class="kicker">Sin señales: cede a la derecha</p>
+                <h3 class="slide-title">Нет знаков — уступите тому, кто справа</h3>
+                <ul class="mt-5 space-y-4">
+                  {RIGHT_RULES.map((r) => <li class="rule"><b lang="es">{r.es}</b><span>{r.ru}</span></li>)}
+                </ul>
+              </div>
+              <img src={`${IMG}/right.webp`} alt="Перекрёсток без знаков: у красной машины справа никого, она едет первой" loading="lazy" class="aspect-[4/3] w-full rounded-2xl object-cover" />
+            </div>
+          )}
+
+          {s.kind === "cards" && (
+            <div class="flex h-full flex-col justify-center">
+              <p class="kicker">Cinco excepciones</p>
+              <h3 class="slide-title">Пять исключений: кто первый</h3>
+              <ul class="mt-5 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-5">
+                {EXCEPTIONS.map((e) => (
+                  <li class="flex flex-col overflow-hidden rounded-2xl bg-[#fff] last:col-span-2 lg:last:col-span-1">
+                    <img src={`${IMG}/${e.img}.webp`} alt="" width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover max-lg:max-h-28" />
+                    <p class="p-3 text-sm leading-snug sm:p-3.5">
+                      <b lang="es" class="block text-xs font-semibold text-[#1d4ed8]">{e.es}</b>
+                      <b class="font-semibold">{e.title}</b> <span class="text-[#475569]">{e.ru}</span>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <p class="mt-4 text-[15px] font-medium text-[#475569]">Как запомнить: первым едет тот, кто на более важной дороге.</p>
+            </div>
+          )}
+
+          {s.kind === "quiz" && (
+            <div data-quiz class="grid h-full items-start gap-5 md:grid-cols-[1.1fr_1fr] md:gap-8">
+              <img src={qImg(s.q.img.src)} srcset={qSrcset(s.q.img.src)} sizes="(min-width: 768px) 560px, 100vw" alt="" width={s.q.img.w} height={s.q.img.h} loading="lazy" class="w-full rounded-2xl md:order-2" />
+              <div class="min-w-0">
+                <p class="kicker">Вопрос DGT</p>
+                <h3 lang="es" class="mt-2.5 text-lg font-bold leading-snug tracking-tight sm:text-[1.4rem] sm:leading-snug">
+                  {split(s.q.es, s.q.terms).map((p) => (p.tr ? <button type="button" data-term={p.tr} class="term">{p.text}</button> : p.text))}
+                </h3>
+                <p data-gloss aria-live="polite" class="mt-2 min-h-5 text-sm text-[#475569]">Нажмите на подчёркнутое слово — покажем перевод</p>
+                <div class="mt-3 grid gap-2">
+                  {s.q.a.map((a, n) => (
+                    <button type="button" data-answer={a.ok ? "ok" : "no"} class="answer">
+                      <span class="letter">{"ABC"[n]}</span>
+                      <span class="min-w-0"><span lang="es" class="block">{a.es}</span><span data-ru hidden class="block text-sm font-normal text-[#475569]">{a.ru}</span></span>
+                      <Check class="ok-icon ml-auto h-5 w-5 shrink-0" /><X class="no-icon ml-auto h-5 w-5 shrink-0" />
+                    </button>
+                  ))}
+                </div>
+                <button type="button" data-translate class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1d4ed8]"><Languages class="h-4 w-4" /> Перевести вопрос</button>
+                <p data-ru hidden class="mt-3 text-sm leading-relaxed text-[#475569]">{s.q.ru}</p>
+                <p data-explain hidden class="mt-3 rounded-2xl bg-[#fff] p-4 text-[15px] leading-relaxed"><b data-verdict aria-live="polite"></b> {s.q.why}</p>
+              </div>
+            </div>
+          )}
+
+          {s.kind === "result" && (
+            <div class="mx-auto flex h-full max-w-2xl flex-col items-center justify-center text-center">
+              <p class="kicker">Итог</p>
+              <p class="mt-3 text-[4rem] font-extrabold leading-none tracking-[-0.04em] text-[#1d4ed8] sm:text-[5rem]"><span data-score>{total}</span> <span class="text-[#94a3b8]">из {total}</span></p>
+              <h3 data-result-title class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Вот так проходит урок</h3>
+              <p class="mt-3 text-base leading-relaxed text-[#475569]">На занятии то же самое, только вживую: преподаватель объясняет, вы отвечаете и сразу спрашиваете, что непонятно. {COURSE.lessons} уроков по {COURSE.hours} часа, и {PASS_RATE} учеников сдают теорию с первого раза.</p>
+              <div class="mt-6 flex w-full flex-col justify-center gap-2.5 sm:w-auto sm:flex-row">
+                <a href="/#pricing" class="btn-main">Выбрать тариф <ArrowRight class="h-4 w-4" /></a>
+                <button type="button" data-share class="btn-ghost"><Share2 class="h-4 w-4" /> <span data-share-label>Отправить другу</span></button>
+              </div>
+              <button type="button" data-restart class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[#475569]"><RotateCcw class="h-3.5 w-3.5" /> Пройти ещё раз</button>
+            </div>
+          )}
+        </section>
+      ))
+    }
+  </div>
+
+  <div class="flex items-center justify-between border-t border-[#0f172a]/10 px-5 py-3.5 sm:px-9">
+    <button type="button" data-prev disabled class="nav-btn"><ArrowLeft class="h-4 w-4" /> Назад</button>
+    <span data-count class="text-sm tabular-nums text-[#475569]">1 / {SLIDES.length}</span>
+    <button type="button" data-next data-nav-next class="nav-btn">Дальше <ArrowRight class="h-4 w-4" /></button>
+  </div>
+</div>
+
+<style>
+  .lesson { color: #0f1b3d; background: linear-gradient(180deg, #dcdad6, #ebe9e5); color-scheme: light; }
+  .seg { background: rgb(15 27 61 / 0.14); transition: background-color 0.3s; }
+  .seg[data-on] { background: #1d4ed8; }
+  .lesson[data-ready] .slide { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
+  .lesson[data-ready] .slide[data-active] { visibility: visible; opacity: 1; animation: slide-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  @media (max-width: 767px) { .lesson[data-ready] .slide:not([data-active]) { display: none; } }
+  @keyframes slide-in { from { opacity: 0; transform: translateX(28px); } }
+  .slide[data-active] .rule { animation: rise 0.5s both; }
+  .slide[data-active] .rule:nth-child(1) { animation-delay: 0.25s; }
+  .slide[data-active] .rule:nth-child(2) { animation-delay: 0.6s; }
+  .slide[data-active] .rule:nth-child(3) { animation-delay: 0.95s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+  .kicker { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9a4a12; }
+  .slide-title { margin-top: 0.5rem; font-size: clamp(1.6rem, 3.2vw, 2.25rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
+  .rule b { display: block; font-size: 1.0625rem; line-height: 1.35; font-weight: 700; }
+  .rule span { display: block; margin-top: 0.125rem; font-size: 0.9375rem; line-height: 1.45; color: #475569; }
+  .melt { mix-blend-mode: multiply; mask-image: radial-gradient(closest-side, #000 82%, transparent); }
+  .term { font: inherit; color: inherit; text-align: left; text-decoration: underline dotted #1d4ed8 2px; text-underline-offset: 5px; }
+  .term:hover, .term[aria-pressed="true"] { color: #1d4ed8; }
+  .answer { display: flex; align-items: center; gap: 0.75rem; width: 100%; padding: 0.7rem 0.875rem; border-radius: 1rem; background: rgb(255 255 255 / 0.75); text-align: left; font-weight: 600; line-height: 1.35; box-shadow: inset 0 0 0 1px rgb(15 27 61 / 0.08); transition: background-color 0.2s, box-shadow 0.2s; }
+  .answer:not(:disabled):hover { background: #fff; box-shadow: inset 0 0 0 1px #1d4ed8; }
+  .letter { display: grid; place-items: center; flex: none; width: 1.875rem; height: 1.875rem; border-radius: 0.6rem; background: rgb(15 27 61 / 0.07); font-size: 0.875rem; font-weight: 800; }
+  .ok-icon, .no-icon { display: none; }
+  .answer[data-state="ok"] { background: #dcfce7; box-shadow: inset 0 0 0 2px #16a34a; }
+  .answer[data-state="no"] { background: #fee2e2; box-shadow: inset 0 0 0 2px #dc2626; animation: shake 0.35s; }
+  .answer[data-state="ok"] .ok-icon { display: block; color: #15803d; }
+  .answer[data-state="no"] .no-icon { display: block; color: #b91c1c; }
+  @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+  .btn-main, .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.875rem 1.5rem; border-radius: 0.875rem; font-weight: 700; transition: background-color 0.2s; }
+  .btn-main { background: #1d4ed8; color: #fff; }
+  .btn-main:hover { background: #1e40af; }
+  .btn-ghost { background: #fff; color: #0f1b3d; }
+  .btn-ghost:hover { background: #f1f5f9; }
+  .nav-btn { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.5rem 0; font-size: 0.9375rem; font-weight: 700; color: #1d4ed8; }
+  .nav-btn:disabled { visibility: hidden; }
+  @media (prefers-reduced-motion: reduce) { .slide, .rule, .answer { animation: none !important; } }
+</style>
+
+<script>
+  import { wireQuiz } from "@/components/uchebnik/quiz";
+
+  document.querySelectorAll<HTMLElement>("[data-lesson]").forEach((root) => {
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const slides = [...root.querySelectorAll<HTMLElement>("[data-slide]")];
+    const segs = [...root.querySelectorAll<HTMLElement>("[data-seg]")];
+    const video = $<HTMLVideoElement>("[data-video]");
+    const total = Number(root.dataset.total);
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const right = new Set<number>();
+    let now = 0;
+
+    const show = (i: number) => {
+      now = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach((s, n) => {
+        s.toggleAttribute("data-active", n === now);
+        s.inert = n !== now;
+      });
+      segs.forEach((s, n) => s.toggleAttribute("data-on", n <= now));
+      $("[data-count]").textContent = `${now + 1} / ${slides.length}`;
+      $<HTMLButtonElement>("[data-prev]").disabled = now === 0;
+      $<HTMLButtonElement>("[data-nav-next]").disabled = now === slides.length - 1;
+      if (slides[now].contains(video)) {
+        if (calm) video.controls = true;
+        else video.play().catch(() => (video.controls = true));
+      } else video.pause();
+      $("[data-score]").textContent = String(right.size);
+      $("[data-result-title]").textContent = right.size === total ? "Отлично, ловушки вас не взяли" : "На этом и ловит экзамен";
+      // Верх урока мог уйти за экран: на телефоне слайды высокие
+      if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    };
+
+    const quizzes = slides.flatMap((slide, i) => {
+      if (!slide.querySelector("[data-quiz]")) return [];
+      const quiz = wireQuiz(slide);
+      const ru = [...slide.querySelectorAll<HTMLElement>("[data-ru]")];
+      const gloss = slide.querySelector<HTMLElement>("[data-gloss]")!;
+      const hint = gloss.textContent;
+      const terms = [...slide.querySelectorAll<HTMLElement>("[data-term]")];
+      const translate = slide.querySelector<HTMLElement>("[data-translate]")!;
+      const setRu = (on: boolean) => {
+        ru.forEach((x) => (x.hidden = !on));
+        translate.hidden = on;
+      };
+      translate.addEventListener("click", () => setRu(true));
+      quiz.answers.forEach((b) =>
+        b.addEventListener("click", () => {
+          if (b.dataset.answer === "ok") right.add(i);
+          setRu(true);
+        })
+      );
+      terms.forEach((t) =>
+        t.addEventListener("click", () => {
+          terms.forEach((x) => x.setAttribute("aria-pressed", String(x === t)));
+          gloss.textContent = `${t.textContent} — ${t.dataset.term}`;
+        })
+      );
+      return [
+        () => {
+          quiz.reset();
+          setRu(false);
+          terms.forEach((x) => x.setAttribute("aria-pressed", "false"));
+          gloss.textContent = hint;
+        },
+      ];
+    });
+
+    root.querySelectorAll("[data-next]").forEach((b) => b.addEventListener("click", () => show(now + 1)));
+    $("[data-prev]").addEventListener("click", () => show(now - 1));
+    $("[data-restart]").addEventListener("click", () => {
+      right.clear();
+      quizzes.forEach((reset) => reset());
+      show(0);
+    });
+    root.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") show(now + 1);
+      if (e.key === "ArrowLeft") show(now - 1);
+    });
+
+    $("[data-share]").addEventListener("click", async () => {
+      const url = new URL(root.dataset.url!, location.origin).href;
+      const text = `Кто проезжает первым? У меня ${right.size} из ${total} в пробном уроке DGT. А у вас?`;
+      try {
+        if (navigator.share) return await navigator.share({ title: "Пробный урок DGT на русском", text, url });
+        await navigator.clipboard.writeText(`${text} ${url}`);
+        $("[data-share-label]").textContent = "Ссылка скопирована";
+      } catch {
+        /* передумали делиться — ничего не делаем */
+      }
+    });
+
+    // Урок ушёл с экрана — ролик на паузу
+    new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) video.pause();
+      else if (!calm && slides[now].contains(video)) video.play().catch(() => {});
+    }).observe(root);
+
+    slides.forEach((s, n) => (s.inert = n !== 0));
+    root.dataset.ready = "";
+  });
+</script>

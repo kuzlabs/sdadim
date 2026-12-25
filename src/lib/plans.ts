@@ -109,6 +109,27 @@ const BASE_PLANS: Plan[] = [
   },
 ];
 
+/** Карточка тарифа: пункты, которых нет в тарифах дешевле. Полный список — в таблице COMPARE */
+export const planExtras = (idx: number): string[] => {
+  const cheaper = new Set(BASE_PLANS.slice(0, idx).flatMap((p) => p.features.filter((f) => f.included).map((f) => f.text)));
+  return BASE_PLANS[idx].features.filter((f) => f.included && !cheaper.has(f.text)).map((f) => f.text);
+};
+
+/** Сравнение групповых тарифов построчно: true — есть, false — нет, строка — сколько или как. Порядок колонок — BASE_PLANS */
+export const COMPARE: { label: string; cells: [Cell, Cell, Cell] }[] = [
+  { label: LIVE, cells: [true, true, true] },
+  { label: "Тест и домашка после урока", cells: [true, true, true] },
+  { label: BOOK_NAME, cells: [true, true, true] },
+  { label: "Чат с преподавателем", cells: [true, true, true] },
+  { label: "Skilyapp Premium и записи уроков", cells: [accessTerm("theory"), accessTerm("pro"), accessTerm("vip")] },
+  { label: "Испанский для водителей", cells: [false, true, true] },
+  { label: "Документы", cells: [false, "Инструкции", "Разбираем ваши"] },
+  { label: "Запись на экзамен DGT", cells: [false, "Инструкция", "Вместе с вами"] },
+  { label: "Личная поддержка в VIP-чате", cells: [false, false, true] },
+  { label: "Зачёт стажа: 12 баллов вместо 8", cells: [false, false, true] },
+];
+type Cell = boolean | string;
+
 // Map DB plan id → index in BASE_PLANS
 const DB_ID_MAP: Record<string, number> = { theory: 0, basic: 0, pro: 1, vip: 2 };
 

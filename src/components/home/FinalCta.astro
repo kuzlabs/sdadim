@@ -5,6 +5,9 @@ import { ASK_LINK } from "@/lib/home-links";
 import { COURSE } from "@/lib/plans";
 import LicenceTile from "./LicenceTile.astro";
 import Road from "./Road.astro";
+
+/** На страницах без своих тарифов — ссылка на главную */
+const { pricing = "#pricing" } = Astro.props as { pricing?: string };
 ---
 
 <section class="px-4 pb-20 sm:px-6 md:pb-24">
@@ -25,7 +28,7 @@ import Road from "./Road.astro";
       </div>
 
       <div class="flex flex-col gap-3 sm:flex-row lg:flex-col">
-        <a href="#pricing" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#fde68a] px-6 py-3.5 text-base font-bold text-[#1e3a8a] shadow-[0_12px_28px_-10px_rgba(15,23,42,0.6)] transition-colors hover:bg-[#fcd34d]">
+        <a href={pricing} class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#fde68a] px-6 py-3.5 text-base font-bold text-[#1e3a8a] shadow-[0_12px_28px_-10px_rgba(15,23,42,0.6)] transition-colors hover:bg-[#fcd34d]">
           Выбрать тариф <ArrowRight class="h-4 w-4" />
         </a>
         <a

@@ -1,8 +1,9 @@
 /**
  * Факты о курсе в markdown для ИИ-ассистентов (llms.txt и llms-full.txt).
- * Только проверяемое, из тех же источников, что и сайт: результаты и проценты сдачи не пишем, пока их нечем подтвердить.
+ * Только проверяемое, из тех же источников, что и сайт. Процент сдачи — PASS_RATE, всегда с пометкой «по данным школы».
  */
-import { EXAM_READY, LESSON_FLOW, PROGRAM } from "@/data/home/content";
+import { EXAM_READY, LESSON_FLOW, PASS_RATE, PROGRAM } from "@/data/home/content";
+import { LESSON_URL } from "@/data/lesson-demo";
 import { loadPlanPrices } from "@/lib/course-data";
 import { SITE_URL } from "@/lib/discovery";
 import { COURSE, getPlans, INDIVIDUAL_PLANS } from "@/lib/plans";
@@ -19,6 +20,8 @@ export async function courseMarkdown(): Promise<string> {
 
 - Формат: ${COURSE.lessons} живых онлайн-уроков с преподавателем по ${COURSE.hours} часа, 2 раза в неделю, ${COURSE.weeks} недель; есть записи уроков
 - Группа: до ${COURSE.group} человек; можно заниматься вдвоём или индивидуально
+- Результат: ${PASS_RATE} учеников сдают теорию DGT с первого раза (по данным школы)
+- Бесплатно попробовать: интерактивный пробный урок — ${SITE_URL}${LESSON_URL}
 - Где: онлайн, из любого города Испании
 - Язык: объяснение на русском, вопросы DGT на испанском с разбором терминов
 - Между уроками: домашка в тренажёре Skilyapp с вопросами DGT и чат с преподавателем в Telegram

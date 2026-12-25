@@ -5,6 +5,7 @@
 import { cardTitle, getPosts, modified, type Post } from "@/lib/blog";
 import { COURSE, getPlans } from "@/lib/plans";
 import { PROGRAM } from "@/data/home/content";
+import { LESSON_FAQ, LESSON_URL } from "@/data/lesson-demo";
 import { FAQ_DATA } from "@/lib/home-faq";
 import { BASE, cap, hasPage, plural, setUrl, setWords, wordQuestions, wordSet, wordUrl, type Word, type WordSet } from "@/lib/words";
 import type { LandingPageData } from "@/data/landings";
@@ -333,6 +334,40 @@ export function landingSeo(page: LandingPageData): PageSeo {
       breadcrumbs([
         { name: "Главная", url: `${SITE_URL}/` },
         { name: page.shortName, url },
+      ]),
+    ],
+  };
+}
+
+/* ─── Пробный урок ───────────────────────────────────────── */
+
+export function lessonSeo(): PageSeo {
+  const url = `${SITE_URL}${LESSON_URL}`;
+  return {
+    title: "Помеха справа в Испании: пробный урок DGT на русском | Сдадим",
+    description: "Кто проезжает первым на перекрёстке в Испании: помеха справа, 5 исключений, кольцо и обгон велосипедистов. Интерактивный урок с вопросами DGT, бесплатно.",
+    canonical: url,
+    ogTitle: "Кто проезжает первым? Пробный урок DGT на русском",
+    ogImage: abs("/assets/og-probnyj-urok-dgt.jpg"),
+    ogType: "website",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "LearningResource",
+        name: "Кто проезжает первым: пробный урок DGT",
+        learningResourceType: "Интерактивный урок",
+        teaches: "Приоритет на перекрёстках и обгон велосипедистов в Испании",
+        url,
+        inLanguage: "ru",
+        isAccessibleForFree: true,
+        timeRequired: "PT3M",
+        isPartOf: { "@id": `${SITE_URL}/#course` },
+        provider: { "@id": `${SITE_URL}/#org` },
+      },
+      faqLd(LESSON_FAQ),
+      breadcrumbs([
+        { name: "Главная", url: `${SITE_URL}/` },
+        { name: "Пробный урок", url },
       ]),
     ],
   };

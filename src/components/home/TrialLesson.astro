@@ -1,0 +1,19 @@
+---
+/** Раздел главной с пробным уроком (LessonDemo) вместо рассказа о том, как мы объясняем */
+import { ArrowRight } from "@lucide/astro";
+import { LESSON_URL } from "@/data/lesson-demo";
+import { BASE, WORDS } from "@/lib/words";
+import LessonDemo from "./LessonDemo.astro";
+import SectionHead from "./SectionHead.astro";
+---
+
+<section id="urok" class="scroll-mt-16 py-20 md:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <SectionHead index="01" eyebrow="Пробный урок" title="Экзамен на испанском. Попробуйте, как мы его разбираем" desc="Это слайды с настоящего занятия. Ответьте на три вопроса DGT прямо здесь, без регистрации." />
+    <LessonDemo />
+    <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-blue-600">
+      <a href={LESSON_URL} class="inline-flex items-center gap-1.5 hover:text-blue-700">Весь гайд «Кто проезжает первым» <ArrowRight class="h-3.5 w-3.5" /></a>
+      <a href={BASE} class="inline-flex items-center gap-1.5 hover:text-blue-700">{WORDS.length} слов экзамена в бесплатном тренажёре <ArrowRight class="h-3.5 w-3.5" /></a>
+    </div>
+  </div>
+</section>

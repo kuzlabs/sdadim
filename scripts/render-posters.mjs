@@ -58,6 +58,7 @@ const bookPrice = uchebnik.match(/BOOK_PRICE = (\d+)/)[1];
 const [, heroWord, heroId, heroRu] = uchebnik.match(/HERO_QUESTION = {\s*word: "([^"]+)",\s*id: "([^"]+)",\s*ru: "([^"]+)"/);
 const question = JSON.parse(readFileSync(join(ROOT, "src/data/word-questions.json"), "utf8"))[heroWord].find((q) => q.id === heroId);
 const razdel = `data:image/webp;base64,${readFileSync(join(ROOT, "public/assets/uchebnik/razdel-light-1040.webp")).toString("base64")}`;
+const scene = `data:image/webp;base64,${readFileSync(join(ROOT, "public/assets/urok/right.webp")).toString("base64")}`;
 const tags = (...items) => `<div class="tags">${items.map((t) => `<span class="tag">${t}</span>`).join("")}</div>`;
 const phone = `<div class="phone"><p class="ql">Вопрос DGT</p><img src="${question.img.src}"><p class="qe">${question.es}</p><p class="qr">${heroRu}</p>${question.a.map((a) => `<p class="qa">${a.es}</p>`).join("")}</div>`;
 const headline = (l1, l2) => `<div class="text"><div class="l">${l1}</div><div class="l y">${l2}</div></div>`;
@@ -78,6 +79,7 @@ const OG = {
   "sdacha-dgt-por-libre": headline("Экзамен DGT", `${tile(car("#1e3a8a", 2.4))} без автошколы`) + tags("Запись самому, por libre", "Теория на русском"),
   "prava-v-ispanii-bez-obmena": headline("Обмена прав нет?", `Сдайте ${lic} в Испании`) + tags(lessons, "На русском"),
   "samostoyatelnyy-kurs-dgt": phone + headline("Теория DGT", `${tile(book)} в телефоне`) + tags("На русском", "В своём темпе"),
+  "probnyj-urok-dgt": `<img class="tablet" style="top:150px" src="${scene}">` + headline("Кто проедет", "первым?") + tags("Пробный урок DGT", "3 вопроса"),
   kurs: `<div class="text"><div class="l">В Испании <span class="tile">${car("#1e3a8a", 2.4)}</span> свои правила.</div><div class="l y">Разберём их <span class="lic">${licence}</span> на русском.</div></div>
 ${tags(`Курс теории DGT: ${COURSE.lessons} уроков`, `С преподавателем, до ${COURSE.group} человек`)}`,
   uchebnik: `<img class="tablet" src="${razdel}">${phone}<div class="text"><div class="l">Вся теория DGT</div><div class="l y"><span class="tile">${book}</span> в учебнике</div></div>

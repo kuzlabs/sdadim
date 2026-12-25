@@ -13,7 +13,11 @@ export interface Testimonial {
 }
 
 
+/** Доля сдавших теорию с первого раза — по данным школы (владелец, 25.12.2026). Меняется — править только здесь */
+export const PASS_RATE = "9 из 10";
+
 export const HERO_FACTS = [
+  { value: PASS_RATE, label: "сдают с первого раза", accent: true },
   { value: `${COURSE.lessons} уроков`, label: "вживую, по 2 часа" },
   { value: `${COURSE.weeks} недель`, label: "2 урока в неделю" },
   { value: `до ${COURSE.group}`, label: "человек в группе" },

@@ -6,6 +6,7 @@ import { getPosts, cardTitle, modified, type Post } from "@/lib/blog";
 import { LEGAL_TABS, legalPath } from "@/lib/seo";
 import { BASE, PAGE_WORDS, WORD_SETS, setUrl, wordUrl } from "@/lib/words";
 import { LANDING_PAGES } from "@/data/landings";
+import { LESSON_URL } from "@/data/lesson-demo";
 import synced from "@/data/words-sync.json";
 
 export const SITE_URL = "https://sdadim.eu";
@@ -39,6 +40,7 @@ export async function discoveryPages(): Promise<{ pages: DiscoveryPage[]; posts:
       lastmod: BUILD_DATE,
       kind: "landing" as const,
     })),
+    { route: LESSON_URL, outputPath: `${LESSON_URL.slice(1)}.html`, canonical: `${SITE_URL}${LESSON_URL}`, changefreq: "monthly", priority: "0.9", lastmod: BUILD_DATE, kind: "landing" },
     { route: "/uchebnik-dgt", outputPath: "uchebnik-dgt.html", canonical: `${SITE_URL}/uchebnik-dgt`, changefreq: "weekly", priority: "0.9", lastmod: BUILD_DATE, kind: "landing" },
     { route: "/blog", outputPath: "blog.html", canonical: `${SITE_URL}/blog`, changefreq: "daily", priority: "0.9", lastmod: blogLastmod, kind: "blog-index" },
     { route: "/karta-sayta", outputPath: "karta-sayta.html", canonical: `${SITE_URL}/karta-sayta`, changefreq: "weekly", priority: "0.7", lastmod: BUILD_DATE, kind: "sitemap-html" },

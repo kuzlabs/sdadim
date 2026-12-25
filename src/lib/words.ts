@@ -77,6 +77,7 @@ export const PAGE_WORDS = WORDS.filter(hasPage);
 /** До 3 вопросов экзамена со словом — для его страницы; первый совпадает с примером ex. */
 const QS = rawQs as Record<string, ExamQuestion[]>;
 export const wordQuestions = (w: Word): ExamQuestion[] => QS[w.id] ?? [];
+export const findQuestion = (id: string): ExamQuestion | undefined => Object.values(QS).flat().find((q) => q.id === id);
 
 /** Картинки других вопросов для витрины баннера Skilyapp: свои у каждой страницы, без случайности. */
 const ALL_PICS = [...new Map(Object.values(QS).flat().filter((q) => q.img).map((q) => [q.id, q.img!.src])).entries()];

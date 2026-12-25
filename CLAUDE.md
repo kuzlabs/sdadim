@@ -104,7 +104,10 @@ Frontmatter — единственный источник: страница, к�
 | FAQ (и FAQPage-схема) | `src/lib/home-faq.ts` |
 | Тарифы: группы и вкладка «Индивидуально» (цены и опции из Supabase поверх) | `src/lib/plans.ts` (`INDIVIDUAL_PLANS`, `FALLBACK_ADDONS`), `src/lib/course-data.ts` |
 | Число уроков, недели, размер группы | `COURSE` в `src/lib/plans.ts`; в текстах — только `${COURSE.lessons}`. Меняется число — дописать темы в `PROGRAM` (иначе сборка упадёт) и перерисовать og |
-| Факты о курсе для ИИ (llms.txt, llms-full.txt) | `src/lib/course-md.ts` — только проверяемое, без неподтверждённых результатов |
+| Факты о курсе для ИИ (llms.txt, llms-full.txt) | `src/lib/course-md.ts` — только проверяемое; процент сдачи — `PASS_RATE` с пометкой «по данным школы» |
+| Доля сдавших с первого раза | `PASS_RATE` в `src/data/home/content.ts` — цифру руками не писать |
+| Пробный урок (главная и `/probnyj-urok-dgt`) | `src/data/lesson-demo.ts`, `src/components/home/LessonDemo.astro`; сцены из презентаций skilyapp — `public/assets/urok/`, вопросы — по id из бесплатной базы |
+| Таблица сравнения тарифов | `COMPARE` в `src/lib/plans.ts` — меняете `features` тарифа, проверьте и её |
 | Квиз подбора тарифа | `src/lib/course-quiz.ts` (порядок ответов синхронно с ботом) |
 | Цены прав, пошлина DGT | `src/lib/license-costs.ts` (синхронно с pasoplan.com) |
 | SEO, JSON-LD | `src/lib/seo.ts`; sitemap/RSS/llms — `src/pages/*.ts` |
