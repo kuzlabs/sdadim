@@ -43,6 +43,8 @@ faq:
     a: "Абсолютный приоритет пешехода, полная остановка на STOP, нельзя стоять на переходе даже в пробке, и строгие ограничения 30 км/ч в городах."
 ---
 
+import { COURSE } from "@/lib/plans";
+
 <Stats stats={[
   { value: "739 €", label: "Полная стоимость прав",  note: "всё включено" },
   { value: "0",     label: "Ошибок на экзамене",     note: "с первого раза" },
@@ -166,7 +168,7 @@ faq:
 
 <div class="bg-gradient-to-r from-emerald-900/30 to-emerald-500/10 border border-emerald-500/20 rounded-2xl p-6 lg:p-10 text-center">
   <h3 class="text-2xl lg:text-3xl font-bold text-slate-900 mb-4">Готовитесь к теории DGT?</h3>
-  <p class="text-slate-700 mb-8 max-w-2xl mx-auto">Sdadim объясняет правила на понятном русском языке. ИИ-репетитор разбирает каждый вопрос с логикой, а не просто выдаёт правильный ответ. За 10 живых уроков вы пройдёте все темы экзамена DGT.</p>
+  <p class="text-slate-700 mb-8 max-w-2xl mx-auto">Sdadim объясняет правила на понятном русском языке. ИИ-репетитор разбирает каждый вопрос с логикой, а не просто выдаёт правильный ответ. За {COURSE.lessons} живых уроков вы пройдёте все темы экзамена DGT.</p>
   <a href="https://t.me/skilyapp_bot?start=course" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-600 text-white font-bold px-8 py-3.5 rounded-xl transition-all hover:shadow-[0_0_20px_rgba(52,211,153,0.3)] w-full sm:w-auto text-lg">Начать подготовку бесплатно</a>
 </div>
 

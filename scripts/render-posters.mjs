@@ -20,9 +20,9 @@ const logo = `data:image/svg+xml;base64,${readFileSync(join(ROOT, "public/logo.s
 const SIZES = { post: 1350, story: 1920 };
 
 const POSTERS = {
-  kurs: { l1: "Теория DGT —", l2: "на русском", sub: "10 живых уроков. Вторник и четверг, 18:00–20:00", tags: ["Группа до 8 человек", START] },
+  kurs: { l1: "Теория DGT —", l2: "на русском", sub: `${COURSE.lessons} живых уроков. Вторник и четверг, 18:00–20:00`, tags: ["Группа до 8 человек", START] },
   turismo: { l1: "Turismo —", l2: "не туризм", sub: "На экзамене DGT это легковой автомобиль", tags: ["Слова-ловушки DGT"] },
-  programma: { l1: "Вся теория —", l2: "10 уроков", sub: "Правило, испанские слова, тест и домашка", tags: ["Программа курса", START] },
+  programma: { l1: "Вся теория —", l2: `${COURSE.lessons} уроков`, sub: "Правило, испанские слова, тест и домашка", tags: ["Программа курса", START] },
 };
 
 const car = (color, width) => `<svg viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/></svg>`;

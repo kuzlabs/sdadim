@@ -36,12 +36,16 @@ export const PROGRAM = [
   { title: "Авария, машина, экзамен", es: "Accidentes y conducción", desc: "Первая помощь, поломка в дороге и тактика: как сдавать сам экзамен" },
 ];
 
+if (PROGRAM.length !== COURSE.lessons) {
+  throw new Error(`[course] В курсе ${COURSE.lessons} уроков (COURSE в lib/plans.ts), а в PROGRAM описано ${PROGRAM.length}. Допишите темы в src/data/home/content.ts`);
+}
+
 export const STEPS = [
   {
     icon: BookOpen,
     title: "Учите теорию",
     time: `≈ ${COURSE.weeks} недель`,
-    desc: "10 живых уроков, 2 раза в неделю, домашка и тренажёр с базой вопросов DGT. Всё объясняем на русском.",
+    desc: `${COURSE.lessons} живых уроков, 2 раза в неделю, домашка и тренажёр с базой вопросов DGT. Всё объясняем на русском.`,
     ours: true,
   },
   {

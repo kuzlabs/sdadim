@@ -1,7 +1,10 @@
 /** Тарифы курса. Цены по умолчанию; актуальные подмешиваются из Supabase (getPlans). */
 
-/** Объём группового курса — единственное место; дни и время — у каждого потока свои (lib/streams.ts); программа по урокам — PROGRAM в data/home/content.ts */
-export const COURSE = { lessons: 10, hours: 2, weeks: 5, group: 8 };
+/** Уроков в курсе. Меняете число — допишите темы в PROGRAM (сборка проверит) и перерисуйте картинки: `npm run posters -- og` */
+const LESSONS = 10;
+
+/** Объём группового курса — единственное место; недели считаются из уроков (2 в неделю); дни и время — у каждого потока свои (lib/streams.ts); программа по урокам — PROGRAM в data/home/content.ts */
+export const COURSE = { lessons: LESSONS, hours: 2, weeks: Math.ceil(LESSONS / 2), group: 8 };
 
 const LIVE = `${COURSE.lessons} живых уроков по ${COURSE.hours} часа`;
 const HOMEWORK = "Тест и домашнее задание после каждого урока";

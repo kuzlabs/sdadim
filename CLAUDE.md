@@ -103,6 +103,8 @@ Frontmatter — единственный источник: страница, к�
 | Тексты, шаги, отзывы | `src/data/home/content.ts` |
 | FAQ (и FAQPage-схема) | `src/lib/home-faq.ts` |
 | Тарифы: группы и вкладка «Индивидуально» (цены и опции из Supabase поверх) | `src/lib/plans.ts` (`INDIVIDUAL_PLANS`, `FALLBACK_ADDONS`), `src/lib/course-data.ts` |
+| Число уроков, недели, размер группы | `COURSE` в `src/lib/plans.ts`; в текстах — только `${COURSE.lessons}`. Меняется число — дописать темы в `PROGRAM` (иначе сборка упадёт) и перерисовать og |
+| Факты о курсе для ИИ (llms.txt, llms-full.txt) | `src/lib/course-md.ts` — только проверяемое, без неподтверждённых результатов |
 | Квиз подбора тарифа | `src/lib/course-quiz.ts` (порядок ответов синхронно с ботом) |
 | Цены прав, пошлина DGT | `src/lib/license-costs.ts` (синхронно с pasoplan.com) |
 | SEO, JSON-LD | `src/lib/seo.ts`; sitemap/RSS/llms — `src/pages/*.ts` |
