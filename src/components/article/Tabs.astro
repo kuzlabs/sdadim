@@ -17,7 +17,7 @@ const { labels } = Astro.props;
 ---
 
 <div data-tabs class="my-8 not-prose rounded-2xl border border-slate-200 overflow-hidden">
-  <div class="flex border-b border-slate-200 bg-slate-50 overflow-x-auto" role="tablist">
+  <div class="flex border-b border-slate-200 bg-slate-50 overflow-x-auto [scrollbar-width:none]" role="tablist">
     {
       labels.map((label, i) => (
         <button
@@ -26,7 +26,7 @@ const { labels } = Astro.props;
           data-tab={i}
           aria-selected={i === 0 ? "true" : "false"}
           class={cn(
-            "px-5 py-3 text-sm font-semibold whitespace-nowrap transition-colors border-b-2 -mb-[1px]",
+            "px-5 py-3 text-sm font-semibold whitespace-nowrap transition-colors border-b-2",
             "aria-selected:text-slate-900 aria-selected:border-blue-500",
             "aria-[selected=false]:text-slate-500 aria-[selected=false]:border-transparent aria-[selected=false]:hover:text-slate-700"
           )}
