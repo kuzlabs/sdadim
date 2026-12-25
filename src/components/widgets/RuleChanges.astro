@@ -1,0 +1,35 @@
+---
+/**
+ * Изменения правил карточками «Было → Стало → На экзамене».
+ *   <RuleChanges items={[{ title: "Обгон", was: "…", now: "…", exam: "…" }]} />
+ * Тексты допускают inline-HTML.
+ */
+interface Props {
+  items: { title: string; was: string; now: string; exam: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="not-prose my-8 space-y-4">
+  {
+    items.map((r) => (
+      <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <h3 class="px-5 pt-4 text-base font-bold text-slate-900">{r.title}</h3>
+        <dl class="grid gap-4 px-5 py-4 text-[15px] leading-snug sm:grid-cols-2">
+          <div>
+            <dt class="mb-1 text-xs font-bold uppercase tracking-wider text-slate-500">Было</dt>
+            <dd class="text-slate-500" set:html={r.was} />
+          </div>
+          <div>
+            <dt class="mb-1 text-xs font-bold uppercase tracking-wider text-emerald-700">Стало</dt>
+            <dd class="font-medium text-slate-900" set:html={r.now} />
+          </div>
+        </dl>
+        <p class="border-t border-slate-200 bg-slate-50 px-5 py-3 text-sm leading-snug text-slate-600">
+          <strong class="text-slate-900">На экзамене: </strong><Fragment set:html={r.exam} />
+        </p>
+      </article>
+    ))
+  }
+</div>
