@@ -1,6 +1,7 @@
 ---
 /**
  * Шапка сайта: статичный HTML + ~1 КБ скрипта (тема, меню, граница при прокрутке). Без React.
+ * При прокрутке вниз прячется, вверх — выезжает (html[data-header-hidden]; отступ прилипающих блоков — --header-offset в index.css).
  * На главной лежит поверх синего первого экрана (data-over): прозрачная, при прокрутке синяя, ниже сцены — обычная.
  */
 import { Menu, Moon, Sun, X } from "@lucide/astro";
@@ -35,7 +36,7 @@ const toggleClass =
 <header
   data-header
   data-over={overScene ? "" : undefined}
-  class="group/header sticky top-0 z-50 border-b border-transparent bg-white/80 backdrop-blur-xl transition-colors data-[scrolled]:border-slate-200/80"
+  class="group/header sticky top-0 z-50 border-b border-transparent bg-white/80 backdrop-blur-xl transition duration-300 motion-reduce:transition-none data-[scrolled]:border-slate-200/80"
 >
   <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
     <a href="/" class="flex items-center gap-2.5" aria-label="Sdadim — на главную">
@@ -131,7 +132,24 @@ const toggleClass =
     const dark = document.documentElement.classList.contains("dark");
     themeColor?.setAttribute("content", sceneVisible ? "#2f74f1" : dark ? "#0a0e16" : "#ffffff");
   };
-  addEventListener("scroll", syncHeader, { passive: true });
+  // Вниз — прячем, вверх — показываем. Порог гасит дрожание пальца, clamp — «резинку» iOS у краёв страницы
+  const root = document.documentElement;
+  let lastY = window.scrollY;
+  const syncHidden = () => {
+    const y = Math.max(0, Math.min(window.scrollY, root.scrollHeight - innerHeight));
+    const atTop = y <= header.offsetHeight;
+    if (!atTop && Math.abs(y - lastY) < 6) return;
+    root.toggleAttribute("data-header-hidden", !atTop && y > lastY && menu.hidden);
+    lastY = y;
+  };
+  addEventListener(
+    "scroll",
+    () => {
+      syncHeader();
+      syncHidden();
+    },
+    { passive: true }
+  );
   syncHeader();
 
   if (sceneVisible && scene) {
@@ -182,6 +200,9 @@ const toggleClass =
 </script>
 
 <style>
+  /* Фокус с клавиатуры внутри шапки возвращает её на экран */
+  :global(html[data-header-hidden]) header[data-header]:not(:has(:focus-visible)) { transform: translateY(-100%); }
+
   /* Поверх .brand-scene палитра шапки одна в обеих темах: переопределяем переменные, классы разметки те же */
   header[data-header][data-over] {
     --c-slate-900: 255 255 255;

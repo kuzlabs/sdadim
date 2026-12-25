@@ -14,6 +14,10 @@
     display: none !important;
   }
 
+  /* Сколько места сверху занимает шапка: прилипающие под ней блоки берут top отсюда (Header.astro) */
+  :root { --header-offset: 64px; }
+  html[data-header-hidden] { --header-offset: 0px; }
+
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
