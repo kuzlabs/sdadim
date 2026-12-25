@@ -121,6 +121,12 @@ const total = QUESTIONS.length;
     --c-slate-600: 195 208 238;
     --c-slate-700: 216 225 246;
   }
+  /* Янтарная подложка на синем уходит в коричневый — оставляем янтарной только иконку */
+  :global(html.dark) [data-tourist] {
+    --c-amber-50: 36 56 120;
+    --c-amber-900: 241 245 249;
+  }
+  :global(html.dark) [data-tourist] :global(svg) { color: #fde68a; }
   .cl-step:not([hidden]) { animation: cl-in 0.2s ease-out; }
   .cl-done:not([hidden]) { animation: cl-up 0.25s ease-out; }
   @keyframes cl-in { from { opacity: 0; transform: translateX(12px); } }
