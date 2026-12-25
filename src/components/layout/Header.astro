@@ -12,7 +12,8 @@ interface Props {
 
 const { currentPath = "/" } = Astro.props;
 
-const overScene = currentPath === "/";
+// В сборке (format: "file") путь главной — /index.html, в dev — /
+const overScene = currentPath === "/" || currentPath === "/index.html";
 
 const NAV_LINKS = [
   { href: "/#how", label: "Как проходит" },
