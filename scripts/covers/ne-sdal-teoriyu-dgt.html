@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css">
+<style>
+  body { --glow: #fef3c7; }
+  .res { left: 190px; top: 290px; width: 640px; padding: 44px 48px; transform: rotate(-3deg); }
+  .res .big { font-size: 104px; font-weight: 800; letter-spacing: -.04em; color: var(--red); line-height: 1; margin: 22px 0 26px; }
+  .dots { display: grid; grid-template-columns: repeat(15, 1fr); gap: 9px; }
+  .dots i { height: 28px; border-radius: 7px; background: #d1fae5; } .dots i.x { background: var(--red); }
+  .row { display: flex; justify-content: space-between; margin-top: 28px; font-size: 24px; color: #475569; font-weight: 600; } .row b { color: var(--ink); }
+  .cal { left: 910px; top: 440px; width: 500px; padding: 34px 36px; transform: rotate(2.5deg); }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 24px; }
+  .days span { height: 52px; display: grid; place-items: center; border-radius: 12px; background: #f1f5f9; font-size: 21px; font-weight: 600; color: #475569; }
+  .days .bad { background: #fee2e2; color: var(--red); } .days .ok { background: var(--green); color: #fff; }
+  .note { position: absolute; left: 900px; top: 320px; font-size: 54px; transform: rotate(-4deg); }
+</style></head>
+<body>
+  <div class="grid"></div>
+  <div class="card res">
+    <div class="eyebrow">Examen teórico · Permiso B</div>
+    <div class="big">NO APTO</div>
+    <div class="dots" id="d"></div>
+    <div class="row"><span>Ошибок</span><b class="tabular">5 из 30</b></div>
+  </div>
+  <div class="note hand">вторая попытка уже оплачена</div>
+  <div class="card cal">
+    <div class="eyebrow">План до пересдачи</div>
+    <div class="days tabular" id="c"></div>
+  </div>
+  <script>
+    const wrong = [4, 11, 17, 22, 28];
+    d.innerHTML = Array.from({ length: 30 }, (_, i) => `<i class="${wrong.includes(i) ? "x" : ""}"></i>`).join("");
+    c.innerHTML = Array.from({ length: 21 }, (_, i) => `<span class="${i === 2 ? "bad" : i === 17 ? "ok" : ""}">${i === 2 ? "✕" : i === 17 ? "✓" : i + 1}</span>`).join("");
+  </script>
+</body></html>
