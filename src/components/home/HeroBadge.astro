@@ -1,5 +1,5 @@
 ---
-/** Плашка ближайшего потока в hero: данные из Supabase подставляет маленький скрипт, без React */
+/** Плашка ближайшего потока в hero: полупрозрачное стекло, на синей .brand-scene белое в обеих темах. Данные из Supabase подставляет скрипт */
 import { ArrowRight } from "@lucide/astro";
 ---
 
@@ -7,12 +7,17 @@ import { ArrowRight } from "@lucide/astro";
   data-hero-badge
   href="#pricing"
   hidden
-  class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 py-1 pl-1 pr-3 text-[13px] font-medium text-slate-700 shadow-sm backdrop-blur transition-colors hover:border-slate-300"
+  class="inline-flex items-center group gap-2 rounded-full border border-slate-900/20 bg-slate-900/[0.08] py-1.5 pl-3 pr-3 text-[13px] font-medium text-slate-900 transition-colors hover:border-slate-900/40 hover:bg-slate-900/[0.14]"
 >
-  <span class="shrink-0 whitespace-nowrap rounded-full bg-blue-600 px-2 py-0.5 text-xs font-semibold text-white">Набор открыт</span>
+  <span aria-hidden="true" class="relative flex h-2 w-2 shrink-0">
+    <span class="absolute inset-0 rounded-full bg-blue-600 opacity-75 motion-safe:animate-ping"></span>
+    <span class="relative h-2 w-2 rounded-full bg-blue-600"></span>
+  </span>
+  <span class="whitespace-nowrap font-semibold">Набор открыт</span>
+  <span aria-hidden="true" class="h-3.5 w-px bg-slate-900/25"></span>
   <!-- На телефоне — только дата: с днями и часами плашка шире экрана -->
   <span class="whitespace-nowrap"><span data-start></span><span data-schedule class="hidden sm:inline"></span></span>
-  <ArrowRight class="h-3.5 w-3.5 text-slate-400" />
+  <ArrowRight class="h-3.5 w-3.5 text-slate-500 transition-transform group-hover:translate-x-0.5" />
 </a>
 
 <script>
@@ -28,3 +33,11 @@ import { ArrowRight } from "@lucide/astro";
     badge.hidden = false;
   });
 </script>
+
+<style>
+  :global(.brand-scene) [data-hero-badge] {
+    --c-slate-900: 255 255 255;
+    --c-slate-500: 219 234 254;
+    --c-blue-600: 253 230 138;
+  }
+</style>
