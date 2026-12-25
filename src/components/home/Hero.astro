@@ -13,15 +13,16 @@ import LicenceTile from "./LicenceTile.astro";
 import Road from "./Road.astro";
 ---
 
+<!-- Сцена заходит под шапку: -65px — её высота с границей, верхний отступ на столько же больше -->
 <section
   id="hero"
-  class="brand-scene relative overflow-hidden"
+  class="brand-scene relative -mt-[65px] overflow-hidden"
 >
-  <div class="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 pb-28 pt-10 sm:px-6 md:pt-14 lg:grid-cols-[1.4fr_1fr] lg:gap-14 lg:pb-32 lg:pt-16">
+  <div class="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 pb-28 pt-[105px] sm:px-6 md:pt-[121px] lg:grid-cols-[1.4fr_1fr] lg:gap-14 lg:pb-32 lg:pt-[129px]">
     <div>
       <!-- Место под плашку потока занято заранее — без сдвига вёрстки, когда придут данные -->
       <div class="mb-7 min-h-[32px]"><HeroBadge /></div>
-      <h1 class="text-[2.35rem] font-extrabold leading-[1.12] tracking-[-0.035em] sm:text-[2.9rem] lg:text-[2.4rem] xl:text-[3rem]">
+      <h1 class="text-[2.35rem] font-extrabold leading-[1.12] tracking-[-0.035em] sm:text-[2.5rem] md:text-[2.9rem] lg:text-[2.4rem] xl:text-[3rem]">
         <span class="sm:whitespace-nowrap">
           <span class="whitespace-nowrap">В Испании <span aria-hidden="true" class="brand-tile -rotate-6 bg-[#fbbf24] text-[#1e3a8a]"><CarFront class="h-[.72em] w-[.72em]" stroke-width={2.4} /></span></span>{" "}
           <span class="whitespace-nowrap">свои правила.</span>

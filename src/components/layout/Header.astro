@@ -1,6 +1,7 @@
 ---
 /**
  * Шапка сайта: статичный HTML + ~1 КБ скрипта (тема, меню, граница при прокрутке). Без React.
+ * На главной лежит поверх синего первого экрана (data-over): прозрачная, при прокрутке синяя, ниже сцены — обычная.
  */
 import { Menu, Moon, Sun, X } from "@lucide/astro";
 import { cn } from "@/lib/utils";
@@ -10,6 +11,8 @@ interface Props {
 }
 
 const { currentPath = "/" } = Astro.props;
+
+const overScene = currentPath === "/";
 
 const NAV_LINKS = [
   { href: "/#how", label: "Как проходит" },
@@ -28,10 +31,14 @@ const toggleClass =
   "relative flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900";
 ---
 
-<header data-header class="sticky top-0 z-50 border-b border-transparent bg-white/80 backdrop-blur-xl transition-colors">
+<header
+  data-header
+  data-over={overScene ? "" : undefined}
+  class="group/header sticky top-0 z-50 border-b border-transparent bg-white/80 backdrop-blur-xl transition-colors data-[scrolled]:border-slate-200/80"
+>
   <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
     <a href="/" class="flex items-center gap-2.5" aria-label="Sdadim — на главную">
-      <img src="/logo.svg" alt="" width="32" height="32" class="h-8 w-8 rounded-[22%]" />
+      <img src="/logo.svg" alt="" width="32" height="32" class="h-8 w-8 rounded-[22%] group-data-[over]/header:ring-1 group-data-[over]/header:ring-[#fff]/40" />
       <span class="flex flex-col">
         <span class="text-[17px] font-semibold leading-tight tracking-tight text-slate-900">Sdadim</span>
         <span class="whitespace-nowrap text-[11px] leading-tight text-slate-500">Онлайн-курс на права в Испании</span>
@@ -51,8 +58,8 @@ const toggleClass =
             {link.label}
             {link.logo && (
               <>
-                <img src="/dgt.svg" alt={link.logo} width="53" height="22" class={cn(logoClass, "inline-block dark:hidden")} />
-                <img src="/dgt-dark.svg" alt={link.logo} width="53" height="22" class={cn(logoClass, "hidden dark:inline-block")} />
+                <img src="/dgt.svg" alt={link.logo} width="53" height="22" class={cn(logoClass, "inline-block dark:hidden group-data-[over]/header:hidden")} />
+                <img src="/dgt-dark.svg" alt={link.logo} width="53" height="22" class={cn(logoClass, "hidden dark:inline-block group-data-[over]/header:inline-block")} />
               </>
             )}
           </a>
@@ -109,20 +116,39 @@ const toggleClass =
   const menu = document.getElementById("mobile-menu")!;
   const menuBtn = document.querySelector<HTMLButtonElement>("[data-menu-toggle]")!;
 
-  // Граница под шапкой — после прокрутки или при открытом меню
-  const syncBorder = () => {
-    const on = window.scrollY > 8 || !menu.hidden;
-    header.classList.toggle("border-slate-200/80", on);
-    header.classList.toggle("border-transparent", !on);
+  const scene = document.getElementById("hero");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  let sceneVisible = header.hasAttribute("data-over");
+
+  // Граница — после прокрутки или при открытом меню; синяя шапка — над первым экраном при закрытом меню
+  const syncHeader = () => {
+    header.toggleAttribute("data-scrolled", window.scrollY > 8 || !menu.hidden);
+    header.toggleAttribute("data-over", sceneVisible && menu.hidden);
   };
-  addEventListener("scroll", syncBorder, { passive: true });
-  syncBorder();
+  // Цвет панели браузера на телефоне — под цвет шапки
+  const syncThemeColor = () => {
+    const dark = document.documentElement.classList.contains("dark");
+    themeColor?.setAttribute("content", sceneVisible ? "#2f74f1" : dark ? "#0a0e16" : "#ffffff");
+  };
+  addEventListener("scroll", syncHeader, { passive: true });
+  syncHeader();
+
+  if (sceneVisible && scene) {
+    new IntersectionObserver(
+      ([entry]) => {
+        sceneVisible = entry.isIntersecting;
+        syncHeader();
+        syncThemeColor();
+      },
+      { rootMargin: "-64px 0px 0px" }
+    ).observe(scene);
+  }
 
   const setMenu = (open: boolean) => {
     menu.hidden = !open;
     menuBtn.setAttribute("aria-expanded", String(open));
     menuBtn.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
-    syncBorder();
+    syncHeader();
   };
   menuBtn.addEventListener("click", () => setMenu(menu.hidden));
   menu.addEventListener("click", (e) => (e.target as Element).closest("a") && setMenu(false));
@@ -130,7 +156,7 @@ const toggleClass =
   // Тема: класс .dark на <html> ставится ещё в <head> (Base.astro), здесь — переключение
   const applyTheme = (dark: boolean) => {
     document.documentElement.classList.toggle("dark", dark);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0a0e16" : "#ffffff");
+    syncThemeColor();
   };
   document.querySelectorAll("[data-theme-toggle]").forEach((btn) =>
     btn.addEventListener("click", () => {
@@ -153,3 +179,20 @@ const toggleClass =
     applyTheme(e.matches);
   });
 </script>
+
+<style>
+  /* Поверх .brand-scene палитра шапки одна в обеих темах: переопределяем переменные, классы разметки те же */
+  header[data-header][data-over] {
+    --c-slate-900: 255 255 255;
+    --c-slate-700: 255 255 255;
+    --c-slate-500: 219 234 254;
+    --c-slate-100: 37 99 235;
+    --inverse: 255 255 255;
+    --on-inverse: 30 58 138;
+    background-color: transparent;
+  }
+  header[data-header][data-over][data-scrolled] {
+    background-color: rgb(29 78 216 / 0.88);
+    border-color: rgb(255 255 255 / 0.15);
+  }
+</style>
