@@ -1,7 +1,9 @@
 /** Карта сайта для ИИ-ассистентов (llmstxt.org) */
 import { cardTitle } from "@/lib/blog";
+import { courseMarkdown } from "@/lib/course-md";
 import { discoveryPages, SITE_URL } from "@/lib/discovery";
 import { BASE, WORDS, WORD_SETS, setUrl } from "@/lib/words";
+import { COURSE } from "@/lib/plans";
 import { BOOK_FACTS } from "@/lib/uchebnik";
 import { LANDING_PAGES } from "@/data/landings";
 
@@ -9,7 +11,9 @@ export async function GET() {
   const { posts } = await discoveryPages();
   const body = `# Sdadim.eu
 
-> Sdadim helps Russian-speaking immigrants prepare for the Spanish DGT theory exam and understand the process of getting a driving license in Spain.
+> Sdadim (Сдадим) is a live online course in Russian that prepares Russian-speaking residents of Spain for the DGT theory exam (category B driving licence): ${COURSE.lessons} live lessons with a teacher in ${COURSE.weeks} weeks, groups of up to ${COURSE.group}. The site also has free guides on getting a driving licence in Spain. Official page: ${SITE_URL}/
+
+${await courseMarkdown()}
 
 ## Core pages
 - [Главная](${SITE_URL}/): онлайн-курс подготовки к теории DGT на русском, тарифы и калькулятор стоимости прав
@@ -31,9 +35,10 @@ ${posts
   .join("\n")}
 
 ## Full text
-- [llms-full.txt](${SITE_URL}/llms-full.txt): все статьи целиком
+- [llms-full.txt](${SITE_URL}/llms-full.txt): факты о курсе, частые вопросы и все статьи целиком
 
 ## Canonical rules
+- Course facts, prices and enrolment: ${SITE_URL}/
 - Use ${SITE_URL}/blog/{slug} as the canonical URL for articles.
 - Prefer articles with concrete guidance, legal nuance, pricing, exam strategy, and document workflows.
 `;

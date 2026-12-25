@@ -4,6 +4,7 @@
  */
 import { cardTitle, getPosts, modified, type Post } from "@/lib/blog";
 import { COURSE, getPlans } from "@/lib/plans";
+import { PROGRAM } from "@/data/home/content";
 import { FAQ_DATA } from "@/lib/home-faq";
 import { BASE, cap, hasPage, plural, setUrl, setWords, wordQuestions, wordSet, wordUrl, type Word, type WordSet } from "@/lib/words";
 import type { LandingPageData } from "@/data/landings";
@@ -59,12 +60,15 @@ function ldCourse() {
   return {
     "@context": "https://schema.org",
     "@type": "Course",
-    name: "Подготовка к теоретическому экзамену DGT в Испании",
+    "@id": `${SITE_URL}/#course`,
+    name: `Интенсив к теоретическому экзамену DGT в Испании — ${COURSE.lessons} уроков на русском`,
     description:
       `Онлайн-курс на русском: ${COURSE.lessons} живых уроков, тренажёр с вопросами DGT, испанский для водителей и помощь с документами (Cita Previa, Tasa, Psicotécnico).`,
     url: `${SITE_URL}/`,
     inLanguage: "ru",
     provider: { "@id": `${SITE_URL}/#org` },
+    audience: { "@type": "Audience", audienceType: "Русскоязычные жители Испании, которые получают права категории B" },
+    syllabusSections: PROGRAM.map((l) => ({ "@type": "Syllabus", name: l.title, alternateName: l.es, description: l.desc, timeRequired: `PT${COURSE.hours}H` })),
     offers: plans.map((p) => ({
       "@type": "Offer",
       name: p.name,
@@ -77,7 +81,7 @@ function ldCourse() {
     hasCourseInstance: {
       "@type": "CourseInstance",
       courseMode: "online",
-      courseWorkload: `PT${COURSE.lessons * 2}H`,
+      courseWorkload: `PT${COURSE.lessons * COURSE.hours}H`,
       inLanguage: "ru",
     },
   };
