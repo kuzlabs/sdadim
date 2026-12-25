@@ -26,7 +26,7 @@ const total = QUESTIONS.length;
   <div class="grid">
     <div class="p-6 sm:p-8">
       <div class="flex items-center justify-between gap-4 text-sm">
-        <p data-label class="text-xs font-semibold uppercase tracking-[0.12em] text-blue-600">Сколько будут стоить права</p>
+        <p data-label class="text-xs font-semibold uppercase tracking-[0.12em] text-blue-700">Сколько будут стоить права</p>
         <button type="button" data-back class="hidden inline-flex items-center gap-1.5 font-medium text-slate-500 transition-colors hover:text-slate-900">
           <ArrowLeft class="h-4 w-4" /> Назад
         </button>
@@ -109,6 +109,18 @@ const total = QUESTIONS.length;
 </div>
 
 <style>
+  /* Тёмная тема: карточка лежит на синей .brand-scene, поэтому нейтральная шкала здесь синяя, а не чернильная */
+  :global(html.dark) [data-checklist] {
+    --surface: 18 32 78;
+    --c-slate-50: 25 42 97;
+    --c-slate-100: 36 56 120;
+    --c-slate-200: 50 73 145;
+    --c-slate-300: 76 102 182;
+    --c-slate-400: 163 180 220;
+    --c-slate-500: 176 192 228;
+    --c-slate-600: 195 208 238;
+    --c-slate-700: 216 225 246;
+  }
   .cl-step:not([hidden]) { animation: cl-in 0.2s ease-out; }
   .cl-done:not([hidden]) { animation: cl-up 0.25s ease-out; }
   @keyframes cl-in { from { opacity: 0; transform: translateX(12px); } }
